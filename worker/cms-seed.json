@@ -1,0 +1,567 @@
+{
+  "settings/site": {
+    "title": "Cài đặt toàn website",
+    "brandName": "FVN",
+    "brandLogo": "",
+    "menuToggle": "Menu",
+    "breadcrumbHome": "Trang chủ",
+    "navLinks": [
+      {
+        "label": "Sản phẩm",
+        "href": "/#san-pham"
+      },
+      {
+        "label": "Giới thiệu",
+        "href": "/#gioi-thieu"
+      },
+      {
+        "label": "Công trình",
+        "href": "/#cong-trinh"
+      },
+      {
+        "label": "Tin tức",
+        "href": "/#tin-tuc"
+      }
+    ],
+    "dealerLabel": "Gọi hotline",
+    "footerText": "Lam sóng vân gỗ Tomato & Economy",
+    "footerTop": "Về đầu trang",
+    "footerLinks": [],
+    "widgetTitle": "Gọi điện",
+    "detailLabel": "Xem chi tiết",
+    "readLabel": "Đọc bài viết",
+    "emptyProjects": "Công trình đang cập nhật.",
+    "emptyArticles": "Bài viết đang cập nhật.",
+    "projectRelatedTitle": "Công trình khác",
+    "projectBackLabel": "Về thư viện công trình",
+    "projectBackHref": "/#cong-trinh",
+    "consultLabel": "Gọi tư vấn",
+    "productsLabel": "Xem Tomato và Economy",
+    "productsHref": "/#san-pham",
+    "locationLabel": "Địa điểm",
+    "applicationLabel": "Hạng mục",
+    "projectMaterialLabel": "Dòng và mã lam",
+    "pendingLabel": "Đang xác nhận",
+    "articleRelatedTitle": "Bài viết liên quan",
+    "articleBackLabel": "Về mục tin tức",
+    "articleBackHref": "/#tin-tuc",
+    "tocLabel": "Mục lục"
+  },
+  "home/landing": {
+    "title": "Trang chủ FVN",
+    "headline": "Lam sóng",
+    "accent": "vân gỗ.",
+    "kicker": "Nhà sản xuất lam sóng",
+    "image": "/assets/hero-nha-pho.webp",
+    "aboutHeading": "Chuyên sản xuất lam sóng vân gỗ.",
+    "about": "FVN sản xuất lam sóng vân gỗ với hai dòng Tomato và Economy. Chúng tôi kết nối mẫu bề mặt, thông tin vật liệu và hình ảnh ứng dụng để đại lý, đơn vị thi công và khách hàng có cơ sở khi chọn lam.",
+    "projectIntro": "Xem vị trí lắp đặt và sắc độ vân gỗ trên từng kiểu kiến trúc, từ trần ban công nhà phố đến hiên nhà mái Nhật.",
+    "articleIntro": "Cách đọc mẫu, chọn tông vân và quan sát vật liệu sau khi lắp.",
+    "contactIntro": "Trao đổi về dòng sản phẩm, khu vực phân phối và chính sách dành cho đại lý.",
+    "phone": "+84 96 933 6011",
+    "heroAlt": "Nhà phố nhiều tầng với bề mặt vân gỗ dưới trần ban công và mái đua",
+    "heroMobile": "/assets/hero-nha-pho-small.webp",
+    "heroCaption": "Lam vân gỗ dưới trần ban công",
+    "heroSecondary": "So sánh hai dòng",
+    "heroSecondaryHref": "/#san-pham",
+    "productsKicker": "Sản phẩm",
+    "productsTitle": "Tomato và Economy.",
+    "productsIntro": "Cả hai là lam sóng vân gỗ. Điểm khác biệt chính là vật liệu nền.",
+    "productsNote": "Ảnh mẫu minh họa bề mặt. Mã màu và quy cách từng dòng đang cập nhật.",
+    "atelierTitle": "Thư viện bề mặt",
+    "atelierIntro": "Chọn một tông gỗ để xem toàn mẫu và đường vân ở góc cận.",
+    "atelierNote": "Tông màu minh họa từ ảnh mẫu, chờ đối chiếu với mã màu chính thức.",
+    "atelierSampleLabel": "Toàn mẫu",
+    "atelierMacroLabel": "Cận đường vân",
+    "atelierTones": [
+      {
+        "name": "Gỗ sáng",
+        "sample": "/assets/mau-go-sang.webp",
+        "macro": "/assets/van-go-sang.webp",
+        "description": "Tông vàng sáng với đường vân mảnh."
+      },
+      {
+        "name": "Mật ong",
+        "sample": "/assets/mau-go-mat-ong.webp",
+        "macro": "/assets/van-go-mat-ong.webp",
+        "description": "Tông vàng ấm với đường vân nâu mảnh."
+      },
+      {
+        "name": "Nâu đỏ",
+        "sample": "/assets/mau-go-am.webp",
+        "macro": "/assets/van-go-nau-do.webp",
+        "description": "Tông nâu đỏ với những đường vân sẫm rõ hơn."
+      }
+    ],
+    "aboutKicker": "Giới thiệu FVN",
+    "aboutPhoto": "/assets/mau-vat-lieu.webp",
+    "aboutPhotoAlt": "Nhiều mẫu lam vân gỗ xếp cạnh nhau, từ tông sáng đến tông nâu đậm",
+    "aboutPhotoCaption": "Mẫu bề mặt và biên dạng lam",
+    "values": [
+      {
+        "heading": "Tầm nhìn",
+        "body": "Phát triển dòng lam sóng vân gỗ phù hợp với nhu cầu hoàn thiện công trình."
+      },
+      {
+        "heading": "Giá trị cốt lõi",
+        "body": "Minh bạch về vật liệu, trực quan khi trình bày mẫu và dễ kết nối khi hợp tác."
+      },
+      {
+        "heading": "Chiến lược",
+        "body": "Phát triển hai dòng theo vật liệu nền, mở rộng thư viện ứng dụng và kết nối đại lý theo khu vực."
+      }
+    ],
+    "projectKicker": "Công trình",
+    "projectHeading": "Lam sóng trên công trình thực tế.",
+    "articleKicker": "Tin tức & kiến thức",
+    "articleHeading": "Góc vật liệu.",
+    "projectNote": "Hình ảnh ứng dụng tham khảo. Thông tin địa điểm và dòng lam đã lắp đang cập nhật.",
+    "filterall": "Tất cả",
+    "filterbancong": "Trần ban công",
+    "filtertranhien": "Trần hiên",
+    "filterOther": "Khác",
+    "projectOrder": [],
+    "articleOrder": [],
+    "contactKicker": "Liên hệ đại lý",
+    "contactHeading": "Hợp tác phân phối Tomato & Economy.",
+    "hotlineTitle": "Hotline tư vấn đại lý",
+    "seoTitle": "FVN | Lam sóng vân gỗ Tomato & Economy",
+    "seoDescription": "Tìm hiểu lam sóng vân gỗ Tomato và Economy, xem hình ảnh ứng dụng và thông tin hợp tác phân phối.",
+    "layout": [
+      {
+        "id": "hero",
+        "visible": true
+      },
+      {
+        "id": "products",
+        "visible": true
+      },
+      {
+        "id": "atelier",
+        "visible": true
+      },
+      {
+        "id": "about",
+        "visible": true
+      },
+      {
+        "id": "projects",
+        "visible": true
+      },
+      {
+        "id": "articles",
+        "visible": true
+      },
+      {
+        "id": "contact",
+        "visible": true
+      }
+    ],
+    "contactImage": "/assets/nha-hien-rong.webp",
+    "contactImageAlt": "Trần hiên ốp lam vân gỗ nhìn từ mặt tiền nhà một tầng",
+    "contactCaption": "Lam vân gỗ dưới mái hiên nhà một tầng",
+    "contactProject": "nha-mot-tang-co-hien-rong"
+  },
+  "product/tomato": {
+    "title": "Tomato",
+    "summary": "Lam sóng nhôm vân gỗ",
+    "material": "Nhôm",
+    "profile": "Lam sóng",
+    "finish": "Vân gỗ",
+    "image": "/assets/mau-go-am.webp",
+    "grain": "/assets/van-go-nau-do.webp",
+    "imageAlt": "Toàn mẫu lam sóng vân gỗ tông nâu đỏ",
+    "grainAlt": "Đường vân gỗ tông nâu đỏ ở góc cận",
+    "imageNote": "Ảnh bề mặt tham khảo. Mã màu theo dòng đang được đối chiếu.",
+    "paletteTitle": "Bảng màu tham khảo",
+    "paletteNote": "Năm sắc vân từ bộ mẫu FVN. Mã màu và danh sách màu theo dòng Tomato đang được đối chiếu.",
+    "applications": "Tham khảo cách ốp lam sóng vân gỗ ở trần hiên và ban công. Dòng và mã lam thực tế của từng công trình đang được xác nhận.",
+    "swatches": [
+      {
+        "name": "Trắc",
+        "code": "",
+        "image": "/assets/van-fvn-trac.webp"
+      },
+      {
+        "name": "Hương",
+        "code": "",
+        "image": "/assets/van-fvn-huong.webp"
+      },
+      {
+        "name": "Sồi nâu",
+        "code": "",
+        "image": "/assets/van-fvn-soi-nau.webp"
+      },
+      {
+        "name": "Lim",
+        "code": "",
+        "image": "/assets/van-fvn-lim.webp"
+      },
+      {
+        "name": "Sồi vàng",
+        "code": "",
+        "image": "/assets/van-fvn-soi-vang.webp"
+      }
+    ],
+    "specs": [],
+    "projectIds": [
+      "nha-pho-hien-dai",
+      "nha-mai-nhat",
+      "nha-mot-tang-co-hien-rong"
+    ],
+    "sampleLabel": "Toàn mẫu",
+    "grainLabel": "Cận đường vân",
+    "specCta": "Xem thông số",
+    "tabSpecs": "Thông số",
+    "tabPalette": "Bảng màu",
+    "tabReading": "Đọc mẫu",
+    "tabProjects": "Ứng dụng",
+    "tabFaq": "Hỏi đáp",
+    "specTitle": "Thông số sản phẩm",
+    "specIntro": "Nếu hồ sơ chỉ định nền nhôm, bắt đầu từ Tomato rồi đối chiếu quy cách và mã màu theo mẫu đã duyệt.",
+    "compareCta": "So sánh với Economy",
+    "materialLabel": "Vật liệu nền",
+    "profileLabel": "Biên dạng",
+    "finishLabel": "Bề mặt",
+    "specCaption": "Quy cách Tomato theo mã mẫu",
+    "specCode": "Mã mẫu",
+    "specSize": "Kích thước",
+    "specThickness": "Độ dày",
+    "specPending": "Dữ liệu quy cách Tomato đang chờ catalogue xác nhận.",
+    "readingTitle": "Cách đọc mẫu lam",
+    "readingRows": [
+      {
+        "heading": "Biên dạng và mép tấm",
+        "body": "Nhìn toàn mẫu hoặc góc nghiêng để thấy hình dạng sóng và mép tấm. Nếu xem mẫu thật, đặt hai miếng cạnh nhau để quan sát cách đường nối hiện lên."
+      },
+      {
+        "heading": "Sắc độ và đường vân",
+        "body": "Vân gỗ trong ảnh có tông nâu đỏ. Đặt mẫu cạnh tường và khung cửa để xem tương phản ở vị trí lắp."
+      },
+      {
+        "heading": "Đối chiếu mã màu",
+        "body": "Ghi lại tên dòng và mã trên nhãn mẫu đã xem. Khi cần phối nhiều bề mặt, đặt mẫu cạnh sơn, đá hoặc vật liệu hoàn thiện liền kề."
+      }
+    ],
+    "applicationsTitle": "Công trình ứng dụng",
+    "compareTitle": "So sánh Tomato và Economy",
+    "compareIntro": "Nếu bản vẽ chỉ ghi lam sóng vân gỗ, hãy xác định vật liệu nền trước khi đối chiếu màu và quy cách từng mẫu.",
+    "compareLink": "Xem chi tiết Economy",
+    "compareCriteria": "Tiêu chí",
+    "faqTitle": "Câu hỏi thường gặp",
+    "faqRows": [
+      {
+        "heading": "Ảnh trên trang có dùng để chốt màu được không?",
+        "body": "Ảnh giúp bạn chọn khoảng tông mong muốn. Trước khi chốt màu, hãy xem mẫu thật dưới ánh sáng tại khu vực lắp và xác nhận mã màu ghi trên mẫu."
+      },
+      {
+        "heading": "Tôi cần gửi gì khi hỏi quy cách hoặc báo giá?",
+        "body": "Gửi ảnh hoặc bản vẽ vị trí lắp, chiều dài và chiều rộng khu vực cần ốp, số lượng dự kiến và mã mẫu nếu đã chọn. Nếu đang xem Tomato, ghi rõ yêu cầu nền nhôm để dễ đối chiếu với hồ sơ."
+      },
+      {
+        "heading": "Nên kiểm tra gì trước khi đặt theo một công trình mẫu?",
+        "body": "Xác định hạng mục muốn làm tương tự, sau đó xác nhận mã lam đã lắp, hướng sóng và cách xử lý mép. Nếu chưa có mã, dùng ảnh công trình để mô tả bề mặt cần tìm và đối chiếu bằng mẫu thật."
+      }
+    ],
+    "seoTitle": "Tomato · Lam sóng nhôm vân gỗ | FVN",
+    "seoDescription": "Tìm hiểu Tomato của FVN qua ảnh mẫu, thông tin vật liệu, công trình tham khảo và hướng dẫn chọn lam sóng vân gỗ.",
+    "compareWith": "economy"
+  },
+  "product/economy": {
+    "title": "Economy",
+    "summary": "Lam sóng hợp kim nhôm kẽm vân gỗ",
+    "material": "Hợp kim nhôm kẽm",
+    "profile": "Lam sóng",
+    "finish": "Vân gỗ",
+    "image": "/assets/mau-go-sang.webp",
+    "grain": "/assets/van-go-sang.webp",
+    "imageAlt": "Toàn mẫu lam sóng vân gỗ tông vàng sáng",
+    "grainAlt": "Đường vân gỗ tông vàng sáng ở góc cận",
+    "imageNote": "Ảnh bề mặt tham khảo. Mã màu theo dòng đang được đối chiếu.",
+    "paletteTitle": "Bảng màu tham khảo",
+    "paletteNote": "Năm sắc vân từ bộ mẫu FVN. Mã màu và danh sách màu theo dòng Economy đang được đối chiếu.",
+    "applications": "Tham khảo cách ốp lam sóng vân gỗ ở trần hiên và ban công. Dòng và mã lam thực tế của từng công trình đang được xác nhận.",
+    "swatches": [
+      {
+        "name": "Trắc",
+        "code": "",
+        "image": "/assets/van-fvn-trac.webp"
+      },
+      {
+        "name": "Hương",
+        "code": "",
+        "image": "/assets/van-fvn-huong.webp"
+      },
+      {
+        "name": "Sồi nâu",
+        "code": "",
+        "image": "/assets/van-fvn-soi-nau.webp"
+      },
+      {
+        "name": "Lim",
+        "code": "",
+        "image": "/assets/van-fvn-lim.webp"
+      },
+      {
+        "name": "Sồi vàng",
+        "code": "",
+        "image": "/assets/van-fvn-soi-vang.webp"
+      }
+    ],
+    "specs": [],
+    "projectIds": [
+      "nha-pho-hien-dai",
+      "nha-mai-nhat",
+      "nha-mot-tang-co-hien-rong"
+    ],
+    "sampleLabel": "Toàn mẫu",
+    "grainLabel": "Cận đường vân",
+    "specCta": "Xem thông số",
+    "tabSpecs": "Thông số",
+    "tabPalette": "Bảng màu",
+    "tabReading": "Đọc mẫu",
+    "tabProjects": "Ứng dụng",
+    "tabFaq": "Hỏi đáp",
+    "specTitle": "Thông số sản phẩm",
+    "specIntro": "Nếu hồ sơ chỉ định hợp kim nhôm kẽm, đối chiếu Economy với yêu cầu quy cách của hạng mục trước khi chốt mẫu.",
+    "compareCta": "So sánh với Tomato",
+    "materialLabel": "Vật liệu nền",
+    "profileLabel": "Biên dạng",
+    "finishLabel": "Bề mặt",
+    "specCaption": "Quy cách Economy theo mã mẫu",
+    "specCode": "Mã mẫu",
+    "specSize": "Kích thước",
+    "specThickness": "Độ dày",
+    "specPending": "Dữ liệu quy cách Economy đang chờ catalogue xác nhận.",
+    "readingTitle": "Cách đọc mẫu lam",
+    "readingRows": [
+      {
+        "heading": "Biên dạng và mép tấm",
+        "body": "Nhìn toàn mẫu hoặc góc nghiêng để thấy hình dạng sóng và mép tấm. Nếu xem mẫu thật, đặt hai miếng cạnh nhau để quan sát cách đường nối hiện lên."
+      },
+      {
+        "heading": "Sắc độ và đường vân",
+        "body": "Vân gỗ trong ảnh có tông vàng sáng. Xem mẫu dưới bóng mái và ánh sáng thực tế để đánh giá sắc độ."
+      },
+      {
+        "heading": "Đối chiếu mã màu",
+        "body": "Ghi lại tên dòng và mã trên nhãn mẫu đã xem. Khi cần phối nhiều bề mặt, đặt mẫu cạnh sơn, đá hoặc vật liệu hoàn thiện liền kề."
+      }
+    ],
+    "applicationsTitle": "Công trình ứng dụng",
+    "compareTitle": "So sánh Tomato và Economy",
+    "compareIntro": "Nếu bản vẽ chỉ ghi lam sóng vân gỗ, hãy xác định vật liệu nền trước khi đối chiếu màu và quy cách từng mẫu.",
+    "compareLink": "Xem chi tiết Tomato",
+    "compareCriteria": "Tiêu chí",
+    "faqTitle": "Câu hỏi thường gặp",
+    "faqRows": [
+      {
+        "heading": "Ảnh trên trang có dùng để chốt màu được không?",
+        "body": "Ảnh giúp bạn chọn khoảng tông mong muốn. Trước khi chốt màu, hãy xem mẫu thật dưới ánh sáng tại khu vực lắp và xác nhận mã màu ghi trên mẫu."
+      },
+      {
+        "heading": "Tôi cần gửi gì khi hỏi quy cách hoặc báo giá?",
+        "body": "Gửi ảnh hoặc bản vẽ vị trí lắp, chiều dài và chiều rộng khu vực cần ốp, số lượng dự kiến và mã mẫu nếu đã chọn. Nếu đang xem Economy, ghi rõ yêu cầu nền hợp kim nhôm kẽm để dễ đối chiếu với hồ sơ."
+      },
+      {
+        "heading": "Nên kiểm tra gì trước khi đặt theo một công trình mẫu?",
+        "body": "Xác định hạng mục muốn làm tương tự, sau đó xác nhận mã lam đã lắp, hướng sóng và cách xử lý mép. Nếu chưa có mã, dùng ảnh công trình để mô tả bề mặt cần tìm và đối chiếu bằng mẫu thật."
+      }
+    ],
+    "seoTitle": "Economy · Lam sóng hợp kim nhôm kẽm vân gỗ | FVN",
+    "seoDescription": "Tìm hiểu Economy của FVN qua ảnh mẫu, thông tin vật liệu, công trình tham khảo và hướng dẫn chọn lam sóng vân gỗ.",
+    "compareWith": "tomato"
+  },
+  "project/nha-pho-hien-dai": {
+    "title": "Nhà phố hiện đại",
+    "category": "Trần ban công",
+    "filter": "ban-cong",
+    "summary": "Mảng trần vân gỗ dưới ban công và mái đua tạo điểm nhấn bên cạnh tường sáng và lan can kính.",
+    "image": "/assets/nha-pho-ban-cong.webp",
+    "imageAlt": "Mặt tiền nhà phố với mảng trần vân gỗ dưới ban công",
+    "caption": "Góc nhìn mặt tiền.",
+    "heading": "Nhịp lam dưới ban công",
+    "body": "Nhìn từ mặt tiền, phần ốp chạy ngang theo mép sàn ban công. Các đường vân song song làm rõ chiều ngang của mái đua và tạo sự liên kết giữa các tầng.",
+    "location": "Đang xác nhận",
+    "material": "Đang xác nhận",
+    "detailImage": "/assets/chi-tiet-nha-pho.webp",
+    "detailCaption": "Ảnh cận từ góc chính diện, tập trung vào mặt dưới ban công và mái đua.",
+    "observation": "Quan sát hướng lam dưới ban công và cách mảng vân gỗ tiếp giáp mép sàn, tường và lan can kính.",
+    "detailImageAlt": "Ảnh cận từ góc chính diện, tập trung vào mặt dưới ban công và mái đua.",
+    "gallery": [],
+    "seoTitle": "Nhà phố hiện đại | Công trình FVN",
+    "seoDescription": "Mảng trần vân gỗ dưới ban công và mái đua tạo điểm nhấn bên cạnh tường sáng và lan can kính."
+  },
+  "project/nha-mai-nhat": {
+    "title": "Nhà mái Nhật",
+    "category": "Trần hiên",
+    "filter": "tran-hien",
+    "summary": "Bề mặt vân gỗ lộ rõ dưới phần mái hiên mở ra sân, nổi bật cạnh cột và những mảng tường sáng.",
+    "image": "/assets/nha-mai-nhat.webp",
+    "imageAlt": "Toàn cảnh nhà mái Nhật nhìn từ phía sân",
+    "caption": "Góc nhìn mặt tiền.",
+    "heading": "Mảng vân kéo dài theo mái",
+    "body": "Từ lối vào có thể thấy phần ốp chạy dọc mặt dưới mái hiên. Sắc gỗ nằm giữa mái tối và hệ cột sáng, giúp phân định khoảng hiên với phần sân phía trước.",
+    "location": "Đang xác nhận",
+    "material": "Đang xác nhận",
+    "detailImage": "/assets/chi-tiet-tran-hien.webp",
+    "detailCaption": "Ảnh cận từ góc nhìn sân trước, tập trung vào phần mái hiên và đầu cột.",
+    "observation": "Nhìn màu lam trong bóng mái và cách mảng vân gỗ tiếp giáp hàng cột sáng.",
+    "detailImageAlt": "Ảnh cận từ góc nhìn sân trước, tập trung vào phần mái hiên và đầu cột.",
+    "gallery": [],
+    "seoTitle": "Nhà mái Nhật | Công trình FVN",
+    "seoDescription": "Bề mặt vân gỗ lộ rõ dưới phần mái hiên mở ra sân, nổi bật cạnh cột và những mảng tường sáng."
+  },
+  "project/nha-mot-tang-co-hien-rong": {
+    "title": "Nhà một tầng có hiên rộng",
+    "category": "Trần hiên",
+    "filter": "tran-hien",
+    "summary": "Trần vân gỗ chạy dọc hiên trước, làm rõ phần mái che bao quanh khu vực cửa chính.",
+    "image": "/assets/nha-hien-rong.webp",
+    "imageAlt": "Nhà một tầng với mái hiên vân gỗ kéo ngang qua lối vào",
+    "caption": "Góc nhìn mặt tiền.",
+    "heading": "Bề mặt nhìn từ lối vào",
+    "body": "Từ phía trước, các đường vân dẫn mắt dọc theo chiều ngang mái hiên. Khung cửa tông sẫm và hàng cột sáng tạo các điểm ngắt để nhìn rõ mảng trần vân gỗ phía trên.",
+    "location": "Đang xác nhận",
+    "material": "Đang xác nhận",
+    "detailImage": "/assets/chi-tiet-hien-rong.webp",
+    "detailCaption": "Ảnh cận từ góc chính diện, cho thấy bề mặt phía dưới mái hiên quanh cửa chính.",
+    "observation": "Đứng nhìn từ sân để thấy nhịp lam chạy dọc mái hiên qua các cột và cửa chính.",
+    "detailImageAlt": "Ảnh cận từ góc chính diện, cho thấy bề mặt phía dưới mái hiên quanh cửa chính.",
+    "gallery": [],
+    "seoTitle": "Nhà một tầng có hiên rộng | Công trình FVN",
+    "seoDescription": "Trần vân gỗ chạy dọc hiên trước, làm rõ phần mái che bao quanh khu vực cửa chính."
+  },
+  "article/tomato-va-economy": {
+    "title": "Tomato và Economy khác nhau ở đâu?",
+    "category": "Kiến thức sản phẩm",
+    "summary": "Cả hai đều là lam sóng vân gỗ. Vật liệu nền là thông tin đầu tiên giúp bạn phân biệt hai dòng khi xem mẫu và đối chiếu thông số.",
+    "image": "/assets/mau-vat-lieu.webp",
+    "imageAlt": "Các mẫu lam vân gỗ được đặt cạnh nhau trên mặt bàn",
+    "caption": "Các bề mặt vân gỗ trong bộ mẫu tham khảo.",
+    "sections": [
+      {
+        "anchor": "vat-lieu-nen",
+        "heading": "Bắt đầu từ vật liệu nền",
+        "bodyHtml": "",
+        "body": "Tomato là lam sóng nhôm vân gỗ. Economy là lam sóng hợp kim nhôm kẽm vân gỗ. Khi xem ảnh đã lắp đặt, ưu tiên kiểm tra tên dòng và mã lam trong hồ sơ để xác định chính xác mẫu.",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": "",
+        "table": "Đối chiếu | Tomato | Economy\nVật liệu nền | Nhôm | Hợp kim nhôm kẽm\nBề mặt | Vân gỗ | Vân gỗ"
+      },
+      {
+        "anchor": "doi-chieu-mau",
+        "heading": "Xem bề mặt và biên dạng cùng lúc",
+        "bodyHtml": "",
+        "body": "Đặt hai mẫu cạnh nhau dưới cùng nguồn sáng để so sắc độ và đường vân. Xoay mẫu sang góc nhìn nghiêng để thấy hình dạng của sóng và phần mép. Ghi lại dòng, mã mẫu và các thông tin trên nhãn ngay khi chọn.\n\nNếu đang tư vấn cho một công trình, có thể thử đặt mẫu cạnh màu sơn, màu cửa và vật liệu ốp liền kề để nhìn tổng thể.",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": "",
+        "table": ""
+      },
+      {
+        "anchor": "kiem-tra-quy-cach",
+        "heading": "Đối chiếu quy cách trước khi chốt",
+        "bodyHtml": "",
+        "body": "Xem bảng thông số theo đúng dòng và mã mẫu. Các mục cần đối chiếu gồm kích thước, độ dày, biên dạng và phạm vi sử dụng ghi trong tài liệu của nhà sản xuất. Nếu lấy ảnh công trình làm tham chiếu, ghi lại vị trí ốp để tiện trao đổi.",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": "",
+        "table": ""
+      }
+    ],
+    "actionLabel": "Xem Tomato và Economy",
+    "actionHref": "/#san-pham",
+    "seoTitle": "Tomato và Economy khác nhau ở đâu? | FVN",
+    "seoDescription": "Cả hai đều là lam sóng vân gỗ. Vật liệu nền là thông tin đầu tiên giúp bạn phân biệt hai dòng khi xem mẫu và đối chiếu thông số."
+  },
+  "article/chon-tong-van-go-tran-hien": {
+    "title": "Cách chọn tông vân gỗ cho trần hiên",
+    "category": "Chọn vật liệu",
+    "summary": "Hãy đặt mẫu cạnh màu tường, khung cửa và mái, rồi nhìn từ vị trí thường tiếp cận ngôi nhà. Cách đó cho thấy tông vân gỗ sẽ phối với mặt tiền ra sao.",
+    "image": "/assets/bang-mau.webp",
+    "imageAlt": "Các bề mặt vân gỗ với sắc độ từ vàng sáng đến nâu đậm",
+    "caption": "Các tông màu tham khảo để đối chiếu trực tiếp.",
+    "sections": [
+      {
+        "anchor": "phoi-mau",
+        "heading": "Đặt mẫu cạnh vật liệu đã chọn",
+        "bodyHtml": "",
+        "body": "Nếu đã có màu tường, cửa, mái hoặc gạch sân, dùng những màu này làm nền khi so mẫu. Thử một tông sáng và một tông đậm cạnh nhau. Quan sát phần chuyển tiếp ở mép mái và đầu cột, nơi các màu tiếp giáp trực tiếp.",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": "",
+        "table": ""
+      },
+      {
+        "anchor": "anh-sang",
+        "heading": "Quan sát trong ánh sáng của mái hiên",
+        "bodyHtml": "",
+        "body": "Đưa mẫu vào vùng bóng hiên để xem màu thực tế. Nếu mặt tiền có đèn hắt hoặc đèn trần, thử nhìn mẫu khi bật đèn. Cùng một mẫu có thể tạo cảm giác khác nhau giữa ánh sáng ban ngày và ánh sáng ấm vào buổi tối.\n\nNếu có thể, đặt hai miếng lam cùng mã cạnh nhau rồi đứng ở sân hoặc lối vào. Nhìn theo khoảng cách sử dụng thường ngày sẽ dễ hình dung tổng thể hơn khi cầm một miếng mẫu trên tay.",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": "",
+        "table": ""
+      },
+      {
+        "anchor": "chot-mau",
+        "heading": "Ghi lại mẫu đã chọn",
+        "bodyHtml": "",
+        "body": "Chụp ảnh mẫu cạnh các màu hoàn thiện còn lại và ghi tên dòng, mã màu, hướng vân dự kiến. Với hạng mục đã có thiết kế, đánh dấu vị trí ốp trên ảnh hoặc bản vẽ để đại lý và đội thi công cùng đối chiếu.",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": "",
+        "table": ""
+      }
+    ],
+    "actionLabel": "Xem các ứng dụng trần hiên",
+    "actionHref": "/#cong-trinh",
+    "seoTitle": "Cách chọn tông vân gỗ cho trần hiên | FVN",
+    "seoDescription": "Hãy đặt mẫu cạnh màu tường, khung cửa và mái, rồi nhìn từ vị trí thường tiếp cận ngôi nhà. Cách đó cho thấy tông vân gỗ sẽ phối với mặt tiền ra sao."
+  },
+  "article/quan-sat-lam-tren-cong-trinh": {
+    "title": "Xem gì khi quan sát lam trên công trình?",
+    "category": "Ứng dụng",
+    "summary": "Ảnh toàn cảnh cho biết lam được đặt ở đâu. Ảnh cận giúp bạn xem hướng vân, đường nối và cách xử lý ở các mép.",
+    "image": "/assets/chi-tiet-nha-pho.webp",
+    "imageAlt": "Cận phần trần ốp vân gỗ ở ban công nhà phố",
+    "caption": "Bề mặt vân gỗ nhìn từ phía trước nhà phố.",
+    "sections": [
+      {
+        "anchor": "toan-canh",
+        "heading": "Xác định vị trí ốp từ ảnh toàn cảnh",
+        "bodyHtml": "",
+        "body": "Nhìn mối quan hệ giữa mảng lam với cửa, tường và mái. Ở nhà phố, vân gỗ thường dễ quan sát từ phía dưới mặt ban công. Với nhà có hiên rộng, nên nhìn thêm từ phía sân để thấy mảng trần chạy qua các cột ra sao.",
+        "image": "assets/nha-pho-ban-cong.webp",
+        "imageAlt": "Toàn cảnh mặt tiền nhà phố có trần ban công màu vân gỗ",
+        "imageCaption": "Góc toàn cảnh của nhà phố trong ảnh đầu bài.",
+        "table": ""
+      },
+      {
+        "anchor": "hinh-can",
+        "heading": "Kiểm tra hướng vân và điểm kết thúc",
+        "bodyHtml": "",
+        "body": "Ở góc cận, xem các đường vân chạy theo chiều nào, đầu lam kết thúc ở đâu và cách mảng ốp gặp mép mái hoặc góc tường. Chi tiết này giúp bạn mô tả đúng ý muốn khi trao đổi với đại lý hay người thi công.",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": "",
+        "table": ""
+      },
+      {
+        "anchor": "tham-chieu",
+        "heading": "Ghi lại thông tin cần xác nhận",
+        "bodyHtml": "",
+        "body": "Lưu một ảnh toàn cảnh và một ảnh cận của cùng công trình, ghi tên hạng mục rồi hỏi dòng hoặc mã lam đã lắp. Xem mẫu trực tiếp ở bước cuối vì ánh sáng, góc chụp và màn hình đều có thể làm sắc độ trong ảnh thay đổi.",
+        "image": "",
+        "imageAlt": "",
+        "imageCaption": "",
+        "table": ""
+      }
+    ],
+    "actionLabel": "Xem thư viện công trình",
+    "actionHref": "/#cong-trinh",
+    "seoTitle": "Xem gì khi quan sát lam trên công trình? | FVN",
+    "seoDescription": "Ảnh toàn cảnh cho biết lam được đặt ở đâu. Ảnh cận giúp bạn xem hướng vân, đường nối và cách xử lý ở các mép."
+  }
+}

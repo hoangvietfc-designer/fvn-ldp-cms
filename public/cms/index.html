@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMS FVN</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/cms/admin.css">
+  <script src="/cms/admin.js" defer></script>
+</head>
+<body class="cms-body">
+  <header class="cms-header">
+    <a href="/admin" class="cms-brand" aria-label="Trang quản trị FVN"><span>FVN</span><span>Quản trị nội dung</span></a>
+    <div class="cms-header-actions">
+      <button class="button button-primary" type="button" id="cms-add-article" hidden>Tạo bài viết</button>
+      <button class="text-link cms-invite-trigger" type="button" data-open-invites hidden>Mời biên tập viên</button>
+      <a href="/" class="button button-outline">Xem website</a>
+    </div>
+  </header>
+  <p class="cms-preview-notice" data-preview-banner hidden><strong>Bản xem thử CMS</strong><span>Chế độ chỉ đọc với nội dung đã xuất bản.</span></p>
+  <main class="cms-shell">
+    <aside class="cms-sidebar" aria-label="Danh mục quản trị">
+      <div class="cms-rail">
+        <h2 id="cms-nav-title">Nhóm nội dung</h2>
+        <nav class="cms-nav" aria-labelledby="cms-nav-title"></nav>
+      </div>
+      <section class="cms-records" aria-labelledby="cms-list-title" hidden>
+        <h2 id="cms-list-title">Danh sách</h2>
+        <div class="cms-list"></div>
+      </section>
+    </aside>
+    <section class="cms-editor" aria-labelledby="cms-title">
+      <div class="cms-intro"><div>
+        <p class="cms-type"></p>
+        <h1 id="cms-title">Nội dung website</h1>
+        <p class="cms-state"></p>
+      </div><div class="cms-editor-links"><a href="/" class="text-link cms-public-link" hidden>Xem trang đã đăng</a><a href="/" class="text-link cms-preview-link" target="_blank" rel="noopener" hidden>Xem bản nháp</a></div></div>
+      <p class="cms-status" role="status" aria-live="polite">Đang tải nội dung…</p>
+      <form id="cms-editor-form" hidden novalidate>
+        <div class="cms-fields"></div>
+        <div class="cms-actions">
+          <button type="button" class="button button-outline" data-action="save">Lưu bản nháp</button>
+          <button type="submit" class="button button-primary">Xuất bản</button>
+          <button type="button" class="text-link cms-hide" data-action="hide" hidden>Ẩn khỏi website</button>
+        </div>
+      </form>
+      <div class="cms-dealer-panel" hidden></div>
+    </section>
+  </main>
+  <dialog id="cms-create">
+    <form method="dialog">
+      <h2>Tạo nội dung</h2>
+      <label class="cms-field">Tiêu đề<input name="title" required maxlength="100"></label>
+      <label class="cms-field">Đường dẫn<input name="slug" required maxlength="70" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false"></label>
+      <p class="cms-dialog-error" role="status"></p>
+      <div class="cms-dialog-actions">
+        <button type="button" class="button button-outline" data-cancel>Hủy</button>
+        <button type="submit" class="button button-primary">Tạo bản nháp</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="cms-invites" aria-labelledby="cms-invites-title">
+    <h2 id="cms-invites-title">Mời biên tập viên</h2>
+    <p>Link dùng một lần và có hạn 7 ngày. Người được mời có thể sửa và lưu bản nháp.</p>
+    <div class="cms-actions">
+      <button class="button button-primary" type="button" data-new-invite>Tạo link mời</button>
+      <form method="dialog"><button class="button button-outline">Đóng</button></form>
+    </div>
+    <label class="cms-field cms-invite-result" hidden>Link mời<input type="text" data-issued-invite readonly></label>
+    <button class="button button-outline" type="button" data-copy-invite hidden>Sao chép link</button>
+    <p data-invite-status role="status"></p>
+    <ul class="cms-invite-list" aria-label="Lời mời và biên tập viên"></ul>
+  </dialog>
+  <datalist id="cms-images"></datalist>
+</body>
+</html>

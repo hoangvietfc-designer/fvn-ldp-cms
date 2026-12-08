@@ -1,0 +1,19 @@
+{
+  "name": "fvn-tomato-economy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.35.2",
+    "@tiptap/extension-image": "3.35.2",
+    "@tiptap/extension-table": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
+    "parse5": "8.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,1197 @@
+{
+  "settings": {
+    "label": "Toàn website",
+    "fields": {
+      "brandName": [
+        "Tên thương hiệu",
+        "text",
+        true
+      ],
+      "brandLogo": [
+        "Logo",
+        "image"
+      ],
+      "menuToggle": [
+        "Nhãn nút menu trên điện thoại",
+        "text",
+        true
+      ],
+      "breadcrumbHome": [
+        "Nhãn Trang chủ trong đường dẫn",
+        "text",
+        true
+      ],
+      "navLinks": [
+        "Danh sách liên kết menu",
+        "rows",
+        {
+          "label": [
+            "Nhãn",
+            "text",
+            true
+          ],
+          "href": [
+            "Đường dẫn",
+            "href",
+            true
+          ]
+        }
+      ],
+      "dealerLabel": [
+        "Nhãn nút gọi hotline",
+        "text",
+        true
+      ],
+      "footerText": [
+        "Mô tả chân trang",
+        "text",
+        true
+      ],
+      "footerTop": [
+        "Nhãn về đầu trang",
+        "text",
+        true
+      ],
+      "footerLinks": [
+        "Liên kết bổ sung",
+        "rows",
+        {
+          "label": [
+            "Nhãn",
+            "text",
+            true
+          ],
+          "href": [
+            "Đường dẫn",
+            "href",
+            true
+          ]
+        }
+      ],
+      "widgetTitle": [
+        "Nhãn nút gọi nổi",
+        "text",
+        true
+      ],
+      "detailLabel": [
+        "Nút xem chi tiết sản phẩm",
+        "text",
+        true
+      ],
+      "readLabel": [
+        "Nút đọc bài viết",
+        "text",
+        true
+      ],
+      "emptyProjects": [
+        "Thông báo khi danh sách công trình trống",
+        "text",
+        true
+      ],
+      "emptyArticles": [
+        "Thông báo khi danh sách bài viết trống",
+        "text",
+        true
+      ],
+      "projectRelatedTitle": [
+        "Tiêu đề công trình liên quan",
+        "text",
+        true
+      ],
+      "projectBackLabel": [
+        "Nhãn về thư viện công trình",
+        "text",
+        true
+      ],
+      "projectBackHref": [
+        "Đường dẫn về thư viện công trình",
+        "href",
+        true
+      ],
+      "consultLabel": [
+        "Nhãn nút gọi tư vấn",
+        "text",
+        true
+      ],
+      "productsLabel": [
+        "Nhãn xem hai dòng sản phẩm",
+        "text",
+        true
+      ],
+      "productsHref": [
+        "Đường dẫn xem sản phẩm",
+        "href",
+        true
+      ],
+      "locationLabel": [
+        "Nhãn địa điểm công trình",
+        "text",
+        true
+      ],
+      "applicationLabel": [
+        "Nhãn hạng mục",
+        "text",
+        true
+      ],
+      "projectMaterialLabel": [
+        "Nhãn dòng và mã lam",
+        "text",
+        true
+      ],
+      "pendingLabel": [
+        "Giá trị chưa xác nhận",
+        "text",
+        true
+      ],
+      "articleRelatedTitle": [
+        "Tiêu đề bài viết liên quan",
+        "text",
+        true
+      ],
+      "articleBackLabel": [
+        "Nhãn về tin tức",
+        "text",
+        true
+      ],
+      "articleBackHref": [
+        "Đường dẫn về tin tức",
+        "href",
+        true
+      ],
+      "tocLabel": [
+        "Nhãn mục lục bài viết",
+        "text",
+        true
+      ]
+    },
+    "groups": {
+      "Nhận diện": [
+        "brandName",
+        "brandLogo",
+        "menuToggle",
+        "breadcrumbHome"
+      ],
+      "Điều hướng và nút đại lý": [
+        "navLinks",
+        "dealerLabel"
+      ],
+      "Chân trang": [
+        "footerText",
+        "footerTop",
+        "footerLinks"
+      ],
+      "Bong bóng liên hệ": [
+        "widgetTitle"
+      ],
+      "Trang chi tiết và thẻ danh sách": [
+        "detailLabel",
+        "readLabel",
+        "emptyProjects",
+        "emptyArticles",
+        "projectRelatedTitle",
+        "projectBackLabel",
+        "projectBackHref",
+        "consultLabel",
+        "productsLabel",
+        "productsHref",
+        "locationLabel",
+        "applicationLabel",
+        "projectMaterialLabel",
+        "pendingLabel",
+        "articleRelatedTitle",
+        "articleBackLabel",
+        "articleBackHref",
+        "tocLabel"
+      ]
+    }
+  },
+  "home": {
+    "label": "Trang chủ",
+    "fields": {
+      "kicker": [
+        "Nhãn trên banner",
+        "text",
+        true
+      ],
+      "headline": [
+        "Tiêu đề banner",
+        "text",
+        true
+      ],
+      "accent": [
+        "Cụm chữ nhấn",
+        "text",
+        true
+      ],
+      "image": [
+        "Ảnh banner",
+        "image",
+        true
+      ],
+      "aboutHeading": [
+        "Tiêu đề giới thiệu",
+        "text",
+        true
+      ],
+      "about": [
+        "Giới thiệu FVN",
+        "textarea",
+        true
+      ],
+      "projectIntro": [
+        "Mở đầu công trình",
+        "textarea",
+        true
+      ],
+      "articleIntro": [
+        "Mở đầu tin tức",
+        "textarea",
+        true
+      ],
+      "contactIntro": [
+        "Mô tả liên hệ",
+        "textarea",
+        true
+      ],
+      "phone": [
+        "Hotline",
+        "phone",
+        true
+      ],
+      "heroAlt": [
+        "Mô tả ảnh banner",
+        "text"
+      ],
+      "heroMobile": [
+        "Ảnh banner dành cho điện thoại",
+        "image"
+      ],
+      "heroCaption": [
+        "Chú thích ảnh banner",
+        "text",
+        true
+      ],
+      "heroSecondary": [
+        "Nhãn nút phụ",
+        "text",
+        true
+      ],
+      "heroSecondaryHref": [
+        "Đường dẫn nút phụ",
+        "href",
+        true
+      ],
+      "productsKicker": [
+        "Nhãn phía trên tiêu đề",
+        "text",
+        true
+      ],
+      "productsTitle": [
+        "Tiêu đề phần sản phẩm",
+        "text",
+        true
+      ],
+      "productsIntro": [
+        "Đoạn giới thiệu",
+        "text",
+        true
+      ],
+      "productsNote": [
+        "Chú thích dưới danh sách",
+        "text",
+        true
+      ],
+      "atelierTitle": [
+        "Tiêu đề",
+        "text",
+        true
+      ],
+      "atelierIntro": [
+        "Đoạn giới thiệu",
+        "text",
+        true
+      ],
+      "atelierNote": [
+        "Chú thích",
+        "text",
+        true
+      ],
+      "atelierSampleLabel": [
+        "Nhãn toàn mẫu",
+        "text",
+        true
+      ],
+      "atelierMacroLabel": [
+        "Nhãn ảnh cận",
+        "text",
+        true
+      ],
+      "atelierTones": [
+        "Các tông bề mặt",
+        "rows",
+        {
+          "name": [
+            "Tên tông",
+            "text",
+            true
+          ],
+          "sample": [
+            "Ảnh toàn mẫu",
+            "image",
+            true
+          ],
+          "macro": [
+            "Ảnh cận vân",
+            "image",
+            true
+          ],
+          "description": [
+            "Mô tả tông",
+            "textarea",
+            true
+          ]
+        }
+      ],
+      "aboutKicker": [
+        "Nhãn phần giới thiệu",
+        "text",
+        true
+      ],
+      "aboutPhoto": [
+        "Ảnh phần giới thiệu",
+        "image",
+        true
+      ],
+      "aboutPhotoAlt": [
+        "Mô tả ảnh giới thiệu",
+        "text"
+      ],
+      "aboutPhotoCaption": [
+        "Chú thích ảnh",
+        "text",
+        true
+      ],
+      "values": [
+        "Tầm nhìn, giá trị và chiến lược",
+        "rows",
+        {
+          "heading": [
+            "Tiêu đề",
+            "text",
+            true
+          ],
+          "body": [
+            "Nội dung",
+            "textarea",
+            true
+          ]
+        }
+      ],
+      "projectKicker": [
+        "Nhãn phía trên tiêu đề",
+        "text",
+        true
+      ],
+      "projectHeading": [
+        "Tiêu đề phần",
+        "text",
+        true
+      ],
+      "articleKicker": [
+        "Nhãn phía trên tiêu đề",
+        "text",
+        true
+      ],
+      "articleHeading": [
+        "Tiêu đề phần",
+        "text",
+        true
+      ],
+      "projectNote": [
+        "Chú thích",
+        "text",
+        true
+      ],
+      "filterall": [
+        "Nhãn lọc Tất cả",
+        "text",
+        true
+      ],
+      "filterbancong": [
+        "Nhãn lọc Trần ban công",
+        "text",
+        true
+      ],
+      "filtertranhien": [
+        "Nhãn lọc Trần hiên",
+        "text",
+        true
+      ],
+      "filterOther": [
+        "Nhãn lọc nhóm Khác",
+        "text",
+        true
+      ],
+      "projectOrder": [
+        "Ưu tiên hiển thị công trình",
+        "projects"
+      ],
+      "articleOrder": [
+        "Ưu tiên hiển thị bài viết",
+        "articles"
+      ],
+      "contactKicker": [
+        "Nhãn phần liên hệ",
+        "text",
+        true
+      ],
+      "contactHeading": [
+        "Tiêu đề phần liên hệ",
+        "text",
+        true
+      ],
+      "hotlineTitle": [
+        "Tiêu đề khối hotline",
+        "text",
+        true
+      ],
+      "seoTitle": [
+        "Tiêu đề trình duyệt",
+        "text"
+      ],
+      "seoDescription": [
+        "Mô tả trên công cụ tìm kiếm",
+        "textarea"
+      ],
+      "layout": [
+        "Bố cục trang chủ",
+        "layout",
+        {
+          "hero": "Banner",
+          "products": "Sản phẩm",
+          "atelier": "Thư viện bề mặt",
+          "about": "Giới thiệu công ty",
+          "projects": "Công trình",
+          "articles": "Tin tức",
+          "contact": "Liên hệ đại lý"
+        }
+      ],
+      "contactImage": [
+        "Ảnh công trình",
+        "image",
+        true
+      ],
+      "contactImageAlt": [
+        "Mô tả ảnh công trình",
+        "text"
+      ],
+      "contactCaption": [
+        "Chú thích ảnh công trình",
+        "text"
+      ],
+      "contactProject": [
+        "Trang chi tiết khi bấm ảnh",
+        "project"
+      ]
+    },
+    "groups": {
+      "Thứ tự và hiển thị các khối": [
+        "layout"
+      ],
+      "Banner": [
+        "kicker",
+        "headline",
+        "accent",
+        "image",
+        "heroAlt",
+        "heroMobile",
+        "heroCaption",
+        "heroSecondary",
+        "heroSecondaryHref"
+      ],
+      "Sản phẩm trên trang chủ": [
+        "productsKicker",
+        "productsTitle",
+        "productsIntro",
+        "productsNote"
+      ],
+      "Thư viện bề mặt": [
+        "atelierTitle",
+        "atelierIntro",
+        "atelierNote",
+        "atelierSampleLabel",
+        "atelierMacroLabel",
+        "atelierTones"
+      ],
+      "Giới thiệu công ty": [
+        "aboutKicker",
+        "aboutHeading",
+        "about",
+        "aboutPhoto",
+        "aboutPhotoAlt",
+        "aboutPhotoCaption",
+        "values"
+      ],
+      "Công trình trên trang chủ": [
+        "projectKicker",
+        "projectHeading",
+        "projectIntro",
+        "projectNote",
+        "filterall",
+        "filterbancong",
+        "filtertranhien",
+        "filterOther",
+        "projectOrder"
+      ],
+      "Tin tức trên trang chủ": [
+        "articleKicker",
+        "articleHeading",
+        "articleIntro"
+      ],
+      "Bài viết trên trang chủ": [
+        "articleOrder"
+      ],
+      "Liên hệ đại lý": [
+        "contactKicker",
+        "contactHeading",
+        "contactIntro",
+        "contactImage",
+        "contactImageAlt",
+        "contactCaption",
+        "contactProject"
+      ],
+      "Hotline": [
+        "phone",
+        "hotlineTitle"
+      ],
+      "Tiêu đề trình duyệt và SEO": [
+        "seoTitle",
+        "seoDescription"
+      ]
+    }
+  },
+  "product": {
+    "label": "Sản phẩm",
+    "fields": {
+      "summary": [
+        "Tên mô tả",
+        "text",
+        true
+      ],
+      "material": [
+        "Vật liệu nền",
+        "text",
+        true
+      ],
+      "profile": [
+        "Biên dạng",
+        "text",
+        true
+      ],
+      "finish": [
+        "Bề mặt",
+        "text",
+        true
+      ],
+      "image": [
+        "Ảnh toàn mẫu",
+        "image",
+        true
+      ],
+      "imageAlt": [
+        "Mô tả ảnh toàn mẫu",
+        "text"
+      ],
+      "grain": [
+        "Ảnh cận vân",
+        "image"
+      ],
+      "grainAlt": [
+        "Mô tả ảnh cận vân",
+        "text"
+      ],
+      "imageNote": [
+        "Chú thích ảnh",
+        "text"
+      ],
+      "paletteTitle": [
+        "Tiêu đề bảng màu",
+        "text",
+        true
+      ],
+      "paletteNote": [
+        "Chú thích bảng màu",
+        "textarea"
+      ],
+      "applications": [
+        "Giới thiệu ứng dụng",
+        "textarea",
+        true
+      ],
+      "swatches": [
+        "Bảng màu",
+        "rows",
+        {
+          "name": [
+            "Tên màu",
+            "text",
+            true
+          ],
+          "code": [
+            "Mã màu",
+            "text"
+          ],
+          "image": [
+            "Ảnh mẫu",
+            "image",
+            true
+          ]
+        }
+      ],
+      "specs": [
+        "Bảng quy cách",
+        "rows",
+        {
+          "code": [
+            "Mã mẫu",
+            "text",
+            true
+          ],
+          "size": [
+            "Kích thước và đơn vị",
+            "text",
+            true
+          ],
+          "thickness": [
+            "Độ dày và đơn vị",
+            "text",
+            true
+          ]
+        }
+      ],
+      "projectIds": [
+        "Công trình ứng dụng",
+        "projects"
+      ],
+      "title": [
+        "Tên dòng sản phẩm",
+        "text",
+        true
+      ],
+      "sampleLabel": [
+        "Nhãn ảnh toàn mẫu",
+        "text",
+        true
+      ],
+      "grainLabel": [
+        "Nhãn ảnh cận",
+        "text",
+        true
+      ],
+      "specCta": [
+        "Nhãn nút xem thông số",
+        "text",
+        true
+      ],
+      "tabSpecs": [
+        "Nhãn Thông số",
+        "text",
+        true
+      ],
+      "tabPalette": [
+        "Nhãn Bảng màu",
+        "text",
+        true
+      ],
+      "tabReading": [
+        "Nhãn Đọc mẫu",
+        "text",
+        true
+      ],
+      "tabProjects": [
+        "Nhãn Ứng dụng",
+        "text",
+        true
+      ],
+      "tabFaq": [
+        "Nhãn Hỏi đáp",
+        "text",
+        true
+      ],
+      "specTitle": [
+        "Tiêu đề thông số",
+        "text",
+        true
+      ],
+      "specIntro": [
+        "Mở đầu phần thông số",
+        "textarea",
+        true
+      ],
+      "compareCta": [
+        "Nhãn nút đến bảng so sánh",
+        "text",
+        true
+      ],
+      "materialLabel": [
+        "Nhãn Vật liệu nền",
+        "text",
+        true
+      ],
+      "profileLabel": [
+        "Nhãn Biên dạng",
+        "text",
+        true
+      ],
+      "finishLabel": [
+        "Nhãn Bề mặt",
+        "text",
+        true
+      ],
+      "specCaption": [
+        "Tiêu đề bảng quy cách",
+        "text",
+        true
+      ],
+      "specCode": [
+        "Nhãn cột Mã mẫu",
+        "text",
+        true
+      ],
+      "specSize": [
+        "Nhãn cột Kích thước",
+        "text",
+        true
+      ],
+      "specThickness": [
+        "Nhãn cột Độ dày",
+        "text",
+        true
+      ],
+      "specPending": [
+        "Thông báo khi chưa có quy cách",
+        "text",
+        true
+      ],
+      "readingTitle": [
+        "Tiêu đề hướng dẫn",
+        "text",
+        true
+      ],
+      "readingRows": [
+        "Các mục hướng dẫn",
+        "rows",
+        {
+          "heading": [
+            "Tiêu đề",
+            "text",
+            true
+          ],
+          "body": [
+            "Nội dung",
+            "textarea",
+            true
+          ]
+        }
+      ],
+      "applicationsTitle": [
+        "Tiêu đề công trình ứng dụng",
+        "text",
+        true
+      ],
+      "compareTitle": [
+        "Tiêu đề bảng so sánh",
+        "text",
+        true
+      ],
+      "compareIntro": [
+        "Mở đầu phần so sánh",
+        "textarea",
+        true
+      ],
+      "compareLink": [
+        "Nhãn xem dòng còn lại",
+        "text",
+        true
+      ],
+      "compareCriteria": [
+        "Nhãn cột tiêu chí",
+        "text",
+        true
+      ],
+      "faqTitle": [
+        "Tiêu đề câu hỏi thường gặp",
+        "text",
+        true
+      ],
+      "faqRows": [
+        "Các câu hỏi",
+        "rows",
+        {
+          "heading": [
+            "Câu hỏi",
+            "text",
+            true
+          ],
+          "body": [
+            "Câu trả lời",
+            "textarea",
+            true
+          ]
+        }
+      ],
+      "seoTitle": [
+        "Tiêu đề trình duyệt",
+        "text"
+      ],
+      "seoDescription": [
+        "Mô tả trên công cụ tìm kiếm",
+        "textarea"
+      ],
+      "compareWith": [
+        "Dòng sản phẩm đối chiếu",
+        "product"
+      ]
+    },
+    "groups": {
+      "Tên dòng và ảnh mẫu": [
+        "title",
+        "summary",
+        "image",
+        "imageAlt",
+        "grain",
+        "grainAlt",
+        "imageNote",
+        "sampleLabel",
+        "grainLabel",
+        "specCta"
+      ],
+      "Điều hướng trong trang": [
+        "tabSpecs",
+        "tabPalette",
+        "tabReading",
+        "tabProjects",
+        "tabFaq"
+      ],
+      "Thông số và quy cách": [
+        "specTitle",
+        "specIntro",
+        "compareCta",
+        "material",
+        "profile",
+        "finish",
+        "materialLabel",
+        "profileLabel",
+        "finishLabel",
+        "specCaption",
+        "specCode",
+        "specSize",
+        "specThickness",
+        "specPending",
+        "specs"
+      ],
+      "Bảng màu": [
+        "paletteTitle",
+        "paletteNote",
+        "swatches"
+      ],
+      "Hướng dẫn đọc mẫu": [
+        "readingTitle",
+        "readingRows"
+      ],
+      "Công trình ứng dụng": [
+        "applicationsTitle",
+        "applications",
+        "projectIds"
+      ],
+      "Bảng so sánh": [
+        "compareWith",
+        "compareTitle",
+        "compareIntro",
+        "compareLink",
+        "compareCriteria"
+      ],
+      "Câu hỏi thường gặp": [
+        "faqTitle",
+        "faqRows"
+      ],
+      "Tiêu đề trình duyệt và SEO": [
+        "seoTitle",
+        "seoDescription"
+      ]
+    },
+    "create": true,
+    "defaults": {
+      "sampleLabel": "Toàn mẫu",
+      "grainLabel": "Cận đường vân",
+      "specCta": "Xem thông số",
+      "tabSpecs": "Thông số",
+      "tabPalette": "Bảng màu",
+      "tabReading": "Đọc mẫu",
+      "tabProjects": "Ứng dụng",
+      "tabFaq": "Hỏi đáp",
+      "specTitle": "Thông số sản phẩm",
+      "specIntro": "Đối chiếu kích thước và độ dày theo mã mẫu.",
+      "compareCta": "So sánh sản phẩm",
+      "materialLabel": "Vật liệu nền",
+      "profileLabel": "Biên dạng",
+      "finishLabel": "Bề mặt",
+      "specCaption": "Quy cách theo mã mẫu",
+      "specCode": "Mã mẫu",
+      "specSize": "Kích thước",
+      "specThickness": "Độ dày",
+      "specPending": "Quy cách đang cập nhật.",
+      "paletteTitle": "Bảng màu",
+      "readingTitle": "Cách đọc mẫu lam",
+      "applicationsTitle": "Công trình ứng dụng",
+      "applications": "Xem các công trình ứng dụng dòng sản phẩm này.",
+      "faqTitle": "Câu hỏi thường gặp",
+      "compareTitle": "So sánh sản phẩm",
+      "compareIntro": "Đối chiếu thông tin vật liệu và bề mặt giữa hai dòng.",
+      "compareLink": "Xem dòng đối chiếu",
+      "compareCriteria": "Tiêu chí"
+    }
+  },
+  "project": {
+    "label": "Công trình",
+    "create": true,
+    "fields": {
+      "title": [
+        "Tên công trình",
+        "text",
+        true
+      ],
+      "category": [
+        "Hạng mục",
+        "text",
+        true
+      ],
+      "filter": [
+        "Nhóm bộ lọc",
+        "select",
+        {
+          "ban-cong": "Trần ban công",
+          "tran-hien": "Trần hiên",
+          "khac": "Khác"
+        }
+      ],
+      "summary": [
+        "Giới thiệu công trình",
+        "textarea",
+        true
+      ],
+      "image": [
+        "Ảnh toàn cảnh",
+        "image",
+        true
+      ],
+      "imageAlt": [
+        "Mô tả ảnh toàn cảnh",
+        "text"
+      ],
+      "caption": [
+        "Chú thích ảnh toàn cảnh",
+        "text"
+      ],
+      "heading": [
+        "Tiêu đề chi tiết",
+        "text",
+        true
+      ],
+      "body": [
+        "Nội dung chi tiết",
+        "textarea",
+        true
+      ],
+      "location": [
+        "Địa điểm",
+        "text"
+      ],
+      "material": [
+        "Dòng và mã lam",
+        "text"
+      ],
+      "detailImage": [
+        "Ảnh cận",
+        "image"
+      ],
+      "detailCaption": [
+        "Chú thích ảnh cận",
+        "text"
+      ],
+      "observation": [
+        "Chú thích trong danh sách ứng dụng",
+        "textarea"
+      ],
+      "detailImageAlt": [
+        "Mô tả ảnh cận",
+        "text"
+      ],
+      "gallery": [
+        "Ảnh bổ sung",
+        "rows",
+        {
+          "image": [
+            "Ảnh",
+            "image",
+            true
+          ],
+          "alt": [
+            "Mô tả ảnh",
+            "text"
+          ],
+          "caption": [
+            "Chú thích",
+            "text"
+          ]
+        }
+      ],
+      "seoTitle": [
+        "Tiêu đề trình duyệt",
+        "text"
+      ],
+      "seoDescription": [
+        "Mô tả trên công cụ tìm kiếm",
+        "textarea"
+      ]
+    },
+    "groups": {
+      "Thông tin công trình": [
+        "title",
+        "category",
+        "filter",
+        "summary",
+        "heading",
+        "body",
+        "location",
+        "material",
+        "observation"
+      ],
+      "Ảnh công trình": [
+        "image",
+        "imageAlt",
+        "caption",
+        "detailImage",
+        "detailImageAlt",
+        "detailCaption",
+        "gallery"
+      ],
+      "Tiêu đề trình duyệt và SEO": [
+        "seoTitle",
+        "seoDescription"
+      ]
+    }
+  },
+  "article": {
+    "label": "Bài viết",
+    "create": true,
+    "fields": {
+      "title": [
+        "Tiêu đề bài viết",
+        "text",
+        true
+      ],
+      "category": [
+        "Chủ đề",
+        "text",
+        true
+      ],
+      "summary": [
+        "Đoạn giới thiệu",
+        "textarea",
+        true
+      ],
+      "image": [
+        "Ảnh bìa",
+        "image",
+        true
+      ],
+      "imageAlt": [
+        "Mô tả ảnh bìa",
+        "text"
+      ],
+      "caption": [
+        "Chú thích ảnh bìa",
+        "text"
+      ],
+      "sections": [
+        "Các mục bài viết",
+        "rows",
+        {
+          "anchor": [
+            "ID mục lục dùng trong liên kết (tùy chọn)",
+            "slug"
+          ],
+          "heading": [
+            "Tiêu đề mục",
+            "text",
+            true
+          ],
+          "bodyHtml": [
+            "Nội dung bài viết",
+            "rich"
+          ],
+          "body": [
+            "Nội dung văn bản cũ",
+            "textarea"
+          ],
+          "image": [
+            "Ảnh trong mục",
+            "image"
+          ],
+          "imageAlt": [
+            "Mô tả ảnh",
+            "text"
+          ],
+          "imageCaption": [
+            "Chú thích ảnh",
+            "text"
+          ],
+          "table": [
+            "Bảng. Dòng đầu là tiêu đề, ngăn cột bằng dấu |",
+            "textarea"
+          ]
+        }
+      ],
+      "actionLabel": [
+        "Nhãn nút cuối bài",
+        "text",
+        true
+      ],
+      "actionHref": [
+        "Đường dẫn nút cuối bài",
+        "href",
+        true
+      ],
+      "seoTitle": [
+        "Tiêu đề trình duyệt",
+        "text"
+      ],
+      "seoDescription": [
+        "Mô tả trên công cụ tìm kiếm",
+        "textarea"
+      ]
+    },
+    "groups": {
+      "Thông tin bài viết": [
+        "title",
+        "category",
+        "summary",
+        "image",
+        "imageAlt",
+        "caption"
+      ],
+      "Nội dung bài viết": [
+        "sections"
+      ],
+      "Nút ở cuối bài": [
+        "actionLabel",
+        "actionHref"
+      ],
+      "Tiêu đề trình duyệt và SEO": [
+        "seoTitle",
+        "seoDescription"
+      ]
+    }
+  }
+}
