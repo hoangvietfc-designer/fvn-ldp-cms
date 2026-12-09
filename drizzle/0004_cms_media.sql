@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS cms_media (
+  id TEXT PRIMARY KEY NOT NULL,
+  body BYTEA NOT NULL,
+  content_type TEXT NOT NULL
+);

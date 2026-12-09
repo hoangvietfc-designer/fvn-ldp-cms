@@ -9,6 +9,7 @@ Phân công theo vai trò xem [docs/ROLES.md](docs/ROLES.md). Bối cảnh kỹ 
 - [x] Khởi tạo git, push lên `github.com/hoangvietfc-designer/fvn-ldp-cms`
 - [x] Deploy bản tĩnh (public/ only) lên Vercel tạm thời
 - [x] Viết SRS, phân vai trò A/B, tài liệu bàn giao nội bộ
+- [x] Nối CMS vào Supabase Postgres thật (thay D1/R2), gate `/admin` bằng Basic Auth tạm, đã test đọc/ghi thật trên Supabase
 
 ## Đã xong (B — Front-end)
 
@@ -22,9 +23,8 @@ Phân công theo vai trò xem [docs/ROLES.md](docs/ROLES.md). Bối cảnh kỹ 
 
 ## Đang chờ (A — Backend/Infra)
 
-- [ ] Thiết kế lớp xác thực CMS thay thế "Sign in with ChatGPT" (bắt buộc trước khi public CMS thật)
+- [ ] Thay Basic Auth tạm bằng xác thực CMS thật (nhiều người dùng, đổi mật khẩu được, không hard-code trong env) trước khi public rộng rãi
 - [ ] Chọn & dựng VPS: Nginx + TLS, systemd/pm2, domain thật
-- [ ] Thay D1/R2 bằng database + object storage thật có backup
 - [ ] Đổi `seoOrigin` trong `worker/seo.js` sang domain thật, rà soát lại sitemap/canonical/OG
 - [ ] Quyết định có claim lại deployment Vercel tạm hay bỏ (hết hạn nếu không claim)
 

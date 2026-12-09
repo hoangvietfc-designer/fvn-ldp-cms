@@ -3,3 +3,5 @@
 
 .fvn-local/
 .vercel
+.env
+.env.*
