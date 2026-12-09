@@ -36,6 +36,8 @@ const [seed, schema, cms, access, publicCms, richText, seo, worker] = await Prom
 const data = JSON.stringify(JSON.parse(seed));
 const kinds = JSON.stringify(JSON.parse(schema));
 await mkdir('dist/server', { recursive: true });
+// The Vercel rewrite must reach the worker before static templates can shadow it.
+await mkdir('dist/vercel-static', { recursive: true });
 await mkdir('dist/.openai', { recursive: true });
 await copyFile('.openai/hosting.json', 'dist/.openai/hosting.json');
 const source = `import { normalizeArticleHtml } from './src/article-html.js';\nconst assetIndex = ${JSON.stringify(assets)};\nconst cmsSeed = ${data};\nconst cmsKinds = ${kinds};\n\n${cms}\n\n${access}\n\n${publicCms}\n\n${richText}\n\n${seo}\n\n${worker}`;

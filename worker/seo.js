@@ -1,8 +1,8 @@
 const seoOrigin = 'https://fvn-tomato-economy.onecus-crm-9497.chatgpt.site';
 const seoHiddenHeaders = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
-function seoUrl(path) {
-  return new URL(path, seoOrigin).href;
+function seoUrl(path, origin) {
+  return new URL(path, origin || seoOrigin).href;
 }
 
 function seoPublishedPath(id) {
@@ -25,7 +25,7 @@ async function seoDiscovery(request, env, pathname) {
   const isRobots = pathname === '/robots.txt';
   let body;
   if (isRobots) {
-    body = 'User-agent: *\nDisallow: /api/\n\nSitemap: ' + seoUrl('/sitemap.xml') + '\n';
+    body = 'User-agent: *\nDisallow: /api/\n\nSitemap: ' + seoUrl('/sitemap.xml', env.SEO_ORIGIN) + '\n';
   } else {
     const rows = await cmsRows(env);
     const dates = new Map(rows.map(row => [row.id, seoDate(row.published_at)]));
@@ -34,7 +34,7 @@ async function seoDiscovery(request, env, pathname) {
       .filter(page => page.path)
       .sort((left, right) => left.path.localeCompare(right.path));
     const entries = pages.map(({ path, date }) =>
-      '  <url><loc>' + cmsEscape(seoUrl(path)) + '</loc>' + (date ? '<lastmod>' + date + '</lastmod>' : '') + '</url>');
+      '  <url><loc>' + cmsEscape(seoUrl(path, env.SEO_ORIGIN)) + '</loc>' + (date ? '<lastmod>' + date + '</lastmod>' : '') + '</url>');
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...entries, '</urlset>', ''].join('\n');
   }
   return new Response(request.method === 'HEAD' ? null : body, { headers: {
@@ -44,16 +44,16 @@ async function seoDiscovery(request, env, pathname) {
   } });
 }
 
-function seoImage(src) {
-  return src && cmsImageAllowed(src) ? seoUrl(src) : undefined;
+function seoImage(src, origin) {
+  return src && cmsImageAllowed(src) ? seoUrl(src, origin) : undefined;
 }
 
-function seoBreadcrumb(kind, url, doc, shared, home) {
+function seoBreadcrumb(kind, url, doc, shared, home, origin) {
   const itemNames = { product: ['san-pham', 'Sản phẩm'], project: ['cong-trinh', 'Công trình'], article: ['tin-tuc', 'Tin tức'] };
   const [anchor, name] = itemNames[kind];
-  const category = seoUrl('/#' + anchor);
+  const category = seoUrl('/#' + anchor, origin);
   const navName = shared.navLinks.find(link => link.href === '/#' + anchor)?.label ?? name;
-  const items = [{ name: shared.breadcrumbHome, item: seoUrl('/') }];
+  const items = [{ name: shared.breadcrumbHome, item: seoUrl('/', origin) }];
   if (!cmsHomeTargets(home.layout).has(anchor)) items.push({ name: navName, item: category });
   items.push({ name: doc.title, item: url });
   return {
@@ -63,15 +63,15 @@ function seoBreadcrumb(kind, url, doc, shared, home) {
   };
 }
 
-function seoSchema({ kind, url, title, summary, image, doc, shared, home, modified }) {
-  const organization = { '@id': seoUrl('/#organization') };
-  const website = { '@id': seoUrl('/#website') };
+function seoSchema({ kind, url, title, summary, image, doc, shared, home, modified, origin }) {
+  const organization = { '@id': seoUrl('/#organization', origin) };
+  const website = { '@id': seoUrl('/#website', origin) };
   const page = {
     '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description: summary,
     inLanguage: 'vi', isPartOf: website, ...(image ? { image } : {}),
   };
   if (kind === 'home') {
-    const logo = seoImage(shared.brandLogo);
+    const logo = seoImage(shared.brandLogo, origin);
     return [
       {
         '@type': 'Organization', ...organization, name: shared.brandName, url,
@@ -81,7 +81,7 @@ function seoSchema({ kind, url, title, summary, image, doc, shared, home, modifi
       page,
     ];
   }
-  const breadcrumb = seoBreadcrumb(kind, url, doc, shared, home);
+  const breadcrumb = seoBreadcrumb(kind, url, doc, shared, home, origin);
   const graph = [{ ...page, breadcrumb: { '@id': breadcrumb['@id'] } }, breadcrumb];
   if (kind === 'product') {
     graph.push({
@@ -101,9 +101,9 @@ function seoSchema({ kind, url, title, summary, image, doc, shared, home, modifi
 }
 
 function seoPageHead(html, context) {
-  const { kind, id, title, summary, doc, shared } = context;
-  const url = seoUrl(seoPublishedPath(id));
-  const image = seoImage(doc.image);
+  const { kind, id, title, summary, doc, shared, origin } = context;
+  const url = seoUrl(seoPublishedPath(id), origin);
+  const image = seoImage(doc.image, origin);
   const alt = kind === 'home' ? doc.heroAlt : doc.imageAlt;
   const social = {
     'og:type': kind === 'article' ? 'article' : 'website',

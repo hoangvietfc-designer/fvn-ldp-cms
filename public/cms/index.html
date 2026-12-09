@@ -53,7 +53,8 @@
     <form method="dialog">
       <h2>Tạo nội dung</h2>
       <label class="cms-field">Tiêu đề<input name="title" required maxlength="100"></label>
-      <label class="cms-field">Đường dẫn<input name="slug" required maxlength="70" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false"></label>
+      <label class="cms-field">Đường dẫn<input name="slug" required maxlength="70" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false" aria-describedby="cms-slug-help"></label>
+      <p class="note cms-slug-help" id="cms-slug-help">CMS tự điền từ tiêu đề. Nếu muốn sửa, dùng chữ thường không dấu, số và dấu gạch ngang. Ví dụ, “Cách chọn lam sóng” thành <code>cach-chon-lam-song</code>.</p>
       <p class="cms-dialog-error" role="status"></p>
       <div class="cms-dialog-actions">
         <button type="button" class="button button-outline" data-cancel>Hủy</button>
