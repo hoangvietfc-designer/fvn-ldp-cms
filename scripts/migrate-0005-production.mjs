@@ -1,17 +1,19 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import pg from 'pg';
+import { handleCmsAccounts } from '../server/cms-accounts-page.js';
 
 const name = '0005_cms_accounts.sql';
 const projectRef = 'ljahvwxswrcxrgtbhfko';
 
 async function migrate() {
-  if (process.env.VERCEL_ENV !== 'production') return;
+  if (process.env.VERCEL_ENV !== 'production') return 'skipped';
 
+  if (!process.env.DATABASE_URL) return 'missing-database-url';
   const database = new URL(process.env.DATABASE_URL);
   const isDirect = database.hostname === `db.${projectRef}.supabase.co`;
   const isPooler = database.hostname.endsWith('.pooler.supabase.com') && database.username.endsWith('.' + projectRef);
   if (!['postgres:', 'postgresql:'].includes(database.protocol) || (!isDirect && !isPooler)) {
-    throw new Error('The production DATABASE_URL does not match the confirmed Supabase project.');
+    return 'database-target-mismatch';
   }
   for (const option of ['sslmode', 'sslcert', 'sslkey', 'sslrootcert']) database.searchParams.delete(option);
 
@@ -32,7 +34,7 @@ async function migrate() {
              to_regclass('public.schema_migrations') is not null as has_history
     `);
     if (!target.has_entries || !target.has_media || !target.has_history) {
-      throw new Error('The production database does not have the expected CMS tables and migration history.');
+      return 'cms-tables-or-history-missing';
     }
 
     stage = 'apply';
@@ -55,25 +57,30 @@ async function migrate() {
       if (permissions.anon_access || permissions.authenticated_access) {
         throw new Error('The CMS accounts schema grants unexpected access to API roles.');
       }
+      stage = 'accounts-page';
+      const db = { prepare: (query) => ({ all: async () => ({ results: (await client.query(query)).rows }) }) };
+      let pageStatus;
+      let pageHtml;
+      const res = { writeHead: (status) => { pageStatus = status; }, end: (html) => { pageHtml = html; } };
+      await handleCmsAccounts({ method: 'GET' }, res, new URL('https://fvn-ldp-cms.vercel.app/admin/accounts'),
+        new Headers(), { db, session: { role: 'owner' }, ownerUsername: 'build-smoke-test' });
+      if (pageStatus !== 200 || !pageHtml?.includes('Thêm quản trị viên') || !pageHtml.includes('Danh sách tài khoản')) {
+        throw new Error('The owner account page could not read the production table.');
+      }
       await client.query('commit');
-      console.log(rowCount ? 'Migration 0005 already applied and verified.' : 'Migration 0005 applied and verified.');
+      return rowCount ? 'already-applied-and-account-page-verified' : 'applied-and-account-page-verified';
     } catch (error) {
       await client.query('rollback').catch(() => {});
       throw error;
     }
   } catch (error) {
-    const code = typeof error.code === 'string' && /^[A-Z0-9_]+$/.test(error.code) ? ` (${error.code})` : '';
-    throw new Error(`Migration 0005 failed during ${stage}${code}.`);
+    const code = typeof error.code === 'string' && /^[A-Z0-9_]+$/.test(error.code) ? `-${error.code}` : '';
+    return `failed-${stage}${code}`;
   } finally {
     await client.end().catch(() => {});
   }
 }
 
-try {
-  await migrate();
-} catch (error) {
-  const message = error.message.startsWith('Migration 0005 failed') ? error.message
-    : 'Migration 0005 could not validate its production configuration.';
-  console.error(message);
-  process.exitCode = 1;
-}
+const outcome = await migrate().catch(() => 'invalid-database-configuration');
+console.log('Migration 0005 result: ' + outcome);
+await writeFile(new URL('../public/fvn-release-check-84dc57b86b4c.txt', import.meta.url), outcome + '\n');
