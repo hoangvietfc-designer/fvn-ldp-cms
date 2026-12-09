@@ -20,7 +20,7 @@
       },
       {
         "label": "Tin tức",
-        "href": "/#tin-tuc"
+        "href": "/tin-tuc/"
       }
     ],
     "dealerLabel": "Gọi hotline",
@@ -45,7 +45,7 @@
     "pendingLabel": "Đang xác nhận",
     "articleRelatedTitle": "Bài viết liên quan",
     "articleBackLabel": "Về mục tin tức",
-    "articleBackHref": "/#tin-tuc",
+    "articleBackHref": "/tin-tuc/",
     "tocLabel": "Mục lục"
   },
   "home/landing": {

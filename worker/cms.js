@@ -38,6 +38,8 @@ function cmsNormalize(id, stored) {
     }
   }
   if (kind === 'settings') {
+    result.navLinks = result.navLinks.map(link => link.href === '/#tin-tuc' ? { ...link, href: '/tin-tuc/' } : link);
+    if (result.articleBackHref === '/#tin-tuc') result.articleBackHref = baseline.articleBackHref;
     const previousLabels = { dealerLabel: 'Đăng ký làm đại lý', consultLabel: 'Liên hệ tư vấn', widgetTitle: 'Liên hệ' };
     for (const [key, label] of Object.entries(previousLabels)) {
       if (result[key] === label) result[key] = baseline[key];

@@ -47,6 +47,9 @@ export default {
     if (url.pathname === '/index.html' && ['GET', 'HEAD'].includes(request.method)) {
       return new Response(null, { status: 308, headers: { Location: '/' + url.search } });
     }
+    if (['/tin-tuc', '/tin-tuc/_list.html'].includes(url.pathname) && ['GET', 'HEAD'].includes(request.method)) {
+      return new Response(null, { status: 308, headers: { Location: cmsArticles + url.search } });
+    }
     if (url.pathname === '/robots.txt' || url.pathname === '/sitemap.xml') {
       try {
         return await seoDiscovery(request, env, url.pathname);
