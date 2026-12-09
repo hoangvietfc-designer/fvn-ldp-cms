@@ -1,0 +1,11 @@
+CREATE SCHEMA IF NOT EXISTS cms_private;
+REVOKE ALL ON SCHEMA cms_private FROM PUBLIC;
+
+CREATE TABLE IF NOT EXISTS cms_private.accounts (
+  id TEXT PRIMARY KEY NOT NULL,
+  username TEXT NOT NULL UNIQUE,
+  password_salt TEXT NOT NULL,
+  password_hash TEXT NOT NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  session_version INTEGER NOT NULL DEFAULT 0
+);

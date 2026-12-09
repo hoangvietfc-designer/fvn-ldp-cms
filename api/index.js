@@ -1,5 +1,6 @@
 import { Readable } from 'node:stream';
-import { cmsLoginPath, cmsLogoutPath, handleCmsLogin, hasCmsSession, isCmsSameOrigin, redirectToCms } from '../server/cms-login.js';
+import { cmsAccountsPath, handleCmsAccounts } from '../server/cms-accounts-page.js';
+import { cmsLoginPath, cmsLogoutPath, handleCmsLogin, isCmsSameOrigin, readCmsSession, redirectToCms } from '../server/cms-login.js';
 import { createEnv } from '../server/pg-env.js';
 
 let workerPromise;
@@ -14,7 +15,7 @@ const env = createEnv({ adminEmail, initialEditorInvite: process.env.CMS_INITIAL
 const publicCmsPaths = new Set(['/cms/invite.js', '/cms/admin.css', '/api/cms/public-preview']);
 const adminPagePaths = new Set(['/admin', '/admin/', '/cms', '/cms/', '/cms/index.html']);
 
-function needsOwnerAuth(pathname) {
+function requiresCmsAuth(pathname) {
   if (publicCmsPaths.has(pathname)) return false;
   if (adminPagePaths.has(pathname)) return true;
   if (pathname === '/cms' || pathname.startsWith('/cms/')) return true;
@@ -55,11 +56,18 @@ export default async function handler(req, res) {
   try {
     const username = process.env.CMS_ADMIN_USER || 'fvn-owner';
     const password = process.env.CMS_ADMIN_PASSWORD;
-    const session = hasCmsSession(headers, password);
+    const protectedRoute = requiresCmsAuth(url.pathname);
+    const accountsPage = url.pathname === cmsAccountsPath;
+    const session = protectedRoute || accountsPage || url.pathname === cmsLoginPath
+      ? await readCmsSession(headers, password, env.DB)
+      : null;
     if (url.pathname === cmsLoginPath || url.pathname === cmsLogoutPath) {
-      return await handleCmsLogin(req, res, url, headers, { username, password, session });
+      return await handleCmsLogin(req, res, url, headers, { username, password, session, db: env.DB });
     }
-    if (needsOwnerAuth(url.pathname)) {
+    if (accountsPage) {
+      return await handleCmsAccounts(req, res, url, headers, { db: env.DB, session, ownerUsername: username });
+    }
+    if (protectedRoute) {
       if (!session && !checkBasicAuth(headers, username, password)) {
         if (adminPagePaths.has(url.pathname) && ['GET', 'HEAD'].includes(req.method)) {
           return redirectToCms(res, cmsLoginPath);
@@ -77,8 +85,9 @@ export default async function handler(req, res) {
         res.writeHead(403, { 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' });
         return res.end(JSON.stringify({ message: 'Yêu cầu không hợp lệ.' }));
       }
-      headers.set('oai-authenticated-user-id', 'fvn-vercel-owner');
-      headers.set('oai-authenticated-user-email', adminEmail);
+      const admin = session?.role === 'admin';
+      headers.set('oai-authenticated-user-id', admin ? session.id : 'fvn-vercel-owner');
+      headers.set('oai-authenticated-user-email', admin ? `${session.username}@fvn.local` : adminEmail);
     }
 
     const init = { method: req.method, headers };
@@ -87,7 +96,7 @@ export default async function handler(req, res) {
       init.duplex = 'half';
     }
     const worker = await loadWorker();
-    const requestEnv = session ? { ...env, CMS_SESSION_LOGIN: true } : env;
+    const requestEnv = session ? { ...env, CMS_SESSION_ROLE: session.role } : env;
     const response = await worker.fetch(new Request(url, init), requestEnv);
     res.writeHead(response.status, Object.fromEntries(response.headers));
     res.end(Buffer.from(await response.arrayBuffer()));

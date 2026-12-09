@@ -160,7 +160,7 @@ async function cmsSave(request, env, role) {
     return json({ message: 'Yêu cầu chỉnh sửa không hợp lệ.' }, 400);
   }
   const { id, action, revision } = form;
-  if (role !== 'owner' && action !== 'save') return json({ message: 'Chỉ chủ sở hữu mới có quyền xuất bản hoặc ẩn nội dung.' }, 403);
+  if (!cmsCanPublish(role) && action !== 'save') return json({ message: 'Tài khoản này chưa có quyền xuất bản hoặc ẩn nội dung.' }, 403);
   const [kind] = id.split('/');
   const type = cmsKinds[kind];
   const initial = cmsSeed[id];

@@ -1,5 +1,6 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { Readable } from 'node:stream';
+import { authenticateCmsAccount, loadCmsAccountSession, normalizeCmsUsername } from './cms-accounts.js';
 
 export const cmsLoginPath = '/admin/login';
 export const cmsLogoutPath = '/admin/logout';
@@ -11,6 +12,12 @@ const privateHeaders = {
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
   'X-Robots-Tag': 'noindex, nofollow',
+};
+export const cmsFormHeaders = {
+  ...privateHeaders,
+  'Content-Type': 'text/html; charset=utf-8',
+  'Referrer-Policy': 'same-origin',
+  'Content-Security-Policy': "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
 };
 
 function sameValue(left, right) {
@@ -30,17 +37,18 @@ function sessionCookie(value, maxAge) {
   return `${cookieName}=${value}; Max-Age=${maxAge}; Path=/; HttpOnly; SameSite=Lax${secure}`;
 }
 
-export function hasCmsSession(headers, password) {
-  if (!password) return false;
+export async function readCmsSession(headers, password, db) {
+  if (!password) return null;
   const cookie = (headers.get('cookie') || '').split(';')
     .map((part) => part.trim())
     .find((part) => part.startsWith(cookieName + '='));
   const token = cookie?.slice(cookieName.length + 1);
-  const match = /^(\d{10}\.[a-f0-9]{32})\.([\w-]{43})$/.exec(token || '');
-  if (!match) return false;
-  const [, value, signature] = match;
-  return Number(value.split('.')[0]) > Math.floor(Date.now() / 1000)
-    && sameValue(signature, signSession(value, password));
+  const match = /^((\d{10})\.[a-f0-9]{32}(?:\.([a-f0-9-]{36})\.(\d{1,10}))?)\.([\w-]{43})$/.exec(token || '');
+  if (!match) return null;
+  const [, value, expiry, id, version, signature] = match;
+  if (Number(expiry) <= Math.floor(Date.now() / 1000) || !sameValue(signature, signSession(value, password))) return null;
+  if (!id) return { role: 'owner' };
+  return loadCmsAccountSession(db, id, Number(version));
 }
 
 export function isCmsSameOrigin(headers, url) {
@@ -56,12 +64,7 @@ export function redirectToCms(res, location, cookie) {
 
 function loginPage(req, res, { status = 200, error = '', disabled = false } = {}) {
   const errorId = error ? ' aria-describedby="login-error"' : '';
-  res.writeHead(status, {
-    ...privateHeaders,
-    'Content-Type': 'text/html; charset=utf-8',
-    'Referrer-Policy': 'same-origin',
-    'Content-Security-Policy': "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
-  });
+  res.writeHead(status, cmsFormHeaders);
   if (req.method === 'HEAD') return res.end();
   res.end(`<!doctype html>
 <html lang="vi">
@@ -99,7 +102,7 @@ function loginPage(req, res, { status = 200, error = '', disabled = false } = {}
 </html>`);
 }
 
-async function readLoginForm(req, headers) {
+export async function readCmsForm(req, headers) {
   if (headers.get('content-type')?.split(';')[0].trim() !== 'application/x-www-form-urlencoded'
       || Number(headers.get('content-length')) > formLimit) return null;
   const reader = Readable.toWeb(req).getReader();
@@ -118,7 +121,7 @@ async function readLoginForm(req, headers) {
   }
 }
 
-export async function handleCmsLogin(req, res, url, headers, { username, password, session }) {
+export async function handleCmsLogin(req, res, url, headers, { username, password, session, db }) {
   const logout = url.pathname === cmsLogoutPath;
   if (!logout && (req.method === 'GET' || req.method === 'HEAD')) {
     if (session) return redirectToCms(res, '/admin');
@@ -145,14 +148,20 @@ export async function handleCmsLogin(req, res, url, headers, { username, passwor
       disabled: true,
     });
   }
-  const form = await readLoginForm(req, headers);
+  const form = await readCmsForm(req, headers);
   if (!form) return loginPage(req, res, { status: 400, error: 'Không thể đọc thông tin đăng nhập.' });
-  const validUser = sameValue(form.get('username') ?? '', username);
-  const validPassword = sameValue(form.get('password') ?? '', password);
-  if (!validUser || !validPassword) {
+  const enteredName = form.get('username') ?? '';
+  const enteredPassword = form.get('password') ?? '';
+  const accountName = normalizeCmsUsername(enteredName);
+  const isOwnerName = accountName === normalizeCmsUsername(username);
+  const identity = isOwnerName
+    ? (sameValue(enteredName, username) && sameValue(enteredPassword, password) ? { role: 'owner' } : null)
+    : await authenticateCmsAccount(db, accountName, enteredPassword);
+  if (!identity) {
     return loginPage(req, res, { status: 401, error: 'Tên đăng nhập hoặc mật khẩu chưa đúng. Vui lòng thử lại.' });
   }
   const expires = Math.floor(Date.now() / 1000) + sessionSeconds;
-  const value = `${expires}.${randomBytes(16).toString('hex')}`;
+  const account = identity.role === 'admin' ? `.${identity.id}.${identity.version}` : '';
+  const value = `${expires}.${randomBytes(16).toString('hex')}${account}`;
   return redirectToCms(res, '/admin', sessionCookie(`${value}.${signSession(value, password)}`, sessionSeconds));
 }
