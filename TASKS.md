@@ -10,9 +10,12 @@ Phân công theo vai trò xem [docs/ROLES.md](docs/ROLES.md). Bối cảnh kỹ 
 - [x] Deploy bản tĩnh (public/ only) lên Vercel tạm thời
 - [x] Viết SRS, phân vai trò A/B, tài liệu bàn giao nội bộ
 
+## Đã xong (B — Front-end)
+
+- [x] Rà soát giao diện landing page trên các breakpoint (mobile/tablet/desktop)
+
 ## Đang chờ (B — Front-end)
 
-- [ ] Rà soát giao diện landing page trên các breakpoint (mobile/tablet/desktop)
 - [ ] Rà soát 3 trang công trình, 2 trang sản phẩm, 3 bài viết — nội dung/ảnh hiện tại là placeholder, chờ thay bằng nội dung chính thức khi có
 - [ ] Kiểm tra và tinh chỉnh các marker `<!--cms:key-->` theo quy tắc trong `docs/ROLES.md` nếu cần đổi layout quanh nội dung CMS
 - [ ] Báo A nếu cần route API mới hoặc đổi field dữ liệu nào đó cho giao diện
