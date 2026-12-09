@@ -58,7 +58,8 @@ export default async function handler(req, res) {
     const password = process.env.CMS_ADMIN_PASSWORD;
     const protectedRoute = requiresCmsAuth(url.pathname);
     const accountsPage = url.pathname === cmsAccountsPath;
-    const session = protectedRoute || accountsPage || url.pathname === cmsLoginPath
+    const draftPreview = ['GET', 'HEAD'].includes(req.method) && url.searchParams.has('cms-preview');
+    const session = protectedRoute || accountsPage || draftPreview || url.pathname === cmsLoginPath
       ? await readCmsSession(headers, password, env.DB)
       : null;
     if (url.pathname === cmsLoginPath || url.pathname === cmsLogoutPath) {
@@ -67,8 +68,9 @@ export default async function handler(req, res) {
     if (accountsPage) {
       return await handleCmsAccounts(req, res, url, headers, { db: env.DB, session, ownerUsername: username });
     }
+    const authorized = (protectedRoute || draftPreview) && (session || checkBasicAuth(headers, username, password));
     if (protectedRoute) {
-      if (!session && !checkBasicAuth(headers, username, password)) {
+      if (!authorized) {
         if (adminPagePaths.has(url.pathname) && ['GET', 'HEAD'].includes(req.method)) {
           return redirectToCms(res, cmsLoginPath);
         }
@@ -85,6 +87,8 @@ export default async function handler(req, res) {
         res.writeHead(403, { 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' });
         return res.end(JSON.stringify({ message: 'Yêu cầu không hợp lệ.' }));
       }
+    }
+    if (authorized) {
       const admin = session?.role === 'admin';
       headers.set('oai-authenticated-user-id', admin ? session.id : 'fvn-vercel-owner');
       headers.set('oai-authenticated-user-email', admin ? `${session.username}@fvn.local` : adminEmail);

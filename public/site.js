@@ -29,3 +29,13 @@ grainButtons.forEach((button) => {
     atelierTone.textContent = description;
   });
 });
+
+
+const dealerCall = document.querySelector('.hotline-call');
+const floatingCall = document.querySelector('.contact-widget');
+if (dealerCall && floatingCall && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    floatingCall.hidden = entry.intersectionRatio >= 0.5;
+  }, { threshold: 0.5 });
+  observer.observe(dealerCall);
+}

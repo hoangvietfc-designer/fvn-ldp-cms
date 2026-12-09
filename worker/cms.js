@@ -20,6 +20,23 @@ function cmsNormalize(id, stored) {
   const result = { ...cmsDefaultFields(config.fields), ...config.defaults, ...baseline, ...savedFields };
   if (kind === 'home' && !Object.hasOwn(savedFields, 'contactProject') &&
       result.contactImage !== baseline.contactImage) result.contactProject = '';
+  if (id === 'home/landing' && !Object.hasOwn(savedFields, 'dealerPolicyTitle')) {
+    // Adopt the v23 defaults for untouched fields in older CMS records.
+    const oldLabels = {
+      contactKicker: 'Liên hệ đại lý',
+      contactHeading: 'Hợp tác phân phối Tomato & Economy.',
+      contactIntro: 'Trao đổi về dòng sản phẩm, khu vực phân phối và chính sách dành cho đại lý.',
+      hotlineTitle: 'Hotline tư vấn đại lý',
+    };
+    for (const [key, value] of Object.entries(oldLabels)) {
+      if (result[key] === value) result[key] = baseline[key];
+    }
+    const oldOrder = ['hero', 'products', 'atelier', 'about', 'projects', 'articles', 'contact'];
+    if (Array.isArray(result.layout) && result.layout.length === oldOrder.length &&
+        result.layout.every((section, index) => section.id === oldOrder[index] && section.visible === true)) {
+      result.layout = baseline.layout;
+    }
+  }
   if (kind === 'settings') {
     const previousLabels = { dealerLabel: 'Đăng ký làm đại lý', consultLabel: 'Liên hệ tư vấn', widgetTitle: 'Liên hệ' };
     for (const [key, label] of Object.entries(previousLabels)) {

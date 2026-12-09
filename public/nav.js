@@ -23,6 +23,6 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-window.matchMedia('(max-width: 760px)').addEventListener('change', (event) => {
+window.matchMedia('(max-width: 900px)').addEventListener('change', (event) => {
   if (!event.matches) setMenu(false);
 });
