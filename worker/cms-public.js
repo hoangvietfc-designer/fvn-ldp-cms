@@ -111,9 +111,8 @@ function cmsRenderShared(html, shared, kind, home) {
     if (crumb) fields.breadcrumbCategory = cmsEscape(crumb.label);
   }
   if (fields.brandName !== undefined || fields.brandLogo !== undefined) {
-    const brand = shared.brandLogo ? cmsPicture(shared.brandLogo, '', true)
-      : '<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>';
-    fields.brandMarkup = brand + `<strong>${cmsEscape(shared.brandName)}</strong>`;
+    fields.brandMarkup = shared.brandLogo ? cmsPicture(shared.brandLogo, '', true)
+      : `<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>${cmsEscape(shared.brandName)}</strong>`;
     html = html.replace(/<a\b[^>]*data-site-brand=""[^>]*>/g, tag =>
       tag.replace(/aria-label="[^"]*"/, () => `aria-label="${cmsEscape(shared.brandName)}, về trang chủ"`));
   }
