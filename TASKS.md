@@ -17,8 +17,13 @@ Phân công theo vai trò xem [docs/ROLES.md](docs/ROLES.md). Bối cảnh kỹ 
 
 ## Đang chờ (B — Front-end)
 
+**→ Giao cho B làm tiếp từ đây.** Backend đã lên thật (Supabase + Vercel), có thể test UI trực tiếp trên domain thật thay vì chỉ chạy local:
+- Landing page: https://fvn-ldp-cms.vercel.app/
+- CMS admin (để xem nội dung CMS ảnh hưởng UI thế nào): https://fvn-ldp-cms.vercel.app/admin — hỏi A xin tài khoản đăng nhập tạm.
+
 - [ ] Rà soát 3 trang công trình, 2 trang sản phẩm, 3 bài viết — nội dung/ảnh hiện tại là placeholder, chờ thay bằng nội dung chính thức khi có
 - [ ] Kiểm tra và tinh chỉnh các marker `<!--cms:key-->` theo quy tắc trong `docs/ROLES.md` nếu cần đổi layout quanh nội dung CMS
+- [ ] Test lại giao diện trên domain thật (link ở trên) sau khi CMS publish nội dung thật, không chỉ fallback tĩnh
 - [ ] Báo A nếu cần route API mới hoặc đổi field dữ liệu nào đó cho giao diện
 
 ## Đang chờ (A — Backend/Infra)
