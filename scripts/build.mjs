@@ -36,6 +36,9 @@ const [seed, schema, cms, access, publicCms, richText, seo, worker] = await Prom
 const data = JSON.stringify(JSON.parse(seed));
 const kinds = JSON.stringify(JSON.parse(schema));
 await mkdir('dist/server', { recursive: true });
+// Keep HTML templates out of Vercel's static output so the worker can render CMS data.
+await mkdir('dist/vercel-static', { recursive: true });
+await copyFile('public/style.css', 'dist/vercel-static/style.css');
 await mkdir('dist/.openai', { recursive: true });
 await copyFile('.openai/hosting.json', 'dist/.openai/hosting.json');
 const source = `import { normalizeArticleHtml } from './src/article-html.js';\nconst assetIndex = ${JSON.stringify(assets)};\nconst cmsSeed = ${data};\nconst cmsKinds = ${kinds};\n\n${cms}\n\n${access}\n\n${publicCms}\n\n${richText}\n\n${seo}\n\n${worker}`;

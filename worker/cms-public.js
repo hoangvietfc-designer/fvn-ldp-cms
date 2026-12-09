@@ -388,7 +388,7 @@ async function cmsPage(request, env, path) {
   rendered = cmsRemoveHiddenLinks(rendered, homeContent.layout, pageUrl);
   if (!preview) {
     const modified = seoDate(rows.find(row => row.id === id)?.published_at);
-    rendered = seoPageHead(rendered, { kind, id, title, summary, doc, shared, home: homeContent, modified });
+    rendered = seoPageHead(rendered, { kind, id, title, summary, doc, shared, home: homeContent, modified, origin: env.SEO_ORIGIN });
   }
   if (preview) rendered = rendered.replace(/<body[^>]*>/, tag =>
     tag + '<p class="cms-preview-banner">Bản xem trước · Nội dung chỉ hiển thị sau khi xuất bản</p>');

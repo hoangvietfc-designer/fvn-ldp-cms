@@ -68,6 +68,7 @@
 #cms-create::backdrop { background: #262c2477; }
 #cms-create h2 { font-size: 1.5rem; margin-bottom: 16px; }
 #cms-create .cms-field { margin-top: 10px; }
+.cms-slug-help { margin-top: 6px; }
 .cms-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
 .cms-dialog-error { margin-top: 9px; color: var(--brick-dark); font-size: .875rem; }
 @media (max-width: 760px) {

@@ -11,6 +11,7 @@ function loadWorker() {
 
 const adminEmail = process.env.CMS_ADMIN_EMAIL || 'owner@fvn.local';
 const env = createEnv({ adminEmail, initialEditorInvite: process.env.CMS_INITIAL_EDITOR_INVITE });
+env.SEO_ORIGIN = process.env.SITE_ORIGIN || 'https://fvn-ldp-cms.vercel.app';
 
 const publicCmsPaths = new Set(['/cms/invite.js', '/cms/admin.css', '/api/cms/public-preview']);
 const adminPagePaths = new Set(['/admin', '/admin/', '/cms', '/cms/', '/cms/index.html']);
@@ -58,8 +59,9 @@ export default async function handler(req, res) {
     const password = process.env.CMS_ADMIN_PASSWORD;
     const protectedRoute = requiresCmsAuth(url.pathname);
     const accountsPage = url.pathname === cmsAccountsPath;
-    const draftPreview = ['GET', 'HEAD'].includes(req.method) && url.searchParams.has('cms-preview');
-    const session = protectedRoute || accountsPage || draftPreview || url.pathname === cmsLoginPath
+    const optionalAuth = ['GET', 'HEAD'].includes(req.method) &&
+      (url.searchParams.has('cms-preview') || url.pathname.startsWith('/media/'));
+    const session = protectedRoute || accountsPage || optionalAuth || url.pathname === cmsLoginPath
       ? await readCmsSession(headers, password, env.DB)
       : null;
     if (url.pathname === cmsLoginPath || url.pathname === cmsLogoutPath) {
@@ -68,7 +70,7 @@ export default async function handler(req, res) {
     if (accountsPage) {
       return await handleCmsAccounts(req, res, url, headers, { db: env.DB, session, ownerUsername: username });
     }
-    const authorized = (protectedRoute || draftPreview) && (session || checkBasicAuth(headers, username, password));
+    const authorized = (protectedRoute || optionalAuth) && (session || checkBasicAuth(headers, username, password));
     if (protectedRoute) {
       if (!authorized) {
         if (adminPagePaths.has(url.pathname) && ['GET', 'HEAD'].includes(req.method)) {
