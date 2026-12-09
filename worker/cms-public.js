@@ -94,10 +94,20 @@ function cmsRenderShared(html, shared, kind, home) {
   const phoneIcon = '<span class="widget-phone" aria-hidden="true"></span>';
   fields.hotlineNumber = cmsEscape(phone);
   const currentAnchor = { product: '#san-pham', project: '#cong-trinh', article: '#tin-tuc' }[kind];
-  if (cmsChanged(shared, initial, 'navLinks')) {
-    fields.navigation = shared.navLinks.map(item => `<a href="${cmsEscape(item.href)}"${currentAnchor && item.href === '/' + currentAnchor ? ' aria-current="true"' : ''}>${cmsEscape(item.label)}</a>`).join('')
-      + `<a class="mobile-nav-contact" href="${call}">${cmsEscape(shared.dealerLabel)}</a>`;
-    const crumb = shared.navLinks.find(item => currentAnchor && item.href === '/' + currentAnchor);
+  if (cmsChanged(shared, initial, 'navLinks') || fields.dealerNavLabel !== undefined) {
+    const dealerHref = '/#dai-ly';
+    const isDealerLink = href => ['#dai-ly', '#dang-ky-dai-ly'].includes(href.replace(/^\//, ''));
+    const navLinks = shared.navLinks.some(item => isDealerLink(item.href)) ? shared.navLinks
+      : [...shared.navLinks, { href: dealerHref, label: shared.dealerNavLabel }];
+    fields.navigation = navLinks.map(item => {
+      const dealer = isDealerLink(item.href);
+      const href = dealer ? dealerHref : item.href;
+      const classes = dealer ? ' class="nav-dealer-link"' : '';
+      const current = currentAnchor && href === '/' + currentAnchor ? ' aria-current="true"' : '';
+      const label = dealer && fields.dealerNavLabel !== undefined ? shared.dealerNavLabel : item.label;
+      return `<a${classes} href="${cmsEscape(href)}"${current}>${cmsEscape(label)}</a>`;
+    }).join('') + `<a class="mobile-nav-contact" href="${call}">${cmsEscape(shared.dealerLabel)}</a>`;
+    const crumb = navLinks.find(item => currentAnchor && item.href === '/' + currentAnchor);
     if (crumb) fields.breadcrumbCategory = cmsEscape(crumb.label);
   }
   if (fields.brandName !== undefined || fields.brandLogo !== undefined) {
@@ -134,8 +144,8 @@ function cmsHomeProductCards(products, shared) {
     const slug = id.split('/')[1];
     const anchor = cmsHomeProductId(slug);
     return `<article class="product-card" id="${anchor}" aria-labelledby="${anchor}-title" tabindex="-1">
-      <div class="product-copy"><h3 id="${anchor}-title">${cmsEscape(product.title)}</h3><p><strong>${cmsEscape(product.material)}</strong></p></div>
       <div class="product-visual product-visual-${slug === 'economy' ? 'light' : 'warm'}">${cmsPicture(product.image, product.imageAlt || product.title)}</div>
+      <div class="product-copy"><h3 id="${anchor}-title">${cmsEscape(product.title)}</h3><p>${cmsEscape(product.summary || product.material)}</p></div>
       <a class="icon-button product-detail" href="${cmsProductHref(slug)}" aria-label="${cmsEscape(shared.detailLabel + ' ' + product.title)}"><span>${cmsEscape(shared.detailLabel)}</span><span class="plus" aria-hidden="true"></span></a>
     </article>`;
   }).join('');
@@ -204,6 +214,9 @@ function cmsRenderHome(html, data, docs, shared) {
     : `<div class="contact-project-image">${contactImage}</div>`;
   if (fields.aboutPhoto !== undefined || fields.aboutPhotoAlt !== undefined) fields.aboutPhoto = cmsPicture(data.aboutPhoto, data.aboutPhotoAlt);
   if (cmsChanged(data, initial, 'values')) fields.values = cmsDefinitionRows(data.values);
+  for (const key of ['dealerPolicyRows', 'dealerBenefitsRows']) {
+    fields[key] = cmsDefinitionRows(data[key]);
+  }
   if (cmsChanged(data, initial, 'atelierTones') && data.atelierTones.length) {
     const [first] = data.atelierTones;
     fields.atelierOptions = data.atelierTones.map((tone, index) => `<button type="button" aria-pressed="${index === 0}" data-grain data-sample="${cmsEscape(tone.sample)}" data-macro="${cmsEscape(tone.macro)}" data-name="${cmsEscape(tone.name)}" data-description="${cmsEscape(tone.description)}">${cmsPicture(tone.macro)}${cmsEscape(tone.name)}</button>`).join('');

@@ -15,12 +15,17 @@ function cmsSignInPath(returnTo) {
 async function cmsRole(request, env) {
   const user = cmsIdentity(request);
   if (!user) return null;
+  if (env.CMS_SESSION_ROLE === 'admin') return 'admin';
   if (user.email === env.CMS_ADMIN_EMAIL?.trim().toLowerCase()) return 'owner';
   const link = await env.DB.prepare(`
     SELECT id FROM cms_editor_invites
     WHERE accepted_user_id = ? AND revoked_at IS NULL LIMIT 1
   `).bind(user.id).first();
   return link ? 'editor' : null;
+}
+
+function cmsCanPublish(role) {
+  return role === 'owner' || role === 'admin';
 }
 
 function cmsHex(bytes) {

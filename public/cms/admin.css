@@ -232,3 +232,97 @@ body:has(.cms-rich-host.is-expanded) { overflow: hidden; }
   .cms-rich-properties { grid-template-columns: repeat(2,minmax(0,1fr)); border-inline-start: 0; border-top: 1px solid var(--cms-divider); }
   .cms-rich-properties h3, .cms-rich-properties .cms-rich-font-label, .cms-rich-properties .cms-rich-font { grid-column: 1 / -1; }
 }
+
+.cms-accounts {
+  max-width: 880px;
+  padding-block: clamp(32px, 7vw, 70px);
+}
+
+.cms-accounts h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -.04em;
+}
+
+.cms-account-section {
+  margin-top: 24px;
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--line);
+  background: var(--chalk);
+}
+
+.cms-account-section h2 {
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.cms-account-section p,
+.cms-account-name span {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.cms-account-form {
+  display: grid;
+  gap: 14px;
+  max-width: 400px;
+  margin-top: 16px;
+}
+
+.cms-account-form .button {
+  justify-self: start;
+}
+
+.cms-account-message {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--brick);
+  background: var(--tint);
+}
+
+.cms-account-message[role="alert"] {
+  border-color: #a03927;
+  background: #f8e5dd;
+  color: #782b20;
+}
+
+.cms-account-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cms-account-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cms-account-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.cms-account-name {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cms-account-actions {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.cms-account-actions summary {
+  display: list-item;
+  padding-block: 10px;
+  cursor: pointer;
+}

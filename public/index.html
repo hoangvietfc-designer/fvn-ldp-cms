@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1e8">
+  <meta name="theme-color" content="#f7f4ee">
   <meta name="description" content="Tìm hiểu lam sóng vân gỗ Tomato và Economy, xem hình ảnh ứng dụng và thông tin hợp tác phân phối.">
   <title>FVN | Lam sóng vân gỗ Tomato &amp; Economy</title>
   <link rel="stylesheet" href="style.css">
@@ -27,6 +27,7 @@
         <a href="#gioi-thieu">Giới thiệu</a>
         <a href="#cong-trinh">Công trình</a>
         <a href="#tin-tuc">Tin tức</a>
+        <a class="nav-dealer-link" href="/#dai-ly">Đăng ký đại lý</a>
         <a class="mobile-nav-contact" href="tel:+84969336011" data-site-dealer=""><!--cms:dealerLabel-->Gọi hotline<!--/cms:dealerLabel--></a>
       <!--/cms:navigation--></nav>
       <a class="button button-outline header-contact" href="tel:+84969336011" data-site-dealer=""><!--cms:dealerLabel-->Gọi hotline<!--/cms:dealerLabel--></a>
@@ -35,24 +36,25 @@
 
   <main id="noi-dung">
     <!--home:hero--><section class="hero" aria-labelledby="hero-title">
-      <div class="hero-main">
+      <div class="shell hero-main">
         <div class="hero-copy">
           <p class="kicker hero-kicker"><!--cms:kicker-->Nhà sản xuất lam sóng<!--/cms:kicker--></p>
           <h1 id="hero-title"><!--cms:headline-->Lam sóng <em>vân gỗ.</em><!--/cms:headline--></h1>
+          <p class="intro hero-intro"><!--cms:heroIntro-->Hai dòng lam sóng cho trần hiên, ban công và các hạng mục hoàn thiện kiến trúc.<!--/cms:heroIntro--></p>
           <ul class="hero-materials" aria-label="Hai dòng lam sóng theo vật liệu nền"><!--cms:heroProducts-->
             <li><a href="#tomato"><span><!--cms:tomatoTitle-->Tomato<!--/cms:tomatoTitle--></span><strong><!--cms:tomatoHeroMaterial-->Nhôm<!--/cms:tomatoHeroMaterial--></strong></a></li>
             <li><a href="#economy"><span><!--cms:economyTitle-->Economy<!--/cms:economyTitle--></span><strong><!--cms:economyHeroMaterial-->Hợp kim nhôm kẽm<!--/cms:economyHeroMaterial--></strong></a></li>
           <!--/cms:heroProducts--></ul>
           <div class="hero-actions">
-            <a class="button button-primary hero-register" href="tel:+84969336011" data-site-dealer=""><!--cms:dealerLabel-->Gọi hotline<!--/cms:dealerLabel--></a>
-            <a class="text-link text-link-light" href="#san-pham" data-hero-secondary=""><!--cms:heroSecondary-->So sánh hai dòng<!--/cms:heroSecondary--></a>
+            <a class="button button-primary hero-register" href="#dai-ly"><!--cms:heroDealerLabel-->Đăng ký đại lý<!--/cms:heroDealerLabel--></a>
+            <a class="text-link" href="#san-pham" data-hero-secondary=""><!--cms:heroSecondary-->So sánh hai dòng<!--/cms:heroSecondary--></a>
           </div>
         </div>
         <figure class="hero-image">
           <!--cms:heroImage--><picture>
             <source media="(max-width: 600px)" srcset="assets/hero-nha-pho-small.webp">
             <img src="assets/hero-nha-pho.webp" alt="Nhà phố nhiều tầng với bề mặt vân gỗ dưới trần ban công và mái đua" width="1200" height="896" fetchpriority="high">
-          </source></picture><!--/cms:heroImage-->
+          </picture><!--/cms:heroImage-->
           <figcaption><!--cms:heroCaption-->Lam vân gỗ dưới trần ban công<!--/cms:heroCaption--></figcaption>
         </figure>
       </div>
@@ -66,24 +68,24 @@
         </div>
         <div class="product-grid"><!--cms:productCards-->
           <article class="product-card" id="tomato" aria-labelledby="tomato-title" tabindex="-1">
-            <div class="product-copy">
-              <h3 id="tomato-title"><!--cms:tomatoTitle-->Tomato<!--/cms:tomatoTitle--></h3>
-              <p><strong><!--cms:tomatoMaterial-->Nhôm<!--/cms:tomatoMaterial--></strong></p>
-            </div>
             <div class="product-visual product-visual-warm">
               <!--cms:tomatoImage--><img src="assets/mau-go-am.webp" alt="Ảnh minh họa bề mặt lam tông nâu đỏ" width="750" height="741" loading="lazy"><!--/cms:tomatoImage-->
+            </div>
+            <div class="product-copy">
+              <h3 id="tomato-title"><!--cms:tomatoTitle-->Tomato<!--/cms:tomatoTitle--></h3>
+              <p><!--cms:tomatoSummary-->Lam sóng nhôm vân gỗ<!--/cms:tomatoSummary--></p>
             </div>
             <a class="icon-button product-detail" href="san-pham/tomato.html" aria-label="Xem chi tiết Tomato">
               <span><!--cms:detailLabel-->Xem chi tiết<!--/cms:detailLabel--></span><span class="plus" aria-hidden="true"></span>
             </a>
           </article>
           <article class="product-card" id="economy" aria-labelledby="economy-title" tabindex="-1">
-            <div class="product-copy">
-              <h3 id="economy-title"><!--cms:economyTitle-->Economy<!--/cms:economyTitle--></h3>
-              <p><strong><!--cms:economyMaterial-->Hợp kim nhôm kẽm<!--/cms:economyMaterial--></strong></p>
-            </div>
             <div class="product-visual product-visual-light">
               <!--cms:economyImage--><img src="assets/mau-go-sang.webp" alt="Ảnh minh họa bề mặt lam tông vàng sáng" width="750" height="741" loading="lazy"><!--/cms:economyImage-->
+            </div>
+            <div class="product-copy">
+              <h3 id="economy-title"><!--cms:economyTitle-->Economy<!--/cms:economyTitle--></h3>
+              <p><!--cms:economySummary-->Lam sóng hợp kim nhôm kẽm vân gỗ<!--/cms:economySummary--></p>
             </div>
             <a class="icon-button product-detail" href="san-pham/economy.html" aria-label="Xem chi tiết Economy">
               <span><!--cms:detailLabel-->Xem chi tiết<!--/cms:detailLabel--></span><span class="plus" aria-hidden="true"></span>
@@ -169,6 +171,51 @@
       <p class="note project-note"><!--cms:projectNote-->Hình ảnh ứng dụng tham khảo. Thông tin địa điểm và dòng lam đã lắp đang cập nhật.<!--/cms:projectNote--></p>
     </section><!--/home:projects-->
 
+    <!--home:contact--><section class="contact" id="dai-ly" aria-labelledby="contact-title">
+      <div class="shell contact-inner">
+        <div class="contact-copy">
+          <p class="kicker"><!--cms:contactKicker-->Hợp tác phân phối<!--/cms:contactKicker--></p>
+          <h2 id="contact-title"><!--cms:contactHeading-->Trở thành đại lý FVN<!--/cms:contactHeading--></h2>
+          <p><!--cms:contactIntro-->FVN mời cửa hàng vật liệu hoàn thiện và đơn vị phân phối hợp tác kinh doanh hai dòng lam sóng vân gỗ Tomato và Economy.<!--/cms:contactIntro--></p>
+          <div class="contact-hotline" id="dang-ky-dai-ly">
+            <a class="hotline-call" href="tel:+84969336011" data-site-dealer="">
+              <span class="widget-phone" aria-hidden="true"></span>
+              <span class="hotline-text">
+                <span class="hotline-label"><!--cms:hotlineTitle-->Gọi tư vấn đại lý<!--/cms:hotlineTitle--></span>
+                <span class="hotline-number" dir="ltr"><!--cms:hotlineNumber-->+84 96 933 6011<!--/cms:hotlineNumber--></span>
+              </span>
+            </a>
+            <p class="dealer-guidance"><!--cms:dealerGuidance-->Khi gọi, cho FVN biết tỉnh/thành, kênh bán hàng và dòng lam anh/chị quan tâm.<!--/cms:dealerGuidance--></p>
+          </div>
+        </div>
+        <div class="dealer-details">
+          <section class="dealer-panel" aria-labelledby="dealer-policy-title">
+            <h3 id="dealer-policy-title"><!--cms:dealerPolicyTitle-->Chính sách đại lý<!--/cms:dealerPolicyTitle--></h3>
+            <dl><!--cms:dealerPolicyRows-->
+              <div><dt>Giá đại lý và đơn hàng</dt><dd>Trao đổi về giá, chiết khấu và điều kiện đặt hàng theo dòng lam, quy cách và số lượng dự kiến.</dd></div>
+              <div><dt>Khu vực phân phối</dt><dd>Trao đổi với FVN về địa bàn và kênh bán hàng anh/chị đang phục vụ.</dd></div>
+              <div><dt>Giao hàng, đổi trả và bảo hành</dt><dd>Hỏi về thời gian giao, điều kiện đổi trả và phạm vi bảo hành trước khi đặt hàng.</dd></div>
+            <!--/cms:dealerPolicyRows--></dl>
+          </section>
+          <section class="dealer-panel" aria-labelledby="dealer-benefits-title">
+            <h3 id="dealer-benefits-title"><!--cms:dealerBenefitsTitle-->Quyền lợi đại lý<!--/cms:dealerBenefitsTitle--></h3>
+            <dl><!--cms:dealerBenefitsRows-->
+              <div><dt>Tài liệu tư vấn sản phẩm</dt><dd>Tra cứu vật liệu nền, bảng màu và thông số đã công bố của Tomato và Economy.</dd></div>
+              <div><dt>Thư viện mẫu và công trình</dt><dd>Tham khảo ảnh cận bề mặt và ảnh thi công để tư vấn màu vân, biên dạng và vị trí lắp đặt.</dd></div>
+              <div><dt>Đầu mối trao đổi trực tiếp</dt><dd>Gọi hotline FVN để hỏi về mẫu, quy cách và các bước hợp tác phân phối.</dd></div>
+            <!--/cms:dealerBenefitsRows--></dl>
+          </section>
+        </div>
+        <figure class="contact-project">
+          <!--cms:contactMedia--><a class="contact-project-image" href="/cong-trinh/nha-mot-tang-co-hien-rong.html" aria-label="Xem công trình Nhà một tầng có hiên rộng">
+            <img src="/assets/nha-hien-rong.webp" alt="Trần hiên ốp lam vân gỗ nhìn từ mặt tiền nhà một tầng" width="900" height="672" loading="lazy">
+            <span class="contact-project-action" aria-hidden="true">Xem công trình</span>
+          </a><!--/cms:contactMedia-->
+          <figcaption><!--cms:contactCaption-->Lam vân gỗ dưới mái hiên nhà một tầng<!--/cms:contactCaption--></figcaption>
+        </figure>
+      </div>
+    </section><!--/home:contact-->
+
     <!--home:articles--><section class="news section" id="tin-tuc" aria-labelledby="news-title">
       <div class="shell">
         <div class="section-heading">
@@ -204,29 +251,6 @@
       </div>
     </section><!--/home:articles-->
 
-    <!--home:contact--><section class="contact" id="dai-ly" aria-labelledby="contact-title">
-      <div class="shell contact-inner">
-        <div class="contact-copy">
-          <p class="kicker"><!--cms:contactKicker-->Liên hệ đại lý<!--/cms:contactKicker--></p>
-          <h2 id="contact-title"><!--cms:contactHeading-->Hợp tác phân phối<br>Tomato &amp; Economy.<!--/cms:contactHeading--></h2>
-          <p><!--cms:contactIntro-->Trao đổi về dòng sản phẩm, khu vực phân phối và chính sách dành cho đại lý.<!--/cms:contactIntro--></p>
-          <div class="contact-hotline" id="dang-ky-dai-ly">
-            <p class="hotline-label"><!--cms:hotlineTitle-->Hotline tư vấn đại lý<!--/cms:hotlineTitle--></p>
-            <a class="hotline-call" href="tel:+84969336011" data-site-dealer="">
-              <span class="widget-phone" aria-hidden="true"></span>
-              <span dir="ltr"><!--cms:hotlineNumber-->+84 96 933 6011<!--/cms:hotlineNumber--></span>
-            </a>
-          </div>
-        </div>
-        <figure class="contact-project">
-          <!--cms:contactMedia--><a class="contact-project-image" href="/cong-trinh/nha-mot-tang-co-hien-rong.html" aria-label="Xem công trình Nhà một tầng có hiên rộng">
-            <img src="/assets/nha-hien-rong.webp" alt="Trần hiên ốp lam vân gỗ nhìn từ mặt tiền nhà một tầng" width="900" height="672" loading="lazy">
-            <span class="contact-project-action" aria-hidden="true">Xem công trình</span>
-          </a><!--/cms:contactMedia-->
-          <figcaption><!--cms:contactCaption-->Lam vân gỗ dưới mái hiên nhà một tầng<!--/cms:contactCaption--></figcaption>
-        </figure>
-      </div>
-    </section><!--/home:contact-->
   </main>
 
   <footer class="footer">

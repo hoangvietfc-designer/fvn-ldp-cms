@@ -1,6 +1,6 @@
 # FVN Landing Page và CMS
 
-Gói bàn giao ngày 08/12/2026 từ phiên bản website 19. Gồm landing page, trang chi tiết Tomato và Economy, công trình, tin tức, CMS quản trị và trình soạn thảo Tiptap. Ảnh và phông Be Vietnam Pro đã nằm trong gói.
+Giao diện website phiên bản 23. Gồm landing page, trang chi tiết Tomato và Economy, công trình, tin tức, CMS quản trị và trình soạn thảo Tiptap. Ảnh và phông Be Vietnam Pro đã nằm trong gói.
 
 Xem [BAN-GIAO-FVN.md](BAN-GIAO-FVN.md) để biết link online, quyền biên tập, cấu hình triển khai, sao lưu và các dữ liệu cần xác nhận.
 
@@ -39,3 +39,13 @@ npm run build
 ```
 
 Trình chạy `chay-fvn.mjs` chỉ dùng trên máy tính. Khi triển khai online, dùng bản build Worker với cơ sở dữ liệu D1, kho ảnh R2 và cấu hình xác thực của môi trường hosting.
+
+## Quản lý tài khoản trên bản Vercel
+
+Áp dụng migration Postgres bằng `node scripts/migrate.mjs` với `DATABASE_URL` của môi trường triển khai. Migration `0005_cms_accounts.sql` tạo bảng tài khoản trong schema riêng của CMS.
+
+Đăng nhập tại `/admin` bằng tài khoản chủ sở hữu đã cấu hình qua `CMS_ADMIN_USER` và `CMS_ADMIN_PASSWORD`. Mục **Tài khoản CMS** cho phép chủ sở hữu thêm quản trị viên, đặt lại mật khẩu, vô hiệu hóa hoặc kích hoạt lại tài khoản. Quản trị viên đăng nhập bằng tài khoản riêng để chỉnh sửa và xuất bản nội dung. Khi đặt lại mật khẩu hoặc vô hiệu hóa tài khoản, các phiên đăng nhập cũ của tài khoản đó hết hiệu lực.
+
+## Chỉnh mục Đăng ký đại lý
+
+Trong CMS, mở **Trang chủ → Chính sách và quyền lợi đại lý** để chỉnh tiêu đề và từng mục. Nhóm **Đăng ký đại lý** quản lý phần giới thiệu và hướng dẫn khi gọi. Nhóm **Hotline** quản lý số điện thoại. Nhãn trong menu nằm ở **Toàn website → Điều hướng và nút đại lý**.

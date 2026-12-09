@@ -37,6 +37,11 @@
           ]
         }
       ],
+      "dealerNavLabel": [
+        "Nhãn mục đăng ký đại lý trong menu",
+        "text",
+        true
+      ],
       "dealerLabel": [
         "Nhãn nút gọi hotline",
         "text",
@@ -173,6 +178,7 @@
       ],
       "Điều hướng và nút đại lý": [
         "navLinks",
+        "dealerNavLabel",
         "dealerLabel"
       ],
       "Chân trang": [
@@ -220,6 +226,15 @@
       ],
       "accent": [
         "Cụm chữ nhấn",
+        "text",
+        true
+      ],
+      "heroIntro": [
+        "Mô tả ngắn dưới tiêu đề",
+        "textarea"
+      ],
+      "heroDealerLabel": [
+        "Nhãn nút đăng ký đại lý",
         "text",
         true
       ],
@@ -450,6 +465,52 @@
         "text",
         true
       ],
+      "dealerGuidance": [
+        "Hướng dẫn khi gọi đăng ký",
+        "textarea"
+      ],
+      "dealerPolicyTitle": [
+        "Tiêu đề nhóm chính sách",
+        "text",
+        true
+      ],
+      "dealerPolicyRows": [
+        "Các mục chính sách đại lý",
+        "rows",
+        {
+          "heading": [
+            "Tiêu đề",
+            "text",
+            true
+          ],
+          "body": [
+            "Nội dung",
+            "textarea",
+            true
+          ]
+        }
+      ],
+      "dealerBenefitsTitle": [
+        "Tiêu đề nhóm quyền lợi",
+        "text",
+        true
+      ],
+      "dealerBenefitsRows": [
+        "Các mục quyền lợi đại lý",
+        "rows",
+        {
+          "heading": [
+            "Tiêu đề",
+            "text",
+            true
+          ],
+          "body": [
+            "Nội dung",
+            "textarea",
+            true
+          ]
+        }
+      ],
       "hotlineTitle": [
         "Tiêu đề khối hotline",
         "text",
@@ -473,7 +534,7 @@
           "about": "Giới thiệu công ty",
           "projects": "Công trình",
           "articles": "Tin tức",
-          "contact": "Liên hệ đại lý"
+          "contact": "Đăng ký đại lý"
         }
       ],
       "contactImage": [
@@ -502,6 +563,8 @@
         "kicker",
         "headline",
         "accent",
+        "heroIntro",
+        "heroDealerLabel",
         "image",
         "heroAlt",
         "heroMobile",
@@ -551,14 +614,21 @@
       "Bài viết trên trang chủ": [
         "articleOrder"
       ],
-      "Liên hệ đại lý": [
+      "Đăng ký đại lý": [
         "contactKicker",
         "contactHeading",
         "contactIntro",
+        "dealerGuidance",
         "contactImage",
         "contactImageAlt",
         "contactCaption",
         "contactProject"
+      ],
+      "Chính sách và quyền lợi đại lý": [
+        "dealerPolicyTitle",
+        "dealerPolicyRows",
+        "dealerBenefitsTitle",
+        "dealerBenefitsRows"
       ],
       "Hotline": [
         "phone",

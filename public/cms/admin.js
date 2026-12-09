@@ -530,8 +530,8 @@ function renderEditor() {
   publicLink.hidden = current.status !== 'published';
   previewLink.href = publicLink.getAttribute('href') + '?cms-preview=' + encodeURIComponent(current.id);
   previewLink.hidden = !current.revision || (current.status === 'published' && !current.hasDraft);
-  editor.querySelector('button[type="submit"]').hidden = role !== 'owner';
-  editor.querySelector('[data-action="hide"]').hidden = role !== 'owner' || !kinds[kind].create || current.status !== 'published';
+  editor.querySelector('button[type="submit"]').hidden = !canPublish();
+  editor.querySelector('[data-action="hide"]').hidden = !canPublish() || !kinds[kind].create || current.status !== 'published';
   const groupEntries = Object.entries(kinds[kind].groups);
   editor.querySelector('.cms-actions').hidden = previewMode;
   fields.replaceChildren(...groupEntries.map(([label, keys], index) => {
@@ -581,7 +581,7 @@ async function load(selectId, preserveStatus = false) {
 }
 
 async function submit(action) {
-  if (previewMode || busy || !current || (role !== 'owner' && action !== 'save')) return;
+  if (previewMode || busy || !current || (!canPublish() && action !== 'save')) return;
   if (activeUploads) {
     setStatus('Chờ ảnh tải xong trước khi lưu hoặc xuất bản.', 'error');
     return;
@@ -619,7 +619,11 @@ editor.addEventListener('invalid', event => {
     openGroups.add(group.querySelector('summary').textContent);
   }
 }, true);
-editor.addEventListener('submit', event => { event.preventDefault(); submit(role === 'owner' ? 'publish' : 'save'); });
+function canPublish() {
+  return role === 'owner' || role === 'admin';
+}
+
+editor.addEventListener('submit', event => { event.preventDefault(); submit(canPublish() ? 'publish' : 'save'); });
 editor.querySelector('[data-action="save"]').addEventListener('click', () => submit('save'));
 editor.querySelector('[data-action="hide"]').addEventListener('click', () => submit('hide'));
 

@@ -24,6 +24,7 @@
       }
     ],
     "dealerLabel": "Gọi hotline",
+    "dealerNavLabel": "Đăng ký đại lý",
     "footerText": "Lam sóng vân gỗ Tomato & Economy",
     "footerTop": "Về đầu trang",
     "footerLinks": [],
@@ -52,12 +53,14 @@
     "headline": "Lam sóng",
     "accent": "vân gỗ.",
     "kicker": "Nhà sản xuất lam sóng",
+    "heroIntro": "Hai dòng lam sóng cho trần hiên, ban công và các hạng mục hoàn thiện kiến trúc.",
+    "heroDealerLabel": "Đăng ký đại lý",
     "image": "/assets/hero-nha-pho.webp",
     "aboutHeading": "Chuyên sản xuất lam sóng vân gỗ.",
     "about": "FVN sản xuất lam sóng vân gỗ với hai dòng Tomato và Economy. Chúng tôi kết nối mẫu bề mặt, thông tin vật liệu và hình ảnh ứng dụng để đại lý, đơn vị thi công và khách hàng có cơ sở khi chọn lam.",
     "projectIntro": "Xem vị trí lắp đặt và sắc độ vân gỗ trên từng kiểu kiến trúc, từ trần ban công nhà phố đến hiên nhà mái Nhật.",
     "articleIntro": "Cách đọc mẫu, chọn tông vân và quan sát vật liệu sau khi lắp.",
-    "contactIntro": "Trao đổi về dòng sản phẩm, khu vực phân phối và chính sách dành cho đại lý.",
+    "contactIntro": "FVN mời cửa hàng vật liệu hoàn thiện và đơn vị phân phối hợp tác kinh doanh hai dòng lam sóng vân gỗ Tomato và Economy.",
     "phone": "+84 96 933 6011",
     "heroAlt": "Nhà phố nhiều tầng với bề mặt vân gỗ dưới trần ban công và mái đua",
     "heroMobile": "/assets/hero-nha-pho-small.webp",
@@ -122,9 +125,40 @@
     "filterOther": "Khác",
     "projectOrder": [],
     "articleOrder": [],
-    "contactKicker": "Liên hệ đại lý",
-    "contactHeading": "Hợp tác phân phối Tomato & Economy.",
-    "hotlineTitle": "Hotline tư vấn đại lý",
+    "contactKicker": "Hợp tác phân phối",
+    "contactHeading": "Trở thành đại lý FVN",
+    "hotlineTitle": "Gọi tư vấn đại lý",
+    "dealerGuidance": "Khi gọi, cho FVN biết tỉnh/thành, kênh bán hàng và dòng lam anh/chị quan tâm.",
+    "dealerPolicyTitle": "Chính sách đại lý",
+    "dealerPolicyRows": [
+      {
+        "heading": "Giá đại lý và đơn hàng",
+        "body": "Trao đổi về giá, chiết khấu và điều kiện đặt hàng theo dòng lam, quy cách và số lượng dự kiến."
+      },
+      {
+        "heading": "Khu vực phân phối",
+        "body": "Trao đổi với FVN về địa bàn và kênh bán hàng anh/chị đang phục vụ."
+      },
+      {
+        "heading": "Giao hàng, đổi trả và bảo hành",
+        "body": "Hỏi về thời gian giao, điều kiện đổi trả và phạm vi bảo hành trước khi đặt hàng."
+      }
+    ],
+    "dealerBenefitsTitle": "Quyền lợi đại lý",
+    "dealerBenefitsRows": [
+      {
+        "heading": "Tài liệu tư vấn sản phẩm",
+        "body": "Tra cứu vật liệu nền, bảng màu và thông số đã công bố của Tomato và Economy."
+      },
+      {
+        "heading": "Thư viện mẫu và công trình",
+        "body": "Tham khảo ảnh cận bề mặt và ảnh thi công để tư vấn màu vân, biên dạng và vị trí lắp đặt."
+      },
+      {
+        "heading": "Đầu mối trao đổi trực tiếp",
+        "body": "Gọi hotline FVN để hỏi về mẫu, quy cách và các bước hợp tác phân phối."
+      }
+    ],
     "seoTitle": "FVN | Lam sóng vân gỗ Tomato & Economy",
     "seoDescription": "Tìm hiểu lam sóng vân gỗ Tomato và Economy, xem hình ảnh ứng dụng và thông tin hợp tác phân phối.",
     "layout": [
@@ -137,6 +171,14 @@
         "visible": true
       },
       {
+        "id": "projects",
+        "visible": true
+      },
+      {
+        "id": "contact",
+        "visible": true
+      },
+      {
         "id": "atelier",
         "visible": true
       },
@@ -145,15 +187,7 @@
         "visible": true
       },
       {
-        "id": "projects",
-        "visible": true
-      },
-      {
         "id": "articles",
-        "visible": true
-      },
-      {
-        "id": "contact",
         "visible": true
       }
     ],

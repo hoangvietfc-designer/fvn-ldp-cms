@@ -133,6 +133,17 @@ export default {
         .replace('data-preview-banner hidden', 'data-preview-banner');
       return new Response(html, { headers });
     }
+    if (adminIndex && env.CMS_SESSION_ROLE && request.method === 'GET') {
+      headers['Referrer-Policy'] = 'same-origin';
+      const html = cmsRawPage(route)
+        .replace('<!--cms-accounts-->', env.CMS_SESSION_ROLE === 'owner'
+          ? '<a class="text-link" href="/admin/accounts">Tài khoản CMS</a>' : '')
+        .replace(
+          '<!--cms-sign-out-->',
+          '<form method="post" action="/admin/logout"><button class="text-link" type="submit">Đăng xuất</button></form>',
+        );
+      return new Response(html, { headers });
+    }
     const bytes = request.method === 'HEAD' ? null : Uint8Array.from(atob(asset.content), (character) => character.charCodeAt(0));
     return new Response(bytes, { headers });
   },
