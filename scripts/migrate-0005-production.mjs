@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { rootCertificates } from 'node:tls';
 import pg from 'pg';
 import { handleCmsAccounts } from '../server/cms-accounts-page.js';
 
@@ -18,9 +19,10 @@ async function migrate() {
   for (const option of ['sslmode', 'sslcert', 'sslkey', 'sslrootcert']) database.searchParams.delete(option);
 
   const sql = await readFile(new URL('../drizzle/' + name, import.meta.url), 'utf8');
+  const supabaseCa = await readFile(new URL('./supabase-prod-ca.crt', import.meta.url), 'utf8');
   const client = new pg.Client({
     connectionString: database.toString(),
-    ssl: { rejectUnauthorized: true },
+    ssl: { rejectUnauthorized: true, ca: [...rootCertificates, supabaseCa] },
     connectionTimeoutMillis: 10000,
     query_timeout: 15000,
   });
