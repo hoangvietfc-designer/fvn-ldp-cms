@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "node scripts/migrate-0005-production.mjs && npm run build",
   "functions": {
     "api/index.js": { "maxDuration": 15 }
   },
