@@ -71,12 +71,13 @@ function cmsProjectCards(items, mode, shared) {
   return items.length ? items.map(([id, data], index) => cmsProjectCard(id, data, mode, index)).join('\n') : `<p class="note">${cmsEscape(shared.emptyProjects)}</p>`;
 }
 
-function cmsArticleCards(items, shared) {
+function cmsArticleCards(items, shared, showSummary = false) {
   return items.length ? items.map(([id, article]) => `<article class="news-card">
     <a class="news-open" href="${cmsArticles + id.split('/')[1]}.html">
       <span class="news-image media">${cmsPicture(article.image)}</span>
       <span class="news-topic">${cmsEscape(article.category)}</span>
       <span class="news-name">${cmsEscape(article.title)}</span>
+      ${showSummary && article.summary ? `<span class="news-summary">${cmsEscape(article.summary)}</span>` : ''}
       <span class="read-link">${cmsEscape(shared.readLabel)}</span>
     </a>
   </article>`).join('\n') : `<p class="note">${cmsEscape(shared.emptyArticles)}</p>`;
@@ -93,7 +94,7 @@ function cmsRenderShared(html, shared, kind, home) {
   const call = cmsPhoneHref(phone);
   const phoneIcon = '<span class="widget-phone" aria-hidden="true"></span>';
   fields.hotlineNumber = cmsEscape(phone);
-  const currentAnchor = { product: '#san-pham', project: '#cong-trinh', article: '#tin-tuc' }[kind];
+  const currentHref = { product: '/#san-pham', project: '/#cong-trinh', article: cmsArticles, news: cmsArticles }[kind];
   if (cmsChanged(shared, initial, 'navLinks') || fields.dealerNavLabel !== undefined) {
     const dealerHref = '/#dai-ly';
     const isDealerLink = href => ['#dai-ly', '#dang-ky-dai-ly'].includes(href.replace(/^\//, ''));
@@ -103,11 +104,11 @@ function cmsRenderShared(html, shared, kind, home) {
       const dealer = isDealerLink(item.href);
       const href = dealer ? dealerHref : item.href;
       const classes = dealer ? ' class="nav-dealer-link"' : '';
-      const current = currentAnchor && href === '/' + currentAnchor ? ' aria-current="true"' : '';
+      const current = href === currentHref ? ` aria-current="${kind === 'news' ? 'page' : 'true'}"` : '';
       const label = dealer && fields.dealerNavLabel !== undefined ? shared.dealerNavLabel : item.label;
       return `<a${classes} href="${cmsEscape(href)}"${current}>${cmsEscape(label)}</a>`;
     }).join('') + `<a class="mobile-nav-contact" href="${call}">${cmsEscape(shared.dealerLabel)}</a>`;
-    const crumb = navLinks.find(item => currentAnchor && item.href === '/' + currentAnchor);
+    const crumb = navLinks.find(item => item.href === currentHref);
     if (crumb) fields.breadcrumbCategory = cmsEscape(crumb.label);
   }
   if (fields.brandName !== undefined || fields.brandLogo !== undefined) {
@@ -240,7 +241,7 @@ function cmsRenderHome(html, data, docs, shared) {
   if (projects.some(([, project]) => project.filter === 'khac')) {
     fields.filterOtherButton = `<button type="button" data-filter="khac" aria-pressed="false">${cmsEscape(data.filterOther)}</button>`;
   }
-  fields.articleCards = cmsArticleCards(cmsEntries(docs, 'article', null, data.articleOrder), shared);
+  fields.articleCards = cmsArticleCards(cmsEntries(docs, 'article', null, data.articleOrder).slice(0, 3), shared);
   return cmsApplyHomeLayout(cmsReplace(html, fields), data.layout);
 }
 
@@ -348,10 +349,11 @@ async function cmsContact(env) {
 async function cmsPage(request, env, path) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return null;
   const home = path === '/';
+  const news = path === cmsArticles;
   const matched = path.match(/^\/(san-pham|cong-trinh|tin-tuc)\/([a-z0-9-]+)\.html$/);
-  if (!home && !matched) return null;
-  const kind = home ? 'home' : { 'san-pham': 'product', 'cong-trinh': 'project', 'tin-tuc': 'article' }[matched[1]];
-  const id = home ? 'home/landing' : kind + '/' + matched[2];
+  if (!home && !news && !matched) return null;
+  const kind = home ? 'home' : news ? 'news' : { 'san-pham': 'product', 'cong-trinh': 'project', 'tin-tuc': 'article' }[matched[1]];
+  const id = home ? 'home/landing' : news ? 'news/index' : kind + '/' + matched[2];
   const pageUrl = new URL(request.url);
   const preview = pageUrl.searchParams.get('cms-preview');
   if (preview !== null && !await cmsRole(request, env)) return new Response('Tài khoản này chưa có quyền xem bản nháp.', {
@@ -368,12 +370,17 @@ async function cmsPage(request, env, path) {
     docs.set(preview, cmsNormalize(preview, JSON.parse(row.draft)));
   }
   const shared = docs.get(cmsShared);
-  const doc = docs.get(id);
+  const homeContent = docs.get('home/landing');
+  const doc = news ? { title: 'Tin tức', summary: homeContent.articleIntro } : docs.get(id);
   if (!doc) return new Response('Không tìm thấy trang.', { status: 404 });
   const templates = { product: cmsProducts + 'tomato.html', project: cmsProjects + 'nha-pho-hien-dai.html', article: cmsArticles + 'tomato-va-economy.html' };
-  const template = home ? '/index.html' : assetIndex[path] ? path : templates[kind];
+  const template = home ? '/index.html' : news ? cmsArticles + '_list.html' : assetIndex[path] ? path : templates[kind];
   let rendered = cmsRawPage(template);
   if (home) rendered = cmsRenderHome(rendered, doc, docs, shared);
+  else if (news) rendered = cmsReplace(rendered, {
+    articleIntro: cmsEscape(doc.summary),
+    articleCards: cmsArticleCards(cmsEntries(docs, 'article'), shared, true),
+  });
   else {
     const render = { product: cmsRenderProduct, project: cmsRenderProject, article: cmsRenderArticle }[kind];
     rendered = render(rendered, id, doc, docs, shared);
@@ -382,7 +389,6 @@ async function cmsPage(request, env, path) {
   const title = doc.seoTitle || fallbackTitle;
   const summary = doc.seoDescription || doc.summary || doc.about;
   rendered = cmsDocument(title, summary, rendered);
-  const homeContent = docs.get('home/landing');
   rendered = cmsRenderShared(rendered, shared, kind, homeContent);
   rendered = cmsRemoveHiddenLinks(rendered, homeContent.layout, pageUrl);
   if (!preview) {

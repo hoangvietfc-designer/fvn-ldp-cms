@@ -10,9 +10,9 @@
   <link rel="preload" href="../assets/be-vietnam-pro-400.woff" as="font" type="font/woff" crossorigin>
   <script src="../nav.js" defer></script>
 </head>
-<body class="reading-page">
+<body class="reading-page" id="dau-trang">
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
-  <header class="header" id="dau-trang">
+  <header class="header">
     <div class="shell header-inner">
       <a class="brand" href="../" aria-label="FVN, về trang chủ" data-site-brand=""><!--cms:brandMarkup-->
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -25,7 +25,7 @@
         <a href="../#san-pham">Sản phẩm</a>
         <a href="../#gioi-thieu">Giới thiệu</a>
         <a href="../#cong-trinh">Công trình</a>
-        <a href="../#tin-tuc" aria-current="true">Tin tức</a>
+        <a href="/tin-tuc/" aria-current="true">Tin tức</a>
         <a class="nav-dealer-link" href="/#dai-ly">Đăng ký đại lý</a>
         <a class="mobile-nav-contact" href="tel:+84969336011" data-site-dealer=""><!--cms:dealerLabel-->Gọi hotline<!--/cms:dealerLabel--></a>
       <!--/cms:navigation--></nav>
@@ -37,7 +37,7 @@
     <article aria-labelledby="story-title">
       <div class="shell story-intro">
         <nav aria-label="Vị trí hiện tại" class="breadcrumb">
-          <a href="../"><!--cms:breadcrumbHome-->Trang chủ<!--/cms:breadcrumbHome--></a><span aria-hidden="true">/</span><a href="../#tin-tuc"><!--cms:breadcrumbCategory-->Tin tức<!--/cms:breadcrumbCategory--></a><span aria-hidden="true">/</span><span aria-current="page"><!--cms:crumb-->Ứng dụng<!--/cms:crumb--></span>
+          <a href="../"><!--cms:breadcrumbHome-->Trang chủ<!--/cms:breadcrumbHome--></a><span aria-hidden="true">/</span><a href="/tin-tuc/"><!--cms:breadcrumbCategory-->Tin tức<!--/cms:breadcrumbCategory--></a><span aria-hidden="true">/</span><span aria-current="page"><!--cms:crumb-->Ứng dụng<!--/cms:crumb--></span>
         </nav>
         <header class="story-hero">
           <div class="story-heading">
@@ -84,7 +84,7 @@
       <div class="shell">
         <div class="story-related-heading">
           <h2 id="related-title"><!--cms:articleRelatedTitle-->Bài viết liên quan<!--/cms:articleRelatedTitle--></h2>
-          <a class="text-link" href="../#tin-tuc" data-site-link="articleBack"><!--cms:articleBackLabel-->Về mục tin tức<!--/cms:articleBackLabel--></a>
+          <a class="text-link" href="/tin-tuc/" data-site-link="articleBack"><!--cms:articleBackLabel-->Về mục tin tức<!--/cms:articleBackLabel--></a>
         </div>
         <div class="news-grid related-grid"><!--cms:articleCards-->
           <article class="news-card">

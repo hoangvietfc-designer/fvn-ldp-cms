@@ -7,6 +7,7 @@ function seoUrl(path, origin) {
 
 function seoPublishedPath(id) {
   if (id === 'home/landing') return '/';
+  if (id === 'news/index') return cmsArticles;
   const [kind, slug] = id.split('/');
   const prefix = { product: cmsProducts, project: cmsProjects, article: cmsArticles }[kind];
   return prefix && cmsIdPattern.test(id) ? prefix + slug + '.html' : '';
@@ -29,7 +30,7 @@ async function seoDiscovery(request, env, pathname) {
   } else {
     const rows = await cmsRows(env);
     const dates = new Map(rows.map(row => [row.id, seoDate(row.published_at)]));
-    const pages = [...cmsPublic(rows).keys()]
+    const pages = ['news/index', ...cmsPublic(rows).keys()]
       .map(id => ({ path: seoPublishedPath(id), date: dates.get(id) }))
       .filter(page => page.path)
       .sort((left, right) => left.path.localeCompare(right.path));
@@ -51,10 +52,11 @@ function seoImage(src, origin) {
 function seoBreadcrumb(kind, url, doc, shared, home, origin) {
   const itemNames = { product: ['san-pham', 'Sản phẩm'], project: ['cong-trinh', 'Công trình'], article: ['tin-tuc', 'Tin tức'] };
   const [anchor, name] = itemNames[kind];
-  const category = seoUrl('/#' + anchor, origin);
-  const navName = shared.navLinks.find(link => link.href === '/#' + anchor)?.label ?? name;
+  const categoryPath = kind === 'article' ? cmsArticles : '/#' + anchor;
+  const category = seoUrl(categoryPath, origin);
+  const navName = shared.navLinks.find(link => link.href === categoryPath)?.label ?? name;
   const items = [{ name: shared.breadcrumbHome, item: seoUrl('/', origin) }];
-  if (!cmsHomeTargets(home.layout).has(anchor)) items.push({ name: navName, item: category });
+  if (kind === 'article' || !cmsHomeTargets(home.layout).has(anchor)) items.push({ name: navName, item: category });
   items.push({ name: doc.title, item: url });
   return {
     '@type': 'BreadcrumbList',
@@ -81,6 +83,7 @@ function seoSchema({ kind, url, title, summary, image, doc, shared, home, modifi
       page,
     ];
   }
+  if (kind === 'news') return [{ ...page, '@type': 'CollectionPage' }];
   const breadcrumb = seoBreadcrumb(kind, url, doc, shared, home, origin);
   const graph = [{ ...page, breadcrumb: { '@id': breadcrumb['@id'] } }, breadcrumb];
   if (kind === 'product') {
