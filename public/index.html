@@ -36,27 +36,39 @@
 
   <main id="noi-dung">
     <!--home:hero--><section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-main">
-        <div class="hero-copy">
-          <p class="kicker hero-kicker"><!--cms:kicker-->Nhà sản xuất lam sóng<!--/cms:kicker--></p>
-          <h1 id="hero-title"><!--cms:headline-->Lam sóng <em>vân gỗ.</em><!--/cms:headline--></h1>
-          <p class="intro hero-intro"><!--cms:heroIntro-->Hai dòng lam sóng cho trần hiên, ban công và các hạng mục hoàn thiện kiến trúc.<!--/cms:heroIntro--></p>
-          <ul class="hero-materials" aria-label="Hai dòng lam sóng theo vật liệu nền"><!--cms:heroProducts-->
-            <li><a href="#tomato"><span><!--cms:tomatoTitle-->Tomato<!--/cms:tomatoTitle--></span><strong><!--cms:tomatoHeroMaterial-->Nhôm<!--/cms:tomatoHeroMaterial--></strong></a></li>
-            <li><a href="#economy"><span><!--cms:economyTitle-->Economy<!--/cms:economyTitle--></span><strong><!--cms:economyHeroMaterial-->Hợp kim nhôm kẽm<!--/cms:economyHeroMaterial--></strong></a></li>
-          <!--/cms:heroProducts--></ul>
-          <div class="hero-actions">
-            <a class="button button-primary hero-register" href="#dai-ly"><!--cms:heroDealerLabel-->Đăng ký đại lý<!--/cms:heroDealerLabel--></a>
-            <a class="text-link" href="#san-pham" data-hero-secondary=""><!--cms:heroSecondary-->So sánh hai dòng<!--/cms:heroSecondary--></a>
-          </div>
-        </div>
-        <figure class="hero-image">
-          <!--cms:heroImage--><picture>
+      <div class="hero-slides" data-hero-slides role="group" aria-label="Ảnh công trình" tabindex="0"><!--cms:heroSlides-->
+        <figure class="hero-slide">
+          <picture>
             <source media="(max-width: 600px)" srcset="assets/hero-nha-pho-small.webp">
-            <img src="assets/hero-nha-pho.webp" alt="Nhà phố nhiều tầng với bề mặt vân gỗ dưới trần ban công và mái đua" width="1200" height="896" fetchpriority="high">
-          </picture><!--/cms:heroImage-->
-          <figcaption><!--cms:heroCaption-->Lam vân gỗ dưới trần ban công<!--/cms:heroCaption--></figcaption>
+            <img src="assets/hero-nha-pho.webp" alt="Nhà phố nhiều tầng với bề mặt vân gỗ dưới trần ban công và mái đua" fetchpriority="high">
+          </picture>
+          <figcaption>Lam vân gỗ dưới trần ban công</figcaption>
         </figure>
+        <figure class="hero-slide">
+          <picture>
+            <img src="assets/nha-pho-ban-cong.webp" alt="Mặt tiền nhà phố hiện đại với trần lam vân gỗ dưới ban công" loading="lazy">
+          </picture>
+          <figcaption>Trần ban công nhà phố hiện đại</figcaption>
+        </figure>
+        <figure class="hero-slide">
+          <picture>
+            <img src="assets/nha-mai-nhat.webp" alt="Nhà mái Nhật với phần trần hiên ốp lam dưới mái" loading="lazy">
+          </picture>
+          <figcaption>Trần hiên nhà mái Nhật</figcaption>
+        </figure>
+      <!--/cms:heroSlides--></div>
+      <div class="shell hero-main">
+        <p class="kicker hero-kicker"><!--cms:kicker-->Nhà sản xuất lam sóng<!--/cms:kicker--></p>
+        <h1 id="hero-title"><!--cms:headline-->Lam sóng <em>vân gỗ.</em><!--/cms:headline--></h1>
+        <p class="intro hero-intro"><!--cms:heroIntro-->Hai dòng lam sóng cho trần hiên, ban công và các hạng mục hoàn thiện kiến trúc.<!--/cms:heroIntro--></p>
+        <ul class="hero-materials" aria-label="Hai dòng lam sóng theo vật liệu nền"><!--cms:heroProducts-->
+          <li><a href="#tomato"><span><!--cms:tomatoTitle-->Tomato<!--/cms:tomatoTitle--></span><strong><!--cms:tomatoHeroMaterial-->Nhôm<!--/cms:tomatoHeroMaterial--></strong></a></li>
+          <li><a href="#economy"><span><!--cms:economyTitle-->Economy<!--/cms:economyTitle--></span><strong><!--cms:economyHeroMaterial-->Hợp kim nhôm kẽm<!--/cms:economyHeroMaterial--></strong></a></li>
+        <!--/cms:heroProducts--></ul>
+        <div class="hero-actions">
+          <a class="button button-primary hero-register" href="#dai-ly"><!--cms:heroDealerLabel-->Đăng ký đại lý<!--/cms:heroDealerLabel--></a>
+          <a class="text-link" href="#san-pham" data-hero-secondary=""><!--cms:heroSecondary-->So sánh hai dòng<!--/cms:heroSecondary--></a>
+        </div>
       </div>
     </section><!--/home:hero-->
 

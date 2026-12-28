@@ -199,15 +199,30 @@ function cmsRemoveHiddenLinks(html, layout, base) {
   return html.replace(strip, (link, href) => keep(href) ? link : '');
 }
 
+function cmsHeroSlides(data) {
+  const first = { image: data.image, mobile: data.heroMobile, alt: data.heroAlt, caption: data.heroCaption };
+  return [first, ...data.heroSlides].filter(slide => slide.image).map((slide, index) => {
+    const mobile = slide.mobile ? `<source media="(max-width: 600px)" srcset="${cmsEscape(slide.mobile)}">` : '';
+    const caption = slide.caption ? `<figcaption>${cmsEscape(slide.caption)}</figcaption>` : '';
+    return `<figure class="hero-slide"><picture>${mobile}${cmsPicture(slide.image, slide.alt, index === 0)}</picture>${caption}</figure>`;
+  }).join('');
+}
+
+// Headings such as "20+" or "4 Màu sắc" show their leading number large.
+function cmsValueRows(rows) {
+  return rows.map(row => {
+    const [, number = '', rest] = /^(\d[\d.,]*\s?[%+]?)?(.*)$/s.exec(row.heading);
+    const heading = (number && `<span class="value-number">${cmsEscape(number.trim())}</span> `) + cmsEscape(rest.trim());
+    return `<div><dt>${heading}</dt><dd>${cmsEscape(row.body)}</dd></div>`;
+  }).join('');
+}
+
 function cmsRenderHome(html, data, docs, shared) {
   const initial = cmsSeed['home/landing'];
   const fields = cmsTextFields(data, initial);
   fields.headline = (fields.headline !== undefined || fields.accent !== undefined)
     ? `${cmsEscape(data.headline)} <em>${cmsEscape(data.accent)}</em>` : undefined;
-  if (['image', 'heroAlt', 'heroMobile'].some(key => cmsChanged(data, initial, key))) {
-    const mobile = data.heroMobile ? `<source media="(max-width: 600px)" srcset="${cmsEscape(data.heroMobile)}">` : '';
-    fields.heroImage = `<picture>${mobile}${cmsPicture(data.image, data.heroAlt, true)}</picture>`;
-  }
+  fields.heroSlides = cmsHeroSlides(data);
   if (fields.heroSecondaryHref !== undefined) html = cmsLink(html, 'data-hero-secondary=""', data.heroSecondaryHref);
   const contactProject = docs.get('project/' + data.contactProject);
   const contactImage = cmsPicture(data.contactImage, data.contactImageAlt);
@@ -215,7 +230,7 @@ function cmsRenderHome(html, data, docs, shared) {
     ? `<a class="contact-project-image" href="${cmsProjects + data.contactProject}.html" aria-label="${cmsEscape('Xem công trình ' + contactProject.title)}">${contactImage}<span class="contact-project-action" aria-hidden="true">Xem công trình</span></a>`
     : `<div class="contact-project-image">${contactImage}</div>`;
   if (fields.aboutPhoto !== undefined || fields.aboutPhotoAlt !== undefined) fields.aboutPhoto = cmsPicture(data.aboutPhoto, data.aboutPhotoAlt);
-  if (cmsChanged(data, initial, 'values')) fields.values = cmsDefinitionRows(data.values);
+  if (cmsChanged(data, initial, 'values')) fields.values = cmsValueRows(data.values);
   for (const key of ['dealerPolicyRows', 'dealerBenefitsRows']) {
     fields[key] = cmsDefinitionRows(data[key]);
   }
