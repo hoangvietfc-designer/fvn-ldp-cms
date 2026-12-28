@@ -491,6 +491,7 @@ function renderField(key, [label, type, options], data) {
   } else {
     input.maxLength = type === 'textarea' ? 5000 : 250;
     if (type === 'phone') input.type = 'tel';
+    if (key === 'widgetPhone') input.placeholder = 'Để trống để dùng hotline trang chủ';
     if (type === 'href') input.placeholder = '/#san-pham hoặc https://…';
     if (type === 'textarea') input.rows = 4;
   }

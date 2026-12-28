@@ -126,7 +126,9 @@ function cmsRenderShared(html, shared, kind, home) {
   for (const key of ['products', 'projectBack', 'articleBack']) {
     if (fields[key + 'Href'] !== undefined) html = cmsLink(html, `data-site-link="${key}"`, shared[key + 'Href']);
   }
-  const widget = `<a class="contact-widget" href="${call}" aria-label="${cmsEscape(shared.widgetTitle + ' ' + phone)}">${phoneIcon}${cmsEscape(shared.widgetTitle)}</a>`;
+  const widgetCall = cmsPhoneHref(shared.widgetPhone ?? '');
+  const widgetLabel = shared.widgetTitle + ' ' + (widgetCall ? shared.widgetPhone : phone);
+  const widget = `<a class="contact-widget" href="${widgetCall || call}" aria-label="${cmsEscape(widgetLabel)}">${phoneIcon}${cmsEscape(shared.widgetTitle)}</a>`;
   return cmsReplace(html, fields).replace('</body>', () => widget + '\n</body>');
 }
 
