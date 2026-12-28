@@ -244,7 +244,7 @@
         true
       ],
       "image": [
-        "Ảnh banner",
+        "Ảnh slide đầu tiên",
         "image",
         true
       ],
@@ -279,17 +279,40 @@
         true
       ],
       "heroAlt": [
-        "Mô tả ảnh banner",
+        "Mô tả ảnh slide đầu tiên",
         "text"
       ],
       "heroMobile": [
-        "Ảnh banner dành cho điện thoại",
+        "Ảnh slide đầu tiên dành cho điện thoại",
         "image"
       ],
       "heroCaption": [
-        "Chú thích ảnh banner",
+        "Chú thích ảnh slide đầu tiên",
         "text",
         true
+      ],
+      "heroSlides": [
+        "Các ảnh slide tiếp theo",
+        "rows",
+        {
+          "image": [
+            "Ảnh",
+            "image",
+            true
+          ],
+          "mobile": [
+            "Ảnh dành cho điện thoại",
+            "image"
+          ],
+          "alt": [
+            "Mô tả ảnh",
+            "text"
+          ],
+          "caption": [
+            "Chú thích ảnh",
+            "text"
+          ]
+        }
       ],
       "heroSecondary": [
         "Nhãn nút phụ",
@@ -392,7 +415,7 @@
         true
       ],
       "values": [
-        "Tầm nhìn, giá trị và chiến lược",
+        "Các ô số liệu và giá trị",
         "rows",
         {
           "heading": [
@@ -574,6 +597,7 @@
         "heroAlt",
         "heroMobile",
         "heroCaption",
+        "heroSlides",
         "heroSecondary",
         "heroSecondaryHref"
       ],

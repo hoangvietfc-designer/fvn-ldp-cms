@@ -66,6 +66,20 @@
     "heroAlt": "Nhà phố nhiều tầng với bề mặt vân gỗ dưới trần ban công và mái đua",
     "heroMobile": "/assets/hero-nha-pho-small.webp",
     "heroCaption": "Lam vân gỗ dưới trần ban công",
+    "heroSlides": [
+      {
+        "image": "/assets/nha-pho-ban-cong.webp",
+        "mobile": "",
+        "alt": "Mặt tiền nhà phố hiện đại với trần lam vân gỗ dưới ban công",
+        "caption": "Trần ban công nhà phố hiện đại"
+      },
+      {
+        "image": "/assets/nha-mai-nhat.webp",
+        "mobile": "",
+        "alt": "Nhà mái Nhật với phần trần hiên ốp lam dưới mái",
+        "caption": "Trần hiên nhà mái Nhật"
+      }
+    ],
     "heroSecondary": "So sánh hai dòng",
     "heroSecondaryHref": "/#san-pham",
     "productsKicker": "Sản phẩm",
