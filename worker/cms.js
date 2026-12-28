@@ -145,7 +145,7 @@ function cmsValidateFields(fields, input, publish) {
     if (value && ['slug', 'product', 'project'].includes(type) && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) throw new Error(`Kiểm tra ${label}.`);
     if (value && type === 'image' && !cmsImageAllowed(value)) throw new Error(`Ảnh của trường ${label} không hợp lệ.`);
     if (type === 'select' && !Object.hasOwn(options, value)) throw new Error(`Chọn ${label}.`);
-    if (value && type === 'phone' && !cmsPhoneHref(value)) throw new Error('Hotline không hợp lệ.');
+    if (value && type === 'phone' && !cmsPhoneHref(value)) throw new Error(`${label} không hợp lệ. Nhập từ 8 đến 15 chữ số.`);
     result[key] = type === 'rich' ? cmsSanitizeArticleHtml(value) : value;
   }
   return result;

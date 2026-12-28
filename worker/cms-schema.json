@@ -78,6 +78,10 @@
         "text",
         true
       ],
+      "widgetPhone": [
+        "Số điện thoại nút gọi nổi",
+        "phone"
+      ],
       "detailLabel": [
         "Nút xem chi tiết sản phẩm",
         "text",
@@ -187,7 +191,8 @@
         "footerLinks"
       ],
       "Bong bóng liên hệ": [
-        "widgetTitle"
+        "widgetTitle",
+        "widgetPhone"
       ],
       "Trang chi tiết và thẻ danh sách": [
         "detailLabel",
