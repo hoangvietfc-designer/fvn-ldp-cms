@@ -52,6 +52,10 @@
         "text",
         true
       ],
+      "footerAddress": [
+        "Địa chỉ chân trang",
+        "text"
+      ],
       "footerTop": [
         "Nhãn về đầu trang",
         "text",
@@ -187,6 +191,7 @@
       ],
       "Chân trang": [
         "footerText",
+        "footerAddress",
         "footerTop",
         "footerLinks"
       ],

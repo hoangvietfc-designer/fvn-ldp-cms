@@ -94,6 +94,9 @@ function cmsRenderShared(html, shared, kind, home) {
   const call = cmsPhoneHref(phone);
   const phoneIcon = '<span class="widget-phone" aria-hidden="true"></span>';
   fields.hotlineNumber = cmsEscape(phone);
+  const address = shared.footerAddress?.trim();
+  fields.footerAddressLine = address
+    ? `<span class="footer-contact">Địa chỉ: ${cmsEscape(address)}</span>` : '';
   const currentHref = { product: '/#san-pham', project: '/#cong-trinh', article: cmsArticles, news: cmsArticles }[kind];
   if (cmsChanged(shared, initial, 'navLinks') || fields.dealerNavLabel !== undefined) {
     const dealerHref = '/#dai-ly';

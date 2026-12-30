@@ -241,7 +241,9 @@ a.contact-project-image:hover .contact-project-action, a.contact-project-image:f
 
 .footer { border-top: 1px solid var(--line); background: var(--paper); }
 .footer-inner { display: flex; align-items: center; gap: 22px; min-height: 90px; }
-.footer-inner p { color: var(--muted); font-size: .875rem; }
+.footer-inner p { color: var(--muted); font-size: .875rem; padding-block: 12px; overflow-wrap: anywhere; }
+.footer-contact { display: block; margin-top: 4px; }
+.footer-contact a { color: var(--ink); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 .footer .text-link { margin-left: auto; }
 @media (max-width: 1050px) {
   .header-inner { gap: 18px; }
@@ -666,17 +668,19 @@ a.contact-project-image:hover .contact-project-action, a.contact-project-image:f
 .story-copy section :is(hr, pre) { margin-block: 1rem; }
 .story-copy .reading-table { table-layout: fixed; overflow-wrap: anywhere; }
 
-/* Homepage hero: full-width photo slider with the copy on top */
+/* Homepage photo slider */
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: var(--chalk); }
 .hero-slides { position: absolute; inset: 0; z-index: -1; display: flex; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .hero-slides::-webkit-scrollbar { display: none; }
 .hero-slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 .hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
-.hero-slide figcaption { position: absolute; z-index: 1; right: max(var(--gutter), calc((100% - var(--shell)) / 2)); bottom: 94px; max-width: 34ch; padding: 7px 12px; border-radius: 6px; background: #25221fd9; font-size: .8125rem; }
-.hero-slide::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, #1b1714e6 0%, #1b1714c7 32%, #1b171438 62%, #1b171414 100%); }
 /* Let swipes on the copy reach the photos underneath; links stay clickable. */
 .hero-main { display: flex; flex-direction: column; justify-content: center; min-height: clamp(560px, calc(100svh - var(--header-height) - 90px), 780px); padding-block: 48px 92px; pointer-events: none; }
-.hero-main a, .hero-controls { pointer-events: auto; }
+/* Keep the CMS heading accessible while showing only photography. */
+.hero-main > :not(h1), .hero-slide figcaption { display: none; }
+.hero-main h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero-controls:not(:focus-within) { opacity: 0; pointer-events: none; }
+.hero:has(:focus-visible) .hero-controls { opacity: 1; pointer-events: auto; }
 .hero-kicker { color: var(--gold); }
 .hero h1 { font-size: clamp(3.4rem, 6.4vw, 6rem); font-weight: 600; line-height: 1.02; letter-spacing: -.06em; }
 .hero h1 em { display: block; color: var(--gold); font-weight: inherit; }
@@ -698,12 +702,10 @@ a.contact-project-image:hover .contact-project-action, a.contact-project-image:f
 }
 @media (max-width: 760px) {
   .hero-slide img { object-position: 50% 30%; }
-  .hero-slide::after { background: linear-gradient(0deg, #1b1714eb 0, #1b1714e0 200px, #1b1714a3 420px, #1b171400 640px); }
   .hero-main { justify-content: flex-end; min-height: clamp(480px, calc(100svh - var(--header-height) - 76px), 720px); padding-block: 72px 82px; }
   .hero h1 { font-size: clamp(2.6rem, 11.5vw, 4.1rem); }
   .hero-intro { margin-top: 12px; }
   .hero-actions { margin-top: 16px; gap: 6px 16px; }
   .hero-actions .button { min-height: 46px; padding-inline: clamp(12px, 4vw, 23px); }
-  .hero-slide figcaption { right: auto; left: var(--gutter); bottom: 24px; max-width: calc(100% - var(--gutter) * 2 - 210px); padding: 0; background: none; line-height: 1.4; }
   .hero-controls { bottom: 16px; gap: 2px; }
 }
