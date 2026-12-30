@@ -714,6 +714,14 @@
         "Mô tả ảnh cận vân",
         "text"
       ],
+      "extraPhotos": [
+        "Ảnh bổ sung trong thư viện sản phẩm",
+        "rows",
+        {
+          "image": ["Ảnh", "image", true],
+          "alt": ["Mô tả ảnh", "text"]
+        }
+      ],
       "imageNote": [
         "Chú thích ảnh",
         "text"
@@ -965,6 +973,7 @@
         "imageAlt",
         "grain",
         "grainAlt",
+        "extraPhotos",
         "imageNote",
         "sampleLabel",
         "grainLabel",

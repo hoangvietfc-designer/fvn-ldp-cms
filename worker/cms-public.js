@@ -150,7 +150,7 @@ function cmsHomeProductCards(products, shared) {
     const anchor = cmsHomeProductId(slug);
     return `<article class="product-card" id="${anchor}" aria-labelledby="${anchor}-title" tabindex="-1">
       <div class="product-visual product-visual-${slug === 'economy' ? 'light' : 'warm'}">${cmsPicture(product.image, product.imageAlt || product.title)}</div>
-      <div class="product-copy"><h3 id="${anchor}-title">${cmsEscape(product.title)}</h3><p>${cmsEscape(product.summary || product.material)}</p></div>
+      <div class="product-copy"><h3 id="${anchor}-title"><a href="${cmsProductHref(slug)}">${cmsEscape(product.title)}</a></h3><p>${cmsEscape(product.summary || product.material)}</p></div>
       <a class="icon-button product-detail" href="${cmsProductHref(slug)}" aria-label="${cmsEscape(shared.detailLabel + ' ' + product.title)}"><span>${cmsEscape(shared.detailLabel)}</span><span class="plus" aria-hidden="true"></span></a>
     </article>`;
   }).join('');
@@ -299,6 +299,8 @@ function cmsRenderProduct(html, id, data, docs, shared) {
     html = html.replace(/<!--compareBlock-->[\s\S]*?<!--\/compareBlock-->/, '')
       .replace(/<a\b[^>]*href="#so-sanh"[^>]*>[\s\S]*?<\/a>/, '');
   }
+  fields.extraPhotos = (data.extraPhotos ?? []).map(photo =>
+    cmsFigure(photo.image, photo.alt || data.title, '', 'catalog-photo')).join('');
   if (!data.grain) html = html.replace(/<!--grainBlock-->[\s\S]*?<!--\/grainBlock-->/, '');
   return cmsReplace(html, fields);
 }
