@@ -29,7 +29,12 @@ function cmsRefreshPresentation(id, data, defaults) {
       data.aboutHeading = defaults.aboutHeading;
       if (/^(Với dây chuyền sản xuất hiện đại|FVN sản xuất lam sóng vân gỗ với hai dòng)/.test(data.about)) data.about = defaults.about;
     }
-    if (data.values.some(row => row.body.includes('chống cháy lan, chống mối mọt'))) data.values = defaults.values;
+    // Restore the original four figures without overwriting customized CMS rows.
+    if (data.values.map(row => row.heading).join('|') === '100%|20+|100%|4 Màu sắc' &&
+        data.values[1].body === 'Năm Tuổi thọ bề mặt & độ bền màu.') {
+      data.values[1] = { ...defaults.values[1] };
+      data.values[3].heading = defaults.values[3].heading;
+    }
     if (['Tomato và Economy.', 'Hai dòng sản phẩm chủ lực'].includes(data.productsTitle)) data.productsTitle = defaults.productsTitle;
     if (data.productsIntro.startsWith('Giải pháp lam sóng linh hoạt') || data.productsIntro.startsWith('Cả hai là lam')) data.productsIntro = defaults.productsIntro;
     if (data.projectHeading === 'Lam sóng trên công trình thực tế.') data.projectHeading = defaults.projectHeading;

@@ -118,7 +118,7 @@ section[id], article[id] { scroll-margin-top: 24px; }
 .values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(28px, 4vw, 55px); }
 .values div { min-width: 0; padding: clamp(16px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--chalk); }
 .values dt { margin-bottom: 6px; color: var(--brick); font: 600 clamp(1.125rem, 1.65vw, 1.4rem)/1.3 var(--sans); letter-spacing: -.02em; }
-.values dd { max-width: 34ch; color: var(--muted); font-size: .9375rem; line-height: 1.68; }
+.values dd { text-wrap: balance; max-width: 34ch; color: var(--muted); font-size: .9375rem; line-height: 1.68; }
 
 .products, .news { background: var(--tint); }
 .section-heading { display: grid; grid-template-columns: 1.6fr 1fr; gap: 38px; align-items: end; margin-bottom: clamp(24px, 3vw, 42px); }
@@ -643,7 +643,7 @@ a.contact-project-image:hover .contact-project-action, a.contact-project-image:f
 
 /* Company figures: four across, with the leading number set large */
 .values:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.value-number { margin-right: .12em; font-size: clamp(2.75rem, 4.4vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.05em; }
+.value-number { margin-right: .12em; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 500; line-height: 1.1; letter-spacing: -.04em; }
 @media (max-width: 900px) {
   .values:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -735,7 +735,10 @@ h2, .contact h2, .atelier-content h3, .catalog-compare h2, .catalog-faq h2, .cat
   .showroom .product-copy { padding-top: 18px; }
   .atelier { display: flex; flex-direction: column; align-items: stretch; }
   .atelier-view { order: -1; }
-  .values { gap: 0; }
+  .values { gap: 0 20px; }
+  .values div { padding: 18px 0; }
+  .values dt { font-size: 1rem; }
+  .values dd { font-size: .875rem; line-height: 1.55; }
   .technical { flex-direction: column; align-items: start; gap: 12px; margin-top: 12px; }
   .catalog-swatch-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .catalog-summary > p { font-size: 1rem; }

@@ -23,4 +23,11 @@ const previous = { image: '/assets/hero-nha-pho.webp' };
 assert.match(await home(previous), /fvn-hien.webp/);
 assert.doesNotMatch(await home({ ...previous, _presentationVersion: 1 }), /fvn-hien.webp/);
 assert.match(await home({ image: '/assets/custom-example.webp' }), /custom-example.webp/);
+
+const figures = await home({});
+assert.equal((figures.match(/class="value-number"/g) || []).length, 4);
+assert.match(figures, /20\+<\/span> năm/);
+assert.match(figures, /4<\/span> màu sắc/);
+const custom = await home({ values: [{ heading: 'Xưởng FVN', body: 'Chống nước, chống cháy lan, chống mối mọt.' }] });
+assert.match(custom, /<dt>Xưởng FVN<\/dt>/);
 console.log('Presentation checks passed');
