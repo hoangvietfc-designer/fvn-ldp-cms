@@ -12,7 +12,54 @@ function cmsDefaultFields(fields) {
   ]));
 }
 
-function cmsNormalize(id, stored) {
+// Upgrade only the previous FVN launch content. A new upload or custom copy wins.
+function cmsRefreshPresentation(id, data, defaults) {
+  if (id === 'home/landing') {
+    const oldBanner = data.image === '/media/8508e647-357a-43ec-b5e5-d4af641d7570';
+    if (oldBanner || data.image === '/assets/hero-nha-pho.webp') {
+      data.image = defaults.image;
+      data.heroAlt = defaults.heroAlt;
+      data.heroCaption = defaults.heroCaption;
+      if (data.heroMobile === '/assets/hero-nha-pho-small.webp') data.heroMobile = '';
+    }
+    if (oldBanner || (data.headline === 'Lam sóng' && data.accent === 'vân gỗ.')) {
+      for (const key of ['headline','accent','kicker','heroIntro','heroSecondary']) data[key] = defaults[key];
+    }
+    if (data.aboutHeading === 'Xưởng Sản Xuất Lam Sóng Kim Loại' || data.aboutHeading === 'Chuyên sản xuất lam sóng vân gỗ.') {
+      data.aboutHeading = defaults.aboutHeading;
+      if (/^(Với dây chuyền sản xuất hiện đại|FVN sản xuất lam sóng vân gỗ với hai dòng)/.test(data.about)) data.about = defaults.about;
+    }
+    if (data.values.some(row => row.body.includes('chống cháy lan, chống mối mọt'))) data.values = defaults.values;
+    if (['Tomato và Economy.', 'Hai dòng sản phẩm chủ lực'].includes(data.productsTitle)) data.productsTitle = defaults.productsTitle;
+    if (data.productsIntro.startsWith('Giải pháp lam sóng linh hoạt') || data.productsIntro.startsWith('Cả hai là lam')) data.productsIntro = defaults.productsIntro;
+    if (data.projectHeading === 'Lam sóng trên công trình thực tế.') data.projectHeading = defaults.projectHeading;
+    if (/Tomato & Economy/.test(data.seoTitle)) data.seoTitle = defaults.seoTitle;
+    const order = data.layout.filter(row => row.visible).map(row => row.id).join(',');
+    if ((oldBanner && order === 'hero,about,products,projects,contact,articles') ||
+        order === 'hero,products,projects,contact,atelier,about,articles') data.layout = defaults.layout;
+  }
+  if (id === 'settings/site') {
+    if (data.navLinks.map(link => link.href).join(',') === '/#san-pham,/#gioi-thieu,/#cong-trinh,/tin-tuc/') data.navLinks = defaults.navLinks;
+    if (data.footerText === 'Lam sóng vân gỗ Tomato & Economy') data.footerText = defaults.footerText;
+    if (data.productsLabel === 'Xem Tomato và Economy') data.productsLabel = defaults.productsLabel;
+    if (['tel:+84969336012', 'tel:0969336012'].includes(cmsPhoneHref(data.widgetPhone || ''))) data.widgetPhone = '';
+  }
+  if (id === 'product/tomato' || id === 'product/economy') {
+    if (data.image === '/media/9c52c93a-0383-4d3d-be12-b0c9021fb60b') {
+      data.image = defaults.image;
+      data.imageAlt = defaults.imageAlt;
+    }
+    if (['Tomato','Economy','Lam sóng nhôm cuộn','Lam sóng hợp kim nhôm kẽm cuộn'].includes(data.title)) data.title = defaults.title;
+    for (const key of ['specIntro','compareCta','compareTitle','compareLink','specCaption','seoTitle']) {
+      if (/Tomato|Economy/.test(data[key])) data[key] = defaults[key];
+    }
+  }
+  for (const key of ['imageNote','paletteNote','productsNote','projectNote','applications','atelierNote']) {
+    if (defaults && defaults[key] && /đang (cập nhật|được đối chiếu|được xác nhận)|chờ đối chiếu/.test(data[key])) data[key] = defaults[key];
+  }
+}
+
+function cmsNormalize(id, stored, upgrade = true) {
   const kind = id.split('/')[0];
   const baseline = cmsSeed[id];
   const config = cmsKinds[kind];
@@ -45,6 +92,7 @@ function cmsNormalize(id, stored) {
       if (result[key] === label) result[key] = baseline[key];
     }
   }
+  if (upgrade && baseline && stored && !stored._presentationVersion) cmsRefreshPresentation(id, result, baseline);
   if (kind === 'article') {
     if (!baseline) {
       result.actionLabel ||= cmsSeed['settings/site'].productsLabel;
@@ -189,7 +237,7 @@ async function cmsSave(request, env, role) {
   let data;
   try {
     if (!form.data || typeof form.data !== 'object' || Array.isArray(form.data)) throw new Error('Dữ liệu nội dung không hợp lệ.');
-    data = cmsValidateFields(type.fields, cmsNormalize(id, form.data), action === 'publish');
+    data = cmsValidateFields(type.fields, cmsNormalize(id, form.data, false), action === 'publish');
     if (action === 'publish' && data.sections?.some(section => !section.bodyHtml && !section.body && !section.image && !section.table)) {
       throw new Error('Nhập nội dung cho từng mục bài viết trước khi xuất bản.');
     }
@@ -200,7 +248,7 @@ async function cmsSave(request, env, role) {
   } catch (error) {
     return json({ message: error.message }, 422);
   }
-  const draft = JSON.stringify(data);
+  const draft = JSON.stringify({ ...data, _presentationVersion: 1 });
   const date = new Date().toISOString();
   const publish = action === 'publish';
   const hide = action === 'hide';

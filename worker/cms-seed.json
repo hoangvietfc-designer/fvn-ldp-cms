@@ -11,12 +11,16 @@
         "href": "/#san-pham"
       },
       {
-        "label": "Giới thiệu",
-        "href": "/#gioi-thieu"
+        "label": "Bảng màu",
+        "href": "/#be-mat"
       },
       {
         "label": "Công trình",
         "href": "/#cong-trinh"
+      },
+      {
+        "label": "Giới thiệu",
+        "href": "/#gioi-thieu"
       },
       {
         "label": "Tin tức",
@@ -25,7 +29,7 @@
     ],
     "dealerLabel": "Gọi hotline",
     "dealerNavLabel": "Đăng ký đại lý",
-    "footerText": "Lam sóng vân gỗ Tomato & Economy",
+    "footerText": "Lam sóng kim loại vân gỗ",
     "footerAddress": "Thôn Tân Hòa, Xã Vĩnh Bảo, Thành phố Hải Phòng, Việt Nam",
     "footerTop": "Về đầu trang",
     "footerLinks": [],
@@ -39,7 +43,7 @@
     "projectBackLabel": "Về thư viện công trình",
     "projectBackHref": "/#cong-trinh",
     "consultLabel": "Gọi tư vấn",
-    "productsLabel": "Xem Tomato và Economy",
+    "productsLabel": "Khám phá sản phẩm",
     "productsHref": "/#san-pham",
     "locationLabel": "Địa điểm",
     "applicationLabel": "Hạng mục",
@@ -52,21 +56,21 @@
   },
   "home/landing": {
     "title": "Trang chủ FVN",
-    "headline": "Lam sóng",
-    "accent": "vân gỗ.",
-    "kicker": "Nhà sản xuất lam sóng",
-    "heroIntro": "Hai dòng lam sóng cho trần hiên, ban công và các hạng mục hoàn thiện kiến trúc.",
+    "headline": "Vẻ ấm của gỗ.",
+    "accent": "Độ chính xác của kim loại.",
+    "kicker": "Lam sóng kim loại vân gỗ",
+    "heroIntro": "FVN sản xuất lam sóng nhôm và hợp kim nhôm kẽm cho trần hiên, ban công và mặt dựng.",
     "heroDealerLabel": "Đăng ký đại lý",
-    "image": "/assets/hero-nha-pho.webp",
-    "aboutHeading": "Chuyên sản xuất lam sóng vân gỗ.",
-    "about": "FVN sản xuất lam sóng vân gỗ với hai dòng Tomato và Economy. Chúng tôi kết nối mẫu bề mặt, thông tin vật liệu và hình ảnh ứng dụng để đại lý, đơn vị thi công và khách hàng có cơ sở khi chọn lam.",
+    "image": "/assets/fvn-hien.webp",
+    "aboutHeading": "Xưởng sản xuất tại Hải Phòng",
+    "about": "Tại Vĩnh Bảo, FVN gia công lam sóng kim loại vân gỗ theo kích thước từng công trình. Từ việc chọn màu đến xác định chiều dài tấm, đội ngũ tại xưởng cùng bạn đối chiếu mẫu và quy cách trước khi đặt hàng.",
     "projectIntro": "Xem vị trí lắp đặt và sắc độ vân gỗ trên từng kiểu kiến trúc, từ trần ban công nhà phố đến hiên nhà mái Nhật.",
     "articleIntro": "Cách đọc mẫu, chọn tông vân và quan sát vật liệu sau khi lắp.",
     "contactIntro": "FVN mời cửa hàng vật liệu hoàn thiện và đơn vị phân phối hợp tác kinh doanh hai dòng lam sóng vân gỗ Tomato và Economy.",
     "phone": "+84 96 933 6011",
-    "heroAlt": "Nhà phố nhiều tầng với bề mặt vân gỗ dưới trần ban công và mái đua",
-    "heroMobile": "/assets/hero-nha-pho-small.webp",
-    "heroCaption": "Lam vân gỗ dưới trần ban công",
+    "heroAlt": "Phối cảnh minh họa trần lam vân gỗ dưới hiên nhà nhìn ra vườn",
+    "heroMobile": "",
+    "heroCaption": "Phối cảnh minh họa",
     "heroSlides": [
       {
         "image": "/assets/nha-pho-ban-cong.webp",
@@ -81,15 +85,15 @@
         "caption": "Trần hiên nhà mái Nhật"
       }
     ],
-    "heroSecondary": "So sánh hai dòng",
+    "heroSecondary": "Khám phá sản phẩm",
     "heroSecondaryHref": "/#san-pham",
     "productsKicker": "Sản phẩm",
-    "productsTitle": "Tomato và Economy.",
-    "productsIntro": "Cả hai là lam sóng vân gỗ. Điểm khác biệt chính là vật liệu nền.",
-    "productsNote": "Ảnh mẫu minh họa bề mặt. Mã màu và quy cách từng dòng đang cập nhật.",
+    "productsTitle": "Hai dòng lam sóng",
+    "productsIntro": "Chọn theo vật liệu nền, tải trọng cho phép và ngân sách của công trình.",
+    "productsNote": "Màu trên màn hình có thể khác mẫu thật. Hãy đối chiếu dưới ánh sáng tại nơi lắp đặt.",
     "atelierTitle": "Thư viện bề mặt",
     "atelierIntro": "Chọn một tông gỗ để xem toàn mẫu và đường vân ở góc cận.",
-    "atelierNote": "Tông màu minh họa từ ảnh mẫu, chờ đối chiếu với mã màu chính thức.",
+    "atelierNote": "Ảnh minh họa sắc độ. Liên hệ FVN để chọn mẫu thật theo từng dòng lam.",
     "atelierSampleLabel": "Toàn mẫu",
     "atelierMacroLabel": "Cận đường vân",
     "atelierTones": [
@@ -118,23 +122,23 @@
     "aboutPhotoCaption": "Mẫu bề mặt và biên dạng lam",
     "values": [
       {
-        "heading": "Tầm nhìn",
-        "body": "Phát triển dòng lam sóng vân gỗ phù hợp với nhu cầu hoàn thiện công trình."
+        "heading": "Chọn vật liệu",
+        "body": "Đối chiếu loại nền kim loại với yêu cầu của bản vẽ."
       },
       {
-        "heading": "Giá trị cốt lõi",
-        "body": "Minh bạch về vật liệu, trực quan khi trình bày mẫu và dễ kết nối khi hợp tác."
+        "heading": "Duyệt bề mặt",
+        "body": "Xem vân gỗ dưới ánh sáng tự nhiên và ánh đèn tại công trình."
       },
       {
-        "heading": "Chiến lược",
-        "body": "Phát triển hai dòng theo vật liệu nền, mở rộng thư viện ứng dụng và kết nối đại lý theo khu vực."
+        "heading": "Cắt theo kích thước",
+        "body": "Xác nhận chiều dài, hướng lam và số lượng tấm với xưởng."
       }
     ],
     "projectKicker": "Công trình",
-    "projectHeading": "Lam sóng trên công trình thực tế.",
+    "projectHeading": "Không gian ứng dụng",
     "articleKicker": "Tin tức & kiến thức",
     "articleHeading": "Góc vật liệu.",
-    "projectNote": "Hình ảnh ứng dụng tham khảo. Thông tin địa điểm và dòng lam đã lắp đang cập nhật.",
+    "projectNote": "Chọn một công trình để xem chi tiết cách xử lý trần và mái hiên.",
     "filterall": "Tất cả",
     "filterbancong": "Trần ban công",
     "filtertranhien": "Trần hiên",
@@ -175,7 +179,7 @@
         "body": "Gọi hotline FVN để hỏi về mẫu, quy cách và các bước hợp tác phân phối."
       }
     ],
-    "seoTitle": "FVN | Lam sóng vân gỗ Tomato & Economy",
+    "seoTitle": "FVN | Lam sóng kim loại vân gỗ",
     "seoDescription": "Tìm hiểu lam sóng vân gỗ Tomato và Economy, xem hình ảnh ứng dụng và thông tin hợp tác phân phối.",
     "layout": [
       {
@@ -187,19 +191,19 @@
         "visible": true
       },
       {
-        "id": "projects",
-        "visible": true
-      },
-      {
-        "id": "contact",
-        "visible": true
-      },
-      {
         "id": "atelier",
         "visible": true
       },
       {
+        "id": "projects",
+        "visible": true
+      },
+      {
         "id": "about",
+        "visible": true
+      },
+      {
+        "id": "contact",
         "visible": true
       },
       {
@@ -213,8 +217,8 @@
     "contactProject": "nha-mot-tang-co-hien-rong"
   },
   "product/tomato": {
-    "title": "Tomato",
-    "summary": "Lam sóng nhôm vân gỗ",
+    "title": "Lam sóng nhôm",
+    "summary": "Nền nhôm nhẹ, phù hợp khi cần giảm tải trọng lên hệ khung trần.",
     "material": "Nhôm",
     "profile": "Lam sóng",
     "finish": "Vân gỗ",
@@ -222,10 +226,10 @@
     "grain": "/assets/van-go-nau-do.webp",
     "imageAlt": "Toàn mẫu lam sóng vân gỗ tông nâu đỏ",
     "grainAlt": "Đường vân gỗ tông nâu đỏ ở góc cận",
-    "imageNote": "Ảnh bề mặt tham khảo. Mã màu theo dòng đang được đối chiếu.",
+    "imageNote": "Ảnh minh họa biên dạng và sắc độ bề mặt.",
     "paletteTitle": "Bảng màu tham khảo",
-    "paletteNote": "Năm sắc vân từ bộ mẫu FVN. Mã màu và danh sách màu theo dòng Tomato đang được đối chiếu.",
-    "applications": "Tham khảo cách ốp lam sóng vân gỗ ở trần hiên và ban công. Dòng và mã lam thực tế của từng công trình đang được xác nhận.",
+    "paletteNote": "Chọn một mẫu để xem cận cảnh và yêu cầu đối chiếu màu thực tế.",
+    "applications": "Quan sát hướng sóng, điểm kết thúc tấm và cách phối màu với mặt tiền.",
     "swatches": [
       {
         "name": "Trắc",
@@ -268,12 +272,12 @@
     "tabProjects": "Ứng dụng",
     "tabFaq": "Hỏi đáp",
     "specTitle": "Thông số sản phẩm",
-    "specIntro": "Nếu hồ sơ chỉ định nền nhôm, bắt đầu từ Tomato rồi đối chiếu quy cách và mã màu theo mẫu đã duyệt.",
-    "compareCta": "So sánh với Economy",
+    "specIntro": "Khi trao đổi với xưởng, hãy chuẩn bị kích thước khu vực lắp đặt và yêu cầu về hệ khung.",
+    "compareCta": "So sánh hai dòng",
     "materialLabel": "Vật liệu nền",
     "profileLabel": "Biên dạng",
     "finishLabel": "Bề mặt",
-    "specCaption": "Quy cách Tomato theo mã mẫu",
+    "specCaption": "Quy cách theo mã mẫu",
     "specCode": "Mã mẫu",
     "specSize": "Kích thước",
     "specThickness": "Độ dày",
@@ -294,9 +298,9 @@
       }
     ],
     "applicationsTitle": "Công trình ứng dụng",
-    "compareTitle": "So sánh Tomato và Economy",
+    "compareTitle": "So sánh vật liệu nền",
     "compareIntro": "Nếu bản vẽ chỉ ghi lam sóng vân gỗ, hãy xác định vật liệu nền trước khi đối chiếu màu và quy cách từng mẫu.",
-    "compareLink": "Xem chi tiết Economy",
+    "compareLink": "Xem dòng hợp kim nhôm kẽm",
     "compareCriteria": "Tiêu chí",
     "faqTitle": "Câu hỏi thường gặp",
     "faqRows": [
@@ -313,13 +317,13 @@
         "body": "Xác định hạng mục muốn làm tương tự, sau đó xác nhận mã lam đã lắp, hướng sóng và cách xử lý mép. Nếu chưa có mã, dùng ảnh công trình để mô tả bề mặt cần tìm và đối chiếu bằng mẫu thật."
       }
     ],
-    "seoTitle": "Tomato · Lam sóng nhôm vân gỗ | FVN",
+    "seoTitle": "Lam sóng nhôm vân gỗ | FVN",
     "seoDescription": "Tìm hiểu Tomato của FVN qua ảnh mẫu, thông tin vật liệu, công trình tham khảo và hướng dẫn chọn lam sóng vân gỗ.",
     "compareWith": "economy"
   },
   "product/economy": {
-    "title": "Economy",
-    "summary": "Lam sóng hợp kim nhôm kẽm vân gỗ",
+    "title": "Lam sóng hợp kim nhôm kẽm",
+    "summary": "Nền hợp kim nhôm kẽm cứng cáp, phù hợp với các hạng mục diện tích lớn.",
     "material": "Hợp kim nhôm kẽm",
     "profile": "Lam sóng",
     "finish": "Vân gỗ",
@@ -327,10 +331,10 @@
     "grain": "/assets/van-go-sang.webp",
     "imageAlt": "Toàn mẫu lam sóng vân gỗ tông vàng sáng",
     "grainAlt": "Đường vân gỗ tông vàng sáng ở góc cận",
-    "imageNote": "Ảnh bề mặt tham khảo. Mã màu theo dòng đang được đối chiếu.",
+    "imageNote": "Ảnh minh họa biên dạng và sắc độ bề mặt.",
     "paletteTitle": "Bảng màu tham khảo",
-    "paletteNote": "Năm sắc vân từ bộ mẫu FVN. Mã màu và danh sách màu theo dòng Economy đang được đối chiếu.",
-    "applications": "Tham khảo cách ốp lam sóng vân gỗ ở trần hiên và ban công. Dòng và mã lam thực tế của từng công trình đang được xác nhận.",
+    "paletteNote": "Chọn một mẫu để xem cận cảnh và yêu cầu đối chiếu màu thực tế.",
+    "applications": "Quan sát hướng sóng, điểm kết thúc tấm và cách phối màu với mặt tiền.",
     "swatches": [
       {
         "name": "Trắc",
@@ -373,12 +377,12 @@
     "tabProjects": "Ứng dụng",
     "tabFaq": "Hỏi đáp",
     "specTitle": "Thông số sản phẩm",
-    "specIntro": "Nếu hồ sơ chỉ định hợp kim nhôm kẽm, đối chiếu Economy với yêu cầu quy cách của hạng mục trước khi chốt mẫu.",
-    "compareCta": "So sánh với Tomato",
+    "specIntro": "Khi trao đổi với xưởng, hãy chuẩn bị kích thước khu vực lắp đặt và yêu cầu về hệ khung.",
+    "compareCta": "So sánh hai dòng",
     "materialLabel": "Vật liệu nền",
     "profileLabel": "Biên dạng",
     "finishLabel": "Bề mặt",
-    "specCaption": "Quy cách Economy theo mã mẫu",
+    "specCaption": "Quy cách theo mã mẫu",
     "specCode": "Mã mẫu",
     "specSize": "Kích thước",
     "specThickness": "Độ dày",
@@ -399,9 +403,9 @@
       }
     ],
     "applicationsTitle": "Công trình ứng dụng",
-    "compareTitle": "So sánh Tomato và Economy",
+    "compareTitle": "So sánh vật liệu nền",
     "compareIntro": "Nếu bản vẽ chỉ ghi lam sóng vân gỗ, hãy xác định vật liệu nền trước khi đối chiếu màu và quy cách từng mẫu.",
-    "compareLink": "Xem chi tiết Tomato",
+    "compareLink": "Xem dòng nhôm",
     "compareCriteria": "Tiêu chí",
     "faqTitle": "Câu hỏi thường gặp",
     "faqRows": [
@@ -418,7 +422,7 @@
         "body": "Xác định hạng mục muốn làm tương tự, sau đó xác nhận mã lam đã lắp, hướng sóng và cách xử lý mép. Nếu chưa có mã, dùng ảnh công trình để mô tả bề mặt cần tìm và đối chiếu bằng mẫu thật."
       }
     ],
-    "seoTitle": "Economy · Lam sóng hợp kim nhôm kẽm vân gỗ | FVN",
+    "seoTitle": "Lam sóng hợp kim nhôm kẽm vân gỗ | FVN",
     "seoDescription": "Tìm hiểu Economy của FVN qua ảnh mẫu, thông tin vật liệu, công trình tham khảo và hướng dẫn chọn lam sóng vân gỗ.",
     "compareWith": "tomato"
   },

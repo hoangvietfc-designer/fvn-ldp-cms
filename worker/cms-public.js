@@ -88,8 +88,7 @@ function cmsDefinitionRows(rows) {
 }
 
 function cmsRenderShared(html, shared, kind, home) {
-  const initial = cmsSeed[cmsShared];
-  const fields = cmsTextFields(shared, initial);
+  const fields = cmsTextFields(shared, cmsSeed[cmsShared]);
   const phone = cmsPhoneHref(home.phone) ? home.phone : cmsSeed['home/landing'].phone;
   const call = cmsPhoneHref(phone);
   const phoneIcon = '<span class="widget-phone" aria-hidden="true"></span>';
@@ -98,7 +97,7 @@ function cmsRenderShared(html, shared, kind, home) {
   fields.footerAddressLine = address
     ? `<span class="footer-contact">Địa chỉ: ${cmsEscape(address)}</span>` : '';
   const currentHref = { product: '/#san-pham', project: '/#cong-trinh', article: cmsArticles, news: cmsArticles }[kind];
-  if (cmsChanged(shared, initial, 'navLinks') || fields.dealerNavLabel !== undefined) {
+  {
     const dealerHref = '/#dai-ly';
     const isDealerLink = href => ['#dai-ly', '#dang-ky-dai-ly'].includes(href.replace(/^\//, ''));
     const navLinks = shared.navLinks.some(item => isDealerLink(item.href)) ? shared.navLinks
@@ -132,7 +131,8 @@ function cmsRenderShared(html, shared, kind, home) {
   const widgetCall = cmsPhoneHref(shared.widgetPhone ?? '');
   const widgetLabel = shared.widgetTitle + ' ' + (widgetCall ? shared.widgetPhone : phone);
   const widget = `<a class="contact-widget" href="${widgetCall || call}" aria-label="${cmsEscape(widgetLabel)}">${phoneIcon}${cmsEscape(shared.widgetTitle)}</a>`;
-  return cmsReplace(html, fields).replace('</body>', () => widget + '\n</body>');
+  fields.footerDirectory = `<nav class="footer-directory" aria-label="Liên kết cuối trang"><a href="/#san-pham">Sản phẩm</a><a href="/#be-mat">Bảng màu</a><a href="/#cong-trinh">Công trình</a><a href="/#dai-ly">Đại lý</a></nav>`;
+  return cmsReplace(html, fields).replace('</body>' , () => widget + '\n</body>');
 }
 
 function cmsProductHref(slug) {
@@ -149,7 +149,7 @@ function cmsHomeProductCards(products, shared) {
     const slug = id.split('/')[1];
     const anchor = cmsHomeProductId(slug);
     return `<article class="product-card" id="${anchor}" aria-labelledby="${anchor}-title" tabindex="-1">
-      <div class="product-visual product-visual-${slug === 'economy' ? 'light' : 'warm'}">${cmsPicture(product.image, product.imageAlt || product.title)}</div>
+      <a href="${cmsProductHref(slug)}" tabindex="-1" aria-label="${cmsEscape(product.title)}" class="product-visual product-visual-${slug === 'economy' ? 'light' : 'warm'}">${cmsPicture(product.image, product.imageAlt || product.title)}</a>
       <div class="product-copy"><h3 id="${anchor}-title"><a href="${cmsProductHref(slug)}">${cmsEscape(product.title)}</a></h3><p>${cmsEscape(product.summary || product.material)}</p></div>
       <a class="icon-button product-detail" href="${cmsProductHref(slug)}" aria-label="${cmsEscape(shared.detailLabel + ' ' + product.title)}"><span>${cmsEscape(shared.detailLabel)}</span><span class="plus" aria-hidden="true"></span></a>
     </article>`;
@@ -245,12 +245,6 @@ function cmsRenderHome(html, data, docs, shared) {
     fields.atelierMacro = cmsPicture(first.macro, first.name, false, 'data-atelier-macro');
   }
   const products = cmsEntries(docs, 'product', null, ['tomato', 'economy']);
-  const hasProductSection = !cmsHomeTargets(data.layout).has('san-pham');
-  fields.heroProducts = products.slice(0, 2).map(([id, product]) => {
-    const slug = id.split('/')[1];
-    const href = hasProductSection ? '#' + cmsHomeProductId(slug) : cmsProductHref(slug);
-    return `<li><a href="${href}"><span>${cmsEscape(product.title)}</span><strong>${cmsEscape(product.material)}</strong></a></li>`;
-  }).join('');
   fields.productCards = cmsHomeProductCards(products, shared);
   const sameCatalog = products.length === 2 && products[0][0] === 'product/tomato' && products[1][0] === 'product/economy';
   const originalNames = sameCatalog && products.every(([id, product]) => product.title === cmsSeed[id].title);
@@ -271,9 +265,12 @@ function cmsRenderProduct(html, id, data, docs, shared) {
   if (fields.material !== undefined) fields.material = `<strong>${fields.material}</strong>`;
   if (fields.image !== undefined || fields.imageAlt !== undefined) fields.image = cmsPicture(data.image, data.imageAlt, true);
   if (fields.grain !== undefined || fields.grainAlt !== undefined) fields.grain = cmsPicture(data.grain, data.grainAlt);
-  if (fields.specPending !== undefined || cmsChanged(data, initial, 'specs')) {
-    fields.specs = data.specs.length ? data.specs.map(row => `<tr><th scope="row">${cmsEscape(row.code)}</th><td>${cmsEscape(row.size)}</td><td>${cmsEscape(row.thickness)}</td></tr>`).join('')
-      : `<tr><td colspan="3" class="catalog-pending">${cmsEscape(data.specPending)}</td></tr>`;
+  if (!data.specs.length) {
+    html = html.replace(/<table class="catalog-comparison catalog-dimensions">[\s\S]*?<\/table>/,
+      `<div class="spec-request"><p>Cho FVN biết chiều dài tấm, diện tích và vị trí lắp để đối chiếu độ dày và khổ hữu dụng.</p>
+      <a class="text-link" data-request="quy cách và bản vẽ mặt cắt" data-site-dealer="" href="tel:+84969336011">Nhận quy cách và bản vẽ</a></div>`);
+  } else {
+    fields.specs = data.specs.map(row => `<tr><th scope="row">${cmsEscape(row.code)}</th><td>${cmsEscape(row.size)}</td><td>${cmsEscape(row.thickness)}</td></tr>`).join('');
   }
   if (cmsChanged(data, initial, 'swatches')) {
     fields.swatches = data.swatches.map(s => `<li><figure>${cmsPicture(s.image, s.name)}<figcaption>${cmsEscape(s.name)}${s.code ? `<small class="catalog-swatch-code">${cmsEscape(s.code)}</small>` : ''}</figcaption></figure></li>`).join('');
@@ -318,6 +315,11 @@ function cmsFigure(src, alt, caption, className) {
 function cmsRenderProject(html, id, data, docs, shared) {
   const fields = Object.fromEntries(['title','category','summary','caption','heading','body','location','material','detailCaption']
     .map(key => [key, cmsEscape(data[key] || (['location','material'].includes(key) ? shared.pendingLabel : ''))]));
+  for (const key of ['location', 'material']) {
+    if (!data[key] || data[key] === 'Đang xác nhận' || data[key] === shared.pendingLabel) {
+      html = html.split('\n').filter(line => !line.includes(`<!--cms:${key}-->`)).join('\n');
+    }
+  }
   fields.body = fields.body.replace(/\n/g, '<br>');
   fields.crumb = cmsEscape(data.title);
   fields.application = cmsEscape(data.category);

@@ -63,7 +63,7 @@ if (slideCount > 1) {
   let timer;
   const schedule = () => {
     clearTimeout(timer);
-    if (playing && !held && !document.hidden) timer = setTimeout(() => { step(1); schedule(); }, 6000);
+    if (playing && !held && !document.hidden) timer = setTimeout(() => { step(1); schedule(); }, 8500);
   };
   const hold = (value) => { held = value; schedule(); };
 

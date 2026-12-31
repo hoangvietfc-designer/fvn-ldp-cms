@@ -1,0 +1,26 @@
+// Run after npm run build. No production database is needed.
+import assert from 'node:assert/strict';
+import worker from '../dist/server/index.js';
+
+async function render(path, id, data) {
+  const results = [{ id, published: JSON.stringify(data) }];
+  const env = { DB: { prepare: () => ({ all: async () => ({ results }) }) } };
+  const response = await worker.fetch(new Request('https://localhost' + path), env);
+  assert.equal(response.status, 200);
+  return response.text();
+}
+
+const product = data => render('/san-pham/tomato.html', 'product/tomato', data);
+const empty = await product({ specs: [] });
+assert.match(empty, /class="spec-request"/);
+assert.doesNotMatch(empty, /class="catalog-comparison catalog-dimensions"/);
+const filled = await product({ specs: [{ code: 'TEST-01', size: '123 mm', thickness: '0.5 mm' }] });
+assert.match(filled, /TEST-01<\/th><td>123 mm<\/td><td>0.5 mm/);
+assert.doesNotMatch(filled, /class="spec-request"/);
+
+const home = data => render('/', 'home/landing', data);
+const previous = { image: '/assets/hero-nha-pho.webp' };
+assert.match(await home(previous), /fvn-hien.webp/);
+assert.doesNotMatch(await home({ ...previous, _presentationVersion: 1 }), /fvn-hien.webp/);
+assert.match(await home({ image: '/assets/custom-example.webp' }), /custom-example.webp/);
+console.log('Presentation checks passed');
