@@ -679,8 +679,6 @@ a.contact-project-image:hover .contact-project-action, a.contact-project-image:f
 /* Keep the CMS heading accessible while showing only photography. */
 .hero-main > :not(h1), .hero-slide figcaption { display: none; }
 .hero-main h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.hero-controls:not(:focus-within) { opacity: 0; pointer-events: none; }
-.hero:has(:focus-visible) .hero-controls { opacity: 1; pointer-events: auto; }
 .hero-kicker { color: var(--gold); }
 .hero h1 { font-size: clamp(3.4rem, 6.4vw, 6rem); font-weight: 600; line-height: 1.02; letter-spacing: -.06em; }
 .hero h1 em { display: block; color: var(--gold); font-weight: inherit; }
@@ -688,11 +686,14 @@ a.contact-project-image:hover .contact-project-action, a.contact-project-image:f
 .hero-intro:empty { display: none; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 25px; }
 .hero :focus-visible { outline-color: var(--gold); }
-.hero-controls { position: absolute; right: max(var(--gutter), calc((100% - var(--shell)) / 2)); bottom: 28px; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 28px; background: #25221fd9; }
-.hero-controls button { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; transition: background .2s; }
-.hero-controls button:hover { background: var(--brick); }
-.hero-controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hero-count { min-width: 5ch; font-size: .875rem; font-variant-numeric: tabular-nums; text-align: center; }
+.hero-controls { position: absolute; inset: 0 clamp(10px, 3vw, 48px); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.hero-controls button { pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; color: white; background: #20191399; border: 1px solid #ffffff70; transition: background .2s; }
+.hero-controls button:hover, .hero-controls button:focus-visible { background: var(--brick); }
+.hero-controls svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hero-count { position: absolute; clip-path: inset(50%); }
+.hero-toggle { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); }
+.hero-controls .hero-toggle:not(:focus-visible) { opacity: 0; pointer-events: none; }
+
 
 /* Company figures: four across, with the leading number set large */
 .values:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -707,5 +708,4 @@ a.contact-project-image:hover .contact-project-action, a.contact-project-image:f
   .hero-intro { margin-top: 12px; }
   .hero-actions { margin-top: 16px; gap: 6px 16px; }
   .hero-actions .button { min-height: 46px; padding-inline: clamp(12px, 4vw, 23px); }
-  .hero-controls { bottom: 16px; gap: 2px; }
 }

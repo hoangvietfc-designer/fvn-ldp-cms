@@ -74,6 +74,7 @@ if (slideCount > 1) {
   setIcon(prev, 'prev', 'Ảnh trước');
   setIcon(next, 'next', 'Ảnh tiếp theo');
   showToggle();
+  toggle.className = 'hero-toggle';
   controls.append(prev, count, next, toggle);
   hero.append(controls);
 
