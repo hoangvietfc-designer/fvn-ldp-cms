@@ -338,3 +338,7 @@ body:has(.cms-rich-host.is-expanded) { overflow: hidden; }
 .cms-spec-grid input { width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--cms-divider); background: white; font: inherit; }
 .cms-spec-grid .text-link { font-size: .8125rem; margin: 5px 6px 0 0; }
 .cms-spec-grid button:disabled { opacity: .4; }
+.cms-project-uploads { margin-bottom: 12px; }
+.cms-repeat .cms-repeat { margin: 0; padding: 10px; background: var(--cms-surface); }
+.cms-repeat .cms-repeat .cms-row-fields { grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+.cms-repeat .cms-repeat .cms-row-top { flex-wrap: wrap; }

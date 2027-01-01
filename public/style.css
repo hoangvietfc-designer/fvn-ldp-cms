@@ -762,3 +762,26 @@ h2, .contact h2, .atelier-content h3, .catalog-compare h2, .catalog-faq h2, .cat
 .catalog-dimensions tr:has(> :nth-child(4)) > * { min-width: 9rem; }
 .catalog-dimensions .spec-request { padding: 16px 12px; }
 .catalog-dimensions .spec-request a { margin: 0; }
+
+/* Công trình theo màu */
+html:has(.color-gallery[open]) { overflow: hidden; }
+.color-gallery { margin: auto; padding: 0; width: min(940px,94vw); max-height: 94svh; border: 0; background: var(--paper); color: var(--ink); }
+.color-gallery::backdrop { background: #171410cc; }
+.color-header,.color-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px clamp(16px,3vw,30px); overflow-wrap: anywhere; }
+.color-header h2 { font-size: clamp(1.25rem,2.2vw,1.75rem); margin-top: 5px; }
+.color-header .kicker { margin: 0; }
+.color-header button,.color-stage button { width: 44px; height: 44px; line-height: 1; font-size: 28px; }
+.color-stage { position: relative; background: #201c18; color: white; touch-action: pan-y pinch-zoom; }
+.color-stage img { height: min(62svh,620px); object-fit: contain; }
+.color-stage button { position: absolute; top: 50%; transform: translateY(-50%); left: 10px; border: 1px solid #fff9; border-radius: 50%; background: #211914ac; font-size: 34px; }
+.color-stage button:last-child { left: auto; right: 10px; }
+.color-stage p { padding: 42px 57px; text-align: center; }
+.color-gallery:has(img[hidden]) { max-width: min(94vw,520px); }
+.color-bottom span { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--brick); }
+.color-bottom p { font-size: .94rem; }
+.color-bottom .button { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .color-bottom { flex-wrap: wrap; }
+  .color-stage img { height: 51svh; }
+  .color-bottom .button { flex-grow: 1; }
+}

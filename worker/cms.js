@@ -70,6 +70,9 @@ function cmsNormalize(id, stored, upgrade = true) {
   const config = cmsKinds[kind];
   const savedFields = Object.fromEntries(Object.entries(stored ?? {}).filter(([key]) => Object.hasOwn(config.fields, key)));
   const result = { ...cmsDefaultFields(config.fields), ...config.defaults, ...baseline, ...savedFields };
+  if (kind === 'product' && Array.isArray(result.swatches)) {
+    result.swatches = result.swatches.map(row => ({ projectPhotos: [], ...row }));
+  }
   if (kind === 'product' && Array.isArray(result.specs)) {
     result.specs = result.specs.map(row => ({ cells: [], ...row }));
   }

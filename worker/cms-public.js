@@ -278,9 +278,10 @@ function cmsRenderProduct(html, id, data, docs, shared) {
   }).join('') : `<tr><td colspan="${labels.length}" class="spec-request">
     <a class="text-link" data-request="quy cách và bản vẽ mặt cắt" data-site-dealer="" href="tel:+84969336011">Liên hệ FVN để nhận quy cách và bản vẽ</a>
   </td></tr>`;
-  if (cmsChanged(data, initial, 'swatches')) {
-    fields.swatches = data.swatches.map(s => `<li><figure>${cmsPicture(s.image, s.name)}<figcaption>${cmsEscape(s.name)}${s.code ? `<small class="catalog-swatch-code">${cmsEscape(s.code)}</small>` : ''}</figcaption></figure></li>`).join('');
-  }
+  fields.swatches = data.swatches.map(s => {
+    const photos = (s.projectPhotos || []).filter(photo => photo.image);
+    return `<li><figure data-project-photos="${cmsEscape(JSON.stringify(photos))}">${cmsPicture(s.image, s.name)}<figcaption>${cmsEscape(s.name)}${s.code ? `<small class="catalog-swatch-code">${cmsEscape(s.code)}</small>` : ''}</figcaption></figure></li>`;
+  }).join('');
   if (cmsChanged(data, initial, 'readingRows')) fields.readingRows = cmsDefinitionRows(data.readingRows);
   if (cmsChanged(data, initial, 'faqRows')) fields.faqRows = data.faqRows.map(item => `<details><summary>${cmsEscape(item.heading)}</summary>${cmsParagraphs(item.body)}</details>`).join('');
   fields.projectCards = cmsProjectCards(data.projectIds.map(slug => ['project/' + slug, docs.get('project/' + slug)]).filter(([, item]) => item), 'catalog', shared);

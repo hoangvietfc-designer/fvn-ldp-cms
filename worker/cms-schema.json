@@ -769,9 +769,24 @@
             "text"
           ],
           "image": [
-            "Ảnh mẫu",
+            "Ảnh mẫu màu bên ngoài",
             "image",
             true
+          ],
+          "projectPhotos": [
+            "Ảnh công trình dùng màu này",
+            "rows",
+            {
+              "image": [
+                "Ảnh công trình",
+                "image",
+                true
+              ],
+              "caption": [
+                "Chú thích ảnh (không bắt buộc)",
+                "text"
+              ]
+            }
           ]
         }
       ],

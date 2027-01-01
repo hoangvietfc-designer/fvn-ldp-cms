@@ -28,12 +28,23 @@ assert.equal((await get('/admin/accounts')).status,200);
 const list=await (await get('/api/cms')).json();
 assert.equal(list.role,'owner');
 const product=list.records.find(x=>x.id==='product/tomato');
+const cover = product.data.swatches[0].image;
+product.data.swatches[0].projectPhotos = [
+  {image:'/assets/nha-mai-nhat.webp', caption:'Hiên "A"'},
+  {image:'/assets/nha-pho-ban-cong.webp', caption:'Ban công'},
+];
+delete product.data.swatches[1].projectPhotos; // Existing records without galleries.
 product.data.specColumns=[{label:'Khối lượng'}];
 product.data.specs=[{code:'TEST',size:'',thickness:'0.5 mm',cells:[{value:'1 kg'}]}];
 assert.equal((await get('/api/cms',JSON.stringify({...product,action:'publish'}))).status,200);
 const page=await (await get('/san-pham/tomato.html')).text();
 assert.ok(page.includes('Khối lượng') && page.includes('0.5 mm') && page.includes('1 kg'));
 const saved=(await (await get('/api/cms')).json()).records.find(x=>x.id===product.id);
+assert.equal(saved.data.swatches[0].image, cover);
+assert.deepEqual(saved.data.swatches[0].projectPhotos, product.data.swatches[0].projectPhotos);
+assert.deepEqual(saved.data.swatches[1].projectPhotos, []);
+assert.ok(page.includes('data-project-photos="[{&quot;image&quot;:&quot;/assets/nha-mai-nhat.webp'));
+assert.ok(page.includes('data-project-photos="[]"'));
 assert.deepEqual(saved.data.specs,product.data.specs);
 assert.deepEqual(saved.data.specColumns,product.data.specColumns);
 const doc=list.records.find(x=>x.id==='home/landing');

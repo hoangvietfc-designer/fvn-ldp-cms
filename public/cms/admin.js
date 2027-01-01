@@ -282,11 +282,49 @@ function specTable(data) {
   return frame;
 }
 
+function projectUploads(rows) {
+  const box = element('div', '', 'cms-project-uploads');
+  const chooser = element('input');
+  chooser.type = 'file';
+  chooser.multiple = true;
+  chooser.hidden = true;
+  chooser.accept = 'image/jpeg,image/png,image/webp';
+  const upload = button('Tải ảnh công trình', 'button button-outline', () => chooser.click());
+  upload.disabled = rows.length >= 35;
+  box.append(element('p', 'Có thể chọn nhiều ảnh cùng lúc, tối đa 2 MB/ảnh. Ảnh đầu tiên sẽ hiện khi khách bấm vào màu.', 'note'), chooser, upload);
+  chooser.addEventListener('change', async () => {
+    const files = Array.from(chooser.files);
+    chooser.value = '';
+    if (busy || !files.length) return;
+    if (rows.length + files.length > 35) return setStatus('Mỗi màu có tối đa 35 ảnh công trình.', 'error');
+    if (files.some(f => f.size > 2 * 1024 * 1024)) return setStatus('Mỗi ảnh cần có dung lượng tối đa 2 MB.', 'error');
+    let count = 0;
+    setBusy(true);
+    try {
+      for (const file of files) {
+        setStatus(`Đang tải ảnh ${count + 1}/${files.length}…`);
+        const {path} = await api('/api/cms/media', {method:'POST', headers:{'Content-Type':file.type || 'application/octet-stream'}, body:file});
+        rows.push({image:path, caption:''});
+        dirty = true;
+        count++;
+      }
+      setStatus(`Đã thêm ${count} ảnh. Lưu bản nháp hoặc xuất bản để giữ thay đổi.`);
+    } catch (error) {
+      setStatus(`Đã thêm ${count}/${files.length} ảnh. ${error.message}`, 'error');
+    } finally {
+      setBusy(false);
+      if (count) renderEditor();
+    }
+  });
+  return box;
+}
+
 function repeatField(key, label, spec, data) {
   const frame = element('fieldset', '', 'cms-repeat cms-wide');
   frame.append(element('legend', label));
   const rows = data[key];
-  if (!rows.length) frame.append(element('p', 'Chưa có mục nào.', 'note'));
+  if (key === 'projectPhotos') frame.append(projectUploads(rows));
+  else if (!rows.length) frame.append(element('p', 'Chưa có mục nào.', 'note'));
   rows.forEach((row, index) => {
     const panel = element('div', '', 'cms-repeat-row');
     const top = element('div', '', 'cms-row-top');
@@ -307,7 +345,7 @@ function repeatField(key, label, spec, data) {
     });
     remove.setAttribute('aria-label', `Bỏ mục ${index + 1} trong ${label}`);
     tools.append(up,down,remove);
-    const rowTitle = key === 'heroSlides' ? `Slide ${index + 2}` : row.heading || row.name || row.label || row.code || `${label} ${index + 1}`;
+    const rowTitle = key === 'projectPhotos' ? `Ảnh ${index + 1}` : key === 'heroSlides' ? `Slide ${index + 2}` : row.heading || row.name || row.label || row.code || `${label} ${index + 1}`;
     top.append(element('strong', rowTitle), tools);
     const content = element('div', '', 'cms-row-fields');
     for (const [name, field] of Object.entries(spec)) {
@@ -318,7 +356,8 @@ function repeatField(key, label, spec, data) {
     panel.append(top,content);
     frame.append(panel);
   });
-  frame.append(button(key === 'sections' ? 'Thêm mục bài viết' : key === 'heroSlides' ? 'Thêm slide' : 'Thêm mục', 'button button-outline', () => {
+  frame.append(button(key === 'projectPhotos' ? 'Chọn ảnh từ thư viện' : key === 'sections' ? 'Thêm mục bài viết' : key === 'heroSlides' ? 'Thêm slide' : 'Thêm mục', 'button button-outline', () => {
+    if (rows.length >= 35) return setStatus('Đã đạt giới hạn 35 mục.', 'error');
     rows.push(defaults(spec));
     dirty = true;
     renderEditor();
