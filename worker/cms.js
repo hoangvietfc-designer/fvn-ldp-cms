@@ -70,6 +70,9 @@ function cmsNormalize(id, stored, upgrade = true) {
   const config = cmsKinds[kind];
   const savedFields = Object.fromEntries(Object.entries(stored ?? {}).filter(([key]) => Object.hasOwn(config.fields, key)));
   const result = { ...cmsDefaultFields(config.fields), ...config.defaults, ...baseline, ...savedFields };
+  if (kind === 'product' && Array.isArray(result.specs)) {
+    result.specs = result.specs.map(row => ({ cells: [], ...row }));
+  }
   if (kind === 'home' && !Object.hasOwn(savedFields, 'contactProject') &&
       result.contactImage !== baseline.contactImage) result.contactProject = '';
   if (id === 'home/landing' && !Object.hasOwn(savedFields, 'dealerPolicyTitle')) {
@@ -206,7 +209,7 @@ function cmsValidateFields(fields, input, publish) {
 
 async function cmsList(env, role) {
   const rows = await cmsRows(env);
-  const records = new Map(Object.entries(cmsSeed).map(([id, data]) => [id, { id, data, status: 'published', revision: 0, hasDraft: false }]));
+  const records = new Map(Object.entries(cmsSeed).map(([id, data]) => [id, { id, data: cmsNormalize(id, data, false), status: 'published', revision: 0, hasDraft: false }]));
   for (const row of rows) {
     const data = cmsNormalize(row.id, JSON.parse(row.draft));
     const published = row.published ? cmsNormalize(row.id, JSON.parse(row.published)) : cmsSeed[row.id];
@@ -243,6 +246,16 @@ async function cmsSave(request, env, role) {
   try {
     if (!form.data || typeof form.data !== 'object' || Array.isArray(form.data)) throw new Error('Dữ liệu nội dung không hợp lệ.');
     data = cmsValidateFields(type.fields, cmsNormalize(id, form.data, false), action === 'publish');
+    if (kind === 'product') {
+      if (data.specs.some(row => row.cells.length !== data.specColumns.length)) {
+        throw new Error('Số ô trong mỗi dòng phải khớp với số cột bổ sung.');
+      }
+      if (action === 'publish') {
+        const names = [data.specCode, data.specSize, data.specThickness, ...data.specColumns.map(c => c.label)];
+        if (new Set(names.map(s => s.toLowerCase())).size !== names.length) throw new Error('Tên cột quy cách không được trùng nhau.');
+        data.specs = data.specs.filter(row => row.code || row.size || row.thickness || row.cells.some(c => c.value));
+      }
+    }
     if (action === 'publish' && data.sections?.some(section => !section.bodyHtml && !section.body && !section.image && !section.table)) {
       throw new Error('Nhập nội dung cho từng mục bài viết trước khi xuất bản.');
     }

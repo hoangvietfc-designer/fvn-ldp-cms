@@ -269,13 +269,15 @@ function cmsRenderProduct(html, id, data, docs, shared) {
   if (fields.material !== undefined) fields.material = `<strong>${fields.material}</strong>`;
   if (fields.image !== undefined || fields.imageAlt !== undefined) fields.image = cmsPicture(data.image, data.imageAlt, true);
   if (fields.grain !== undefined || fields.grainAlt !== undefined) fields.grain = cmsPicture(data.grain, data.grainAlt);
-  if (!data.specs.length) {
-    html = html.replace(/<table class="catalog-comparison catalog-dimensions">[\s\S]*?<\/table>/,
-      `<div class="spec-request"><p>Cho FVN biết chiều dài tấm, diện tích và vị trí lắp để đối chiếu độ dày và khổ hữu dụng.</p>
-      <a class="text-link" data-request="quy cách và bản vẽ mặt cắt" data-site-dealer="" href="tel:+84969336011">Nhận quy cách và bản vẽ</a></div>`);
-  } else {
-    fields.specs = data.specs.map(row => `<tr><th scope="row">${cmsEscape(row.code)}</th><td>${cmsEscape(row.size)}</td><td>${cmsEscape(row.thickness)}</td></tr>`).join('');
-  }
+  const columns = data.specColumns || [];
+  const labels = [data.specCode, data.specSize, data.specThickness, ...columns.map(c => c.label)];
+  fields.specHeaders = labels.map(label => `<th scope="col">${cmsEscape(label)}</th>`).join('');
+  fields.specs = data.specs.length ? data.specs.map(row => {
+    const values = [row.size, row.thickness, ...columns.map((_, i) => row.cells?.[i]?.value)];
+    return `<tr><th scope="row">${cmsEscape(row.code || '—')}</th>${values.map(value => `<td>${cmsEscape(value || '—')}</td>`).join('')}</tr>`;
+  }).join('') : `<tr><td colspan="${labels.length}" class="spec-request">
+    <a class="text-link" data-request="quy cách và bản vẽ mặt cắt" data-site-dealer="" href="tel:+84969336011">Liên hệ FVN để nhận quy cách và bản vẽ</a>
+  </td></tr>`;
   if (cmsChanged(data, initial, 'swatches')) {
     fields.swatches = data.swatches.map(s => `<li><figure>${cmsPicture(s.image, s.name)}<figcaption>${cmsEscape(s.name)}${s.code ? `<small class="catalog-swatch-code">${cmsEscape(s.code)}</small>` : ''}</figcaption></figure></li>`).join('');
   }

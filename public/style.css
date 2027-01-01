@@ -752,3 +752,13 @@ h2, .contact h2, .atelier-content h3, .catalog-compare h2, .catalog-faq h2, .cat
 @media (prefers-reduced-motion: reduce) {
   .showroom .product-card:hover img { transform: none; }
 }
+
+/* Product dimensions */
+.catalog-specs { row-gap: clamp(24px, 3vw, 44px); }
+.spec-scroll { grid-column: 1 / -1; min-width: 0; overflow-x: auto; }
+.spec-scroll .catalog-dimensions { margin: 0; table-layout: auto; }
+.catalog-dimensions caption { color: var(--brick); padding-bottom: 14px; }
+.catalog-dimensions thead th { background: var(--tint); vertical-align: middle; }
+.catalog-dimensions tr:has(> :nth-child(4)) > * { min-width: 9rem; }
+.catalog-dimensions .spec-request { padding: 16px 12px; }
+.catalog-dimensions .spec-request a { margin: 0; }

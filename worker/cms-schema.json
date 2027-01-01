@@ -781,18 +781,25 @@
         {
           "code": [
             "Mã mẫu",
-            "text",
-            true
+            "text"
           ],
           "size": [
             "Kích thước và đơn vị",
-            "text",
-            true
+            "text"
           ],
           "thickness": [
             "Độ dày và đơn vị",
-            "text",
-            true
+            "text"
+          ],
+          "cells": [
+            "Giá trị bổ sung",
+            "rows",
+            {
+              "value": [
+                "Giá trị",
+                "text"
+              ]
+            }
           ]
         }
       ],
@@ -897,8 +904,7 @@
       ],
       "specPending": [
         "Thông báo khi chưa có quy cách",
-        "text",
-        true
+        "text"
       ],
       "readingTitle": [
         "Tiêu đề hướng dẫn",
@@ -978,6 +984,17 @@
       "compareWith": [
         "Dòng sản phẩm đối chiếu",
         "product"
+      ],
+      "specColumns": [
+        "Cột bổ sung",
+        "rows",
+        {
+          "label": [
+            "Tên cột",
+            "text",
+            true
+          ]
+        }
       ]
     },
     "groups": {
@@ -1015,7 +1032,6 @@
         "specCode",
         "specSize",
         "specThickness",
-        "specPending",
         "specs"
       ],
       "Bảng màu": [

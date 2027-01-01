@@ -13,7 +13,11 @@ async function render(path, id, data) {
 const product = data => render('/san-pham/tomato.html', 'product/tomato', data);
 const empty = await product({ specs: [] });
 assert.match(empty, /class="spec-request"/);
-assert.doesNotMatch(empty, /class="catalog-comparison catalog-dimensions"/);
+assert.match(empty, /class="catalog-comparison catalog-dimensions"/);
+assert.match(empty, /<th scope="col">Độ dày<\/th>/);
+const extra = await product({specColumns:[{label:'Khổ & dài'}], specs:[{code:'A',size:'',thickness:'',cells:[{value:'<test>'}]}]});
+assert.match(extra, /Khổ &amp; dài/);
+assert.match(extra, /&lt;test&gt;/);
 const filled = await product({ specs: [{ code: 'TEST-01', size: '123 mm', thickness: '0.5 mm' }] });
 assert.match(filled, /TEST-01<\/th><td>123 mm<\/td><td>0.5 mm/);
 assert.doesNotMatch(filled, /class="spec-request"/);

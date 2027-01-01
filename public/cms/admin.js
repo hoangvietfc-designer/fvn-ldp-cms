@@ -200,6 +200,88 @@ function mediaField(key, label, data, required) {
   return frame;
 }
 
+function specTable(data) {
+  const frame = element('fieldset', '', 'cms-spec-grid cms-wide');
+  frame.append(element('legend', 'Bảng quy cách'));
+  const rows = data.specs;
+  const columns = data.specColumns;
+  const base = [['specCode','code'], ['specSize','size'], ['specThickness','thickness']];
+  const scroll = element('div', '', 'cms-spec-scroll');
+  const tools = element('div', '', 'cms-row-tools');
+  const input = (object, key, label, required = false) => {
+    const field = element('input');
+    field.value = object[key] || '';
+    field.maxLength = 250;
+    field.required = required;
+    field.setAttribute('aria-label', label);
+    field.placeholder = required ? 'Tên cột' : '—';
+    field.addEventListener('input', () => update(object, key, field.value));
+    return field;
+  };
+  function draw() {
+    const table = element('table');
+    const header = table.createTHead().insertRow();
+    function heading(object, key, index) {
+      const th = element('th');
+      th.scope = 'col';
+      th.append(input(object, key, 'Tên cột ' + (header.cells.length + 1), true));
+      if (index !== undefined) th.append(button('Xóa cột', 'text-link', () => {
+        if (rows.some(row => row.cells[index].value) && !confirm('Xóa cột và toàn bộ dữ liệu trong cột này?')) return;
+        columns.splice(index, 1);
+        for (const row of rows) row.cells.splice(index, 1);
+        dirty = true;
+        draw();
+      }));
+      header.append(th);
+    }
+    for (const [label] of base) heading(data, label);
+    columns.forEach((col, i) => heading(col, 'label', i));
+    header.append(element('th', 'Thao tác'));
+    const body = table.createTBody();
+    rows.forEach((row, index) => {
+      const tr = body.insertRow();
+      const prefix = 'Dòng ' + (index + 1) + ' · ';
+      for (const [label, key] of base) tr.insertCell().append(input(row, key, prefix + data[label]));
+      columns.forEach((col, i) => tr.insertCell().append(input(row.cells[i], 'value', prefix + col.label)));
+      const actions = tr.insertCell();
+      for (const [name, step] of [['Lên', -1], ['Xuống', 1]]) {
+        const move = button(name, 'text-link', () => {
+          rows.splice(index + step, 0, rows.splice(index, 1)[0]);
+          dirty = true;
+          draw();
+        });
+        move.disabled = !rows[index + step];
+        actions.append(move);
+      }
+      actions.append(button('Xóa', 'text-link', () => {
+        if (!confirm('Xóa dòng quy cách này?')) return;
+        rows.splice(index, 1);
+        dirty = true;
+        draw();
+      }));
+    });
+    scroll.replaceChildren(table);
+    addRow.disabled = rows.length >= 35;
+    addColumn.disabled = columns.length >= 35;
+    return table;
+  }
+  const addRow = button('Thêm dòng', 'button button-outline', () => {
+    rows.push({code:'', size:'', thickness:'', cells:columns.map(() => ({value:''}))});
+    dirty = true;
+    draw().tBodies[0].lastElementChild.querySelector('input').focus();
+  });
+  const addColumn = button('Thêm cột', 'button button-outline', () => {
+    columns.push({label:''});
+    for (const row of rows) row.cells.push({value:''});
+    dirty = true;
+    draw().tHead.rows[0].cells[base.length + columns.length - 1].querySelector('input').focus();
+  });
+  tools.append(addRow, addColumn);
+  frame.append(element('p', 'Sửa tên cột ngay trong bảng. Nhập cả đơn vị cho kích thước và độ dày. Kéo ngang để xem thêm cột.', 'note'), tools, scroll);
+  draw();
+  return frame;
+}
+
 function repeatField(key, label, spec, data) {
   const frame = element('fieldset', '', 'cms-repeat cms-wide');
   frame.append(element('legend', label));
@@ -543,7 +625,8 @@ function renderEditor() {
     group.append(summary);
     const groupFields = element('div', '', 'cms-group-fields');
     for (const key of keys) {
-      const field = renderField(key, kinds[kind].fields[key], current.data);
+      if (kind === 'product' && ['specCode', 'specSize', 'specThickness'].includes(key)) continue;
+      const field = key === 'specs' ? specTable(current.data) : renderField(key, kinds[kind].fields[key], current.data);
       if (key === 'heroText') {
         field.classList.add('cms-wide');
         field.append(element('span', 'Mỗi slide có hai ảnh. Điện thoại dưới 768 px dùng ảnh dọc. Nếu bỏ trống, trang sẽ dùng ảnh máy tính và cắt hai bên. Đặt chữ cách mép ảnh ít nhất 10%. Tối đa 2 MB mỗi ảnh.', 'note'));
