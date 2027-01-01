@@ -45,6 +45,17 @@ export default async function handler(req, res) {
   const host = req.headers.host || 'localhost';
   const protocol = process.env.VERCEL || req.socket?.encrypted ? 'https' : 'http';
   const url = new URL(req.url, `${protocol}://${host}`);
+  // The production CMS now writes only to Cloudflare D1.
+  if (process.env.VERCEL_ENV === 'production') {
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      res.writeHead(409, { 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ message: 'Vui lòng mở https://thegioilamsong.vn/admin để chỉnh sửa.' }));
+    }
+    if (/^\/(admin|cms)(\/|$)/.test(url.pathname)) {
+      res.writeHead(302, { Location: 'https://thegioilamsong.vn/admin', 'Cache-Control': 'no-store' });
+      return res.end();
+    }
+  }
   const headers = new Headers();
   for (const [key, value] of Object.entries(req.headers)) {
     if (Array.isArray(value)) headers.set(key, value.join(', '));
