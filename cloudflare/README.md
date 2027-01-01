@@ -1,9 +1,24 @@
-# Website công khai trên Cloudflare
+# FVN trên Cloudflare Workers
 
-Worker `fvn-ldp-cms` chạy `index.js` dưới dạng ES module với compatibility date `2025-09-01`. Binding `SITE` trỏ tới Workers KV `fvn-public-site`. Địa chỉ thử nghiệm là https://fvn-ldp-cms.fvn-lamsong.workers.dev/ và có tiêu đề HTTP X-Robots-Tag noindex để tránh lập chỉ mục trùng.
+Website và CMS chính tại https://thegioilamsong.vn và https://thegioilamsong.vn/admin. Tệp native.js chạy trực tiếp trên Workers và không chuyển tiếp đến Vercel. Bản legacy-proxy.js chỉ lưu để tham khảo cấu hình trước chuyển đổi.
 
-Vercel tiếp tục chạy CMS, đăng nhập và PostgreSQL. Giữ dự án Vercel hoạt động. Thay đổi đã xuất bản được lấy từ Vercel khi bộ nhớ đệm hết hạn và có truy cập. HTML, CSS và JS được lưu tại biên 120 giây. Ảnh tải lên dùng đường dẫn UUID và được đọc từ KV sau lần lưu đầu tiên. Nếu cần thu hồi ảnh, xóa cả bản gốc, khóa KV tương ứng và bộ nhớ đệm. KV chỉ lưu dữ liệu công khai, không chứa tài khoản hay bản nháp.
+## Triển khai
 
-Các thay đổi mã Worker cần được triển khai riêng qua Cloudflare Workers. GitHub main hiện triển khai ứng dụng gốc lên Vercel. Khi thêm đường dẫn công khai mới, kiểm tra quy tắc publicPath. Tên miền chính là https://thegioilamsong.vn. Worker chuyển hướng www về tên miền chính và chỉ đặt noindex trên các địa chỉ phụ.
+Dùng Node 24, npm ci, rồi chạy các lệnh sau từ thư mục dự án.
 
-CMS tại https://thegioilamsong.vn/admin và /cms sử dụng phiên riêng trên tên miền chính. Worker chỉ chuyển cookie fvn_cms_session đến ứng dụng gốc cho các đường dẫn CMS, bản nháp và ảnh có phiên. Các yêu cầu này bỏ qua KV và bộ nhớ đệm. POST phải có Origin trùng tên miền chính trước khi chuyển tiếp đến Vercel. Kiểm tra bằng node --test cloudflare/index.test.js.
+```sh
+node scripts/build-edge.mjs
+node scripts/check-edge.mjs
+node scripts/check-presentation.mjs
+npx wrangler deploy
+```
+
+Git push không tự triển khai lên Cloudflare. Giữ nguyên secret SESSION_KEY, binding DB (D1) và MEDIA (KV) của Worker. Thay SESSION_KEY sẽ kết thúc các phiên đăng nhập. Không ghi khóa vào Git.
+
+## Dữ liệu
+
+D1 chứa nội dung, bản nháp, tài khoản, lời mời và hồ sơ đại lý. Ảnh CMS dùng KV, khóa là UUID. Ảnh mới có thể cần thời gian đồng bộ giữa các khu vực. Mỗi ảnh tối đa 2 MB. Không xóa ảnh đang được dùng. schema.sql dùng để tạo cơ sở dữ liệu trống cho kiểm thử. Không chạy lại trên production. Bảng snapshot_* giữ bản sao ở thời điểm chuyển đổi và media_manifest giữ mã kiểm tra ảnh. Sao lưu D1 và KV riêng, giữ kín vì có dữ liệu quản trị. Khi cần khôi phục mã, dùng lịch sử phiên bản Worker đã chạy D1. Vercel cũ không đồng bộ các thay đổi sau khi chuyển đổi.
+
+## Banner
+
+Trong CMS mở Trang chủ → Banner. Mỗi slide có ảnh máy tính 1920 × 800 và ảnh điện thoại 1080 × 1350. Nếu thiếu ảnh điện thoại, trình duyệt cắt hai bên ảnh máy tính. Nội dung bên dưới banner mặc định tắt và có thể bật lại.

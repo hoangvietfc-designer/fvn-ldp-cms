@@ -47,4 +47,3 @@ const workerBundle = await build({
   bundle: true, format: 'esm', target: 'es2022', write: false,
 });
 await writeFile('dist/server/index.js', workerBundle.outputFiles[0].contents);
-if (process.env.VERCEL_ENV === 'production' && process.env.FVN_MIGRATION_KEY) await import('./snapshot.mjs');

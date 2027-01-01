@@ -218,7 +218,8 @@
     "contactImage": "/assets/nha-hien-rong.webp",
     "contactImageAlt": "Trần hiên ốp lam vân gỗ nhìn từ mặt tiền nhà một tầng",
     "contactCaption": "Lam vân gỗ dưới mái hiên nhà một tầng",
-    "contactProject": "nha-mot-tang-co-hien-rong"
+    "contactProject": "nha-mot-tang-co-hien-rong",
+    "heroText": "off"
   },
   "product/tomato": {
     "title": "Lam sóng nhôm",

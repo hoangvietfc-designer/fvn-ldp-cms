@@ -225,7 +225,7 @@ function repeatField(key, label, spec, data) {
     });
     remove.setAttribute('aria-label', `Bỏ mục ${index + 1} trong ${label}`);
     tools.append(up,down,remove);
-    const rowTitle = row.heading || row.name || row.label || row.code || `${label} ${index + 1}`;
+    const rowTitle = key === 'heroSlides' ? `Slide ${index + 2}` : row.heading || row.name || row.label || row.code || `${label} ${index + 1}`;
     top.append(element('strong', rowTitle), tools);
     const content = element('div', '', 'cms-row-fields');
     for (const [name, field] of Object.entries(spec)) {
@@ -236,7 +236,7 @@ function repeatField(key, label, spec, data) {
     panel.append(top,content);
     frame.append(panel);
   });
-  frame.append(button(key === 'sections' ? 'Thêm mục bài viết' : 'Thêm mục', 'button button-outline', () => {
+  frame.append(button(key === 'sections' ? 'Thêm mục bài viết' : key === 'heroSlides' ? 'Thêm slide' : 'Thêm mục', 'button button-outline', () => {
     rows.push(defaults(spec));
     dirty = true;
     renderEditor();
@@ -543,7 +543,12 @@ function renderEditor() {
     group.append(summary);
     const groupFields = element('div', '', 'cms-group-fields');
     for (const key of keys) {
-      groupFields.append(renderField(key, kinds[kind].fields[key], current.data));
+      const field = renderField(key, kinds[kind].fields[key], current.data);
+      if (key === 'heroText') {
+        field.classList.add('cms-wide');
+        field.append(element('span', 'Mỗi slide có hai ảnh. Điện thoại dưới 768 px dùng ảnh dọc. Nếu bỏ trống, trang sẽ dùng ảnh máy tính và cắt hai bên. Đặt chữ cách mép ảnh ít nhất 10%. Tối đa 2 MB mỗi ảnh.', 'note'));
+      }
+      groupFields.append(field);
     }
     group.append(groupFields);
     group.querySelector('summary').addEventListener('click', () => {

@@ -1,0 +1,10 @@
+{
+  "name": "fvn-ldp-cms",
+  "main": "dist/edge.mjs",
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "workers_dev": true,
+  "d1_databases": [{"binding":"DB","database_name":"fvn-cms-v1","database_id":"00f76f14-3619-47cb-8e9d-46ce3416ff62"}],
+  "kv_namespaces": [{"binding":"MEDIA","id":"0a5e430eead140f6ad29bd7e9faadcad"}]
+}

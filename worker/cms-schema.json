@@ -249,7 +249,7 @@
         true
       ],
       "image": [
-        "Ảnh slide đầu tiên",
+        "Slide 1 · Máy tính · 1920 × 800 px",
         "image",
         true
       ],
@@ -288,25 +288,24 @@
         "text"
       ],
       "heroMobile": [
-        "Ảnh slide đầu tiên dành cho điện thoại",
+        "Slide 1 · Điện thoại · 1080 × 1350 px",
         "image"
       ],
       "heroCaption": [
         "Chú thích ảnh slide đầu tiên",
-        "text",
-        true
+        "text"
       ],
       "heroSlides": [
         "Các ảnh slide tiếp theo",
         "rows",
         {
           "image": [
-            "Ảnh",
+            "Máy tính · 1920 × 800 px",
             "image",
             true
           ],
           "mobile": [
-            "Ảnh dành cho điện thoại",
+            "Điện thoại · 1080 × 1350 px",
             "image"
           ],
           "alt": [
@@ -586,6 +585,14 @@
       "contactProject": [
         "Trang chi tiết khi bấm ảnh",
         "project"
+      ],
+      "heroText": [
+        "Nội dung bên dưới banner",
+        "select",
+        {
+          "off": "Tắt · Chỉ hiện ảnh",
+          "on": "Bật · Hiện tiêu đề, mô tả và nút"
+        }
       ]
     },
     "groups": {
@@ -593,18 +600,19 @@
         "layout"
       ],
       "Banner": [
+        "heroText",
+        "image",
+        "heroMobile",
+        "heroAlt",
+        "heroCaption",
+        "heroSlides",
         "kicker",
         "headline",
         "accent",
         "heroIntro",
-        "heroDealerLabel",
-        "image",
-        "heroAlt",
-        "heroMobile",
-        "heroCaption",
-        "heroSlides",
         "heroSecondary",
-        "heroSecondaryHref"
+        "heroSecondaryHref",
+        "heroDealerLabel"
       ],
       "Sản phẩm trên trang chủ": [
         "productsKicker",
@@ -718,8 +726,15 @@
         "Ảnh bổ sung trong thư viện sản phẩm",
         "rows",
         {
-          "image": ["Ảnh", "image", true],
-          "alt": ["Mô tả ảnh", "text"]
+          "image": [
+            "Ảnh",
+            "image",
+            true
+          ],
+          "alt": [
+            "Mô tả ảnh",
+            "text"
+          ]
         }
       ],
       "imageNote": [

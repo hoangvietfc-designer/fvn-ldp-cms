@@ -1,4 +1,4 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual, scryptSync } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { authenticateCmsAccount, loadCmsAccountSession, normalizeCmsUsername } from './cms-accounts.js';
 
@@ -105,7 +105,7 @@ function loginPage(req, res, { status = 200, error = '', disabled = false } = {}
 export async function readCmsForm(req, headers) {
   if (headers.get('content-type')?.split(';')[0].trim() !== 'application/x-www-form-urlencoded'
       || Number(headers.get('content-length')) > formLimit) return null;
-  const reader = Readable.toWeb(req).getReader();
+  const reader = (req.body?.getReader ? req.body : Readable.toWeb(req)).getReader();
   const chunks = [];
   let size = 0;
   try {
@@ -121,7 +121,7 @@ export async function readCmsForm(req, headers) {
   }
 }
 
-export async function handleCmsLogin(req, res, url, headers, { username, password, session, db }) {
+export async function handleCmsLogin(req, res, url, headers, { username, password, session, db, owner }) {
   const logout = url.pathname === cmsLogoutPath;
   if (!logout && (req.method === 'GET' || req.method === 'HEAD')) {
     if (session) return redirectToCms(res, '/admin');
@@ -154,8 +154,11 @@ export async function handleCmsLogin(req, res, url, headers, { username, passwor
   const enteredPassword = form.get('password') ?? '';
   const accountName = normalizeCmsUsername(enteredName);
   const isOwnerName = accountName === normalizeCmsUsername(username);
+  const matchesOwner = () => owner
+    ? timingSafeEqual(scryptSync(enteredPassword, owner.salt, 64, { N: 32768, r: 8, p: 1, maxmem: 67108864 }), Buffer.from(owner.verifier, 'hex'))
+    : sameValue(enteredPassword, password);
   const identity = isOwnerName
-    ? (sameValue(enteredName, username) && sameValue(enteredPassword, password) ? { role: 'owner' } : null)
+    ? (sameValue(enteredName, username) && matchesOwner() ? { role: 'owner' } : null)
     : await authenticateCmsAccount(db, accountName, enteredPassword);
   if (!identity) {
     return loginPage(req, res, { status: 401, error: 'Tên đăng nhập hoặc mật khẩu chưa đúng. Vui lòng thử lại.' });

@@ -1,5 +1,7 @@
 # FVN Landing Page và CMS
 
+Bản chính dùng Cloudflare Workers, D1 và KV. Xem [hướng dẫn triển khai](cloudflare/README.md). Thông tin Vercel chỉ dành cho hệ thống cũ.
+
 Giao diện website phiên bản 23. Gồm landing page, trang chi tiết Tomato và Economy, công trình, tin tức, CMS quản trị và trình soạn thảo Tiptap. Ảnh và phông Be Vietnam Pro đã nằm trong gói.
 
 Xem [BAN-GIAO-FVN.md](BAN-GIAO-FVN.md) để biết link online, quyền biên tập, cấu hình triển khai, sao lưu và các dữ liệu cần xác nhận.

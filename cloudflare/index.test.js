@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker from './index.js';
+import worker from './legacy-proxy.js';
 
 const base = 'https://thegioilamsong.vn';
 const origin = 'https://fvn-ldp-cms.vercel.app';

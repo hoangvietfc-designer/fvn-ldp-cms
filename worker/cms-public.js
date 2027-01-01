@@ -205,7 +205,7 @@ function cmsRemoveHiddenLinks(html, layout, base) {
 function cmsHeroSlides(data) {
   const first = { image: data.image, mobile: data.heroMobile, alt: data.heroAlt, caption: data.heroCaption };
   return [first, ...data.heroSlides].filter(slide => slide.image).map((slide, index) => {
-    const mobile = slide.mobile ? `<source media="(max-width: 600px)" srcset="${cmsEscape(slide.mobile)}">` : '';
+    const mobile = slide.mobile ? `<source media="(max-width: 767px)" srcset="${cmsEscape(slide.mobile)}">` : '';
     const caption = slide.caption ? `<figcaption>${cmsEscape(slide.caption)}</figcaption>` : '';
     return `<figure class="hero-slide"><picture>${mobile}${cmsPicture(slide.image, slide.alt, index === 0)}</picture>${caption}</figure>`;
   }).join('');
@@ -226,6 +226,10 @@ function cmsRenderHome(html, data, docs, shared) {
   fields.headline = (fields.headline !== undefined || fields.accent !== undefined)
     ? `${cmsEscape(data.headline)} <em>${cmsEscape(data.accent)}</em>` : undefined;
   fields.heroSlides = cmsHeroSlides(data);
+  if (data.heroText !== 'on') {
+    html = html.replace(/<!--intro:start-->[\s\S]*?<!--intro:end-->/,
+      () => '<h1 id="hero-title" class="hero-accessible">' + cmsEscape(data.seoTitle || data.headline) + '</h1>');
+  }
   if (fields.heroSecondaryHref !== undefined) html = cmsLink(html, 'data-hero-secondary=""', data.heroSecondaryHref);
   const contactProject = docs.get('project/' + data.contactProject);
   const contactImage = cmsPicture(data.contactImage, data.contactImageAlt);
