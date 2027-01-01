@@ -1,5 +1,5 @@
 import pg from 'pg';
-import { randomBytes, pbkdf2Sync, createHash } from 'node:crypto';
+import { randomBytes, scryptSync, createHash } from 'node:crypto';
 
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL, ssl: {rejectUnauthorized:false} });
 async function send(path,body,headers={}) {
@@ -17,7 +17,7 @@ try {
     data[name.replace('cms_private.','cms_')]=(await client.query('SELECT * FROM '+name)).rows;
   }
   const salt=randomBytes(32).toString('hex');
-  const verifier=pbkdf2Sync(process.env.CMS_ADMIN_PASSWORD,salt,600000,32,'sha256').toString('hex');
+  const verifier=scryptSync(process.env.CMS_ADMIN_PASSWORD,salt,64,{N:32768,r:8,p:1,maxmem:67108864}).toString('hex');
   data.owner_config=[{id:1,username:process.env.CMS_ADMIN_USER,email:process.env.CMS_ADMIN_EMAIL,salt,verifier}];
   data.media_manifest=[];
   for(const {id} of (await client.query('SELECT id FROM cms_media')).rows){
