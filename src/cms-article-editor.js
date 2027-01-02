@@ -527,15 +527,15 @@ export function mountArticleEditor(host, { html, plainText, label, editable = tr
     editButton('Cắt', () => void copySelection(true), { icon: 'cut', compact: true }, { enabled: () => !editor.state.selection.empty }),
     editButton('Sao chép', () => void copySelection(false), { icon: 'copy', compact: true }, { enabled: () => !editor.state.selection.empty }),
     editButton('Dán', () => pasteDialog('regular'), { icon: 'paste', compact: true }),
-    editButton('Dán văn bản thuần', () => pasteDialog('plain'), { glyph: 'T', compact: true }),
+    editButton('Dán văn bản thuần', () => pasteDialog('plain'), { icon: 'plain', compact: true }),
     editButton('Dán từ Word', () => pasteDialog('word'), { glyph: 'W', compact: true }),
   );
   group(write, 'Định dạng chữ',
     mark('In đậm', null, 'bold', 'bold'), mark('In nghiêng', null, 'italic', 'italic'),
     mark('Gạch chân', null, 'underline', 'underline'), mark('Gạch ngang chữ', null, 'strike', 'strike'),
-    mark('Chỉ số dưới', 'x₂', 'subscript'), mark('Chỉ số trên', 'x²', 'superscript'),
-    mark('Mã nội dòng', null, 'code', 'code'), mark('Tô sáng', '▰', 'articleHighlight'),
-    editButton('Xóa định dạng', () => editor.chain().focus().unsetAllMarks().clearNodes().run(), { glyph: 'Tₓ', compact: true }),
+    mark('Chỉ số dưới', null, 'subscript', 'subscript'), mark('Chỉ số trên', null, 'superscript', 'superscript'),
+    mark('Mã nội dòng', null, 'code', 'code'), mark('Tô sáng', null, 'articleHighlight', 'highlight'),
+    editButton('Xóa định dạng', () => editor.chain().focus().unsetAllMarks().clearNodes().run(), { icon: 'clear', compact: true }),
   );
   group(write, 'Đoạn văn',
     editButton('Danh sách dấu đầu dòng', () => run('toggleBulletList'), { icon: 'list', compact: true }, { active: () => editor.isActive('bulletList') }),
@@ -554,7 +554,7 @@ export function mountArticleEditor(host, { html, plainText, label, editable = tr
     editButton('Chèn ảnh', imageDialog, { icon: 'image' }, { enabled: () => !upload }),
     editButton('Chèn bảng', tableDialog, { icon: 'table' }, { enabled: () => !editor.isActive('table') }),
     editButton('Đường phân cách', () => run('setHorizontalRule'), { icon: 'rule' }),
-    editButton('Ký tự đặc biệt', symbolDialog, { glyph: 'Ω' }),
+    editButton('Ký tự đặc biệt', symbolDialog, { icon: 'symbol' }),
   );
   const tableTools = [
     ['Thêm hàng trên', 'addRowBefore'], ['Thêm hàng dưới', 'addRowAfter'], ['Xóa hàng', 'deleteRow'],
@@ -605,7 +605,7 @@ export function mountArticleEditor(host, { html, plainText, label, editable = tr
       node('p', '', 'Giữ Ctrl hoặc ⌘ rồi nhấn B để in đậm, I để in nghiêng, U để gạch chân hoặc Z để hoàn tác.'),
       node('p', '', 'Giữ Ctrl hoặc ⌘ rồi nhấn X để cắt, C để sao chép, V để dán hoặc Shift+V để dán văn bản thuần.'),
       node('p', '', 'Nhấn Shift+Enter để xuống dòng trong cùng đoạn hoặc Esc để thoát toàn màn hình.'),
-    ], []), { glyph: '?' }),
+    ], []), { icon: 'help' }),
   );
 
   const styleSelect = picker('Kiểu đoạn', paragraphStyles, applyStyle);

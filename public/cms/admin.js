@@ -473,11 +473,6 @@ function layoutField(key, label, options, data) {
     grip.type = 'button';
     grip.setAttribute('aria-label', 'Kéo để di chuyển ' + name);
     grip.title = 'Kéo để đổi thứ tự';
-    for (const glyph of ['up', 'down']) {
-      const control = element('span', '', 'cms-grip-' + glyph);
-      control.setAttribute('aria-hidden', 'true');
-      grip.append(control);
-    }
     grip.addEventListener('keydown', event => {
       const direction = { ArrowUp: -1, ArrowDown: 1 }[event.key];
       if (direction && !busy) {

@@ -36,7 +36,6 @@ const slideCount = heroSlides?.children.length ?? 0;
 if (slideCount > 1) {
   const hero = heroSlides.closest('.hero');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const icons = { prev: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', pause: 'M9 6v12M15 6v12', play: 'M8 5l11 7-11 7z' };
   const controls = document.createElement('div');
   controls.className = 'hero-controls';
   const count = document.createElement('span');
@@ -49,7 +48,7 @@ if (slideCount > 1) {
   };
   const setIcon = (button, icon, label) => {
     button.setAttribute('aria-label', label);
-    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[icon]}"/></svg>`;
+    button.dataset.icon = icon;
   };
   const currentSlide = () => Math.round(heroSlides.scrollLeft / heroSlides.clientWidth);
   const showCount = () => { count.textContent = `${currentSlide() + 1} / ${slideCount}`; };

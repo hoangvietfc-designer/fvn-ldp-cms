@@ -32,7 +32,7 @@ if (typeof HTMLDialogElement !== 'undefined') {
   const panel = document.createElement('dialog');
   panel.className = 'request-panel';
   panel.setAttribute('aria-labelledby', 'request-title');
-  panel.innerHTML = `<form method="dialog"><button aria-label="Đóng" autofocus>×</button></form>
+  panel.innerHTML = `<form method="dialog"><button aria-label="Đóng" autofocus data-icon="close"></button></form>
     <p class="kicker">FVN · Tư vấn</p><h2 id="request-title"></h2>
     <img hidden alt=""><label for="request-copy">Nội dung trao đổi</label>
     <textarea id="request-copy" rows="4"></textarea>
@@ -98,13 +98,13 @@ if (typeof HTMLDialogElement !== 'undefined') {
     gallery.innerHTML = `
       <div class="color-header">
         <div><span class="kicker">Công trình thực tế</span><h2 id="color-name"></h2></div>
-        <form method="dialog"><button aria-label="Đóng ảnh" autofocus>×</button></form>
+        <form method="dialog"><button aria-label="Đóng ảnh" autofocus data-icon="close"></button></form>
       </div>
       <div class="color-stage">
         <img alt="">
         <p hidden>Chưa có ảnh công trình cho màu này.</p>
-        <button type="button" aria-label="Ảnh trước">‹</button>
-        <button type="button" aria-label="Ảnh tiếp theo">›</button>
+        <button type="button" aria-label="Ảnh trước" data-icon="prev"></button>
+        <button type="button" aria-label="Ảnh tiếp theo" data-icon="next"></button>
       </div>
       <div class="color-bottom">
         <div aria-live="polite" aria-atomic="true"><span></span><p></p></div>
